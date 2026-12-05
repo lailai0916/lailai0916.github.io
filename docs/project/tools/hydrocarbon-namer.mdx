@@ -1,20 +1,22 @@
 ---
 title: Hydrocarbon Namer
-description: 本文介绍一个烃类交互命名工具，可在网页上练习和核对烷烃、烯烃、炔烃的系统命名，由 AI 独立完成。
-summary: 一个面向有机化学中烃类化合物的交互命名工具。围绕烷烃、烯烃、炔烃等各类烃，在网页上以交互方式处理它们的命名，可用来练习和核对烃的系统命名规则，减少手工推导时的出错。这个化学工具由 GPT-5.3-Codex 独立完成，完成于 2026 年 3 月 24 日，是一次用 AI 制作实用小工具的尝试。页面给出它的在线体验地址与开源仓库，并内嵌了可直接操作的效果演示，打开即可上手试用，无需安装任何环境。
+description: 在网页上绘制有机化合物结构，按 IUPAC 规则生成名称，支持官能团、环和立体化学。
+summary: 最初只支持链状烃，现已扩展为通用有机化合物命名器，支持多官能团、环、杂环以及 R/S、E/Z 立体化学标注。
 ---
 
 ## 参考资料
 
-- [Hydrocarbon Namer](https://lailai0916.com/hydrocarbon-namer)
+- [Hydrocarbon Namer](https://lailai0916.github.io/hydrocarbon-namer/)
 
 ## 说明
 
-使用 AI 制作的化学工具，完成于 2026 年 3 月 24 日。
+初版于 2026 年 3 月 24 日完成，仅支持链状烃。2026 年 12 月 4 日，通用有机化合物命名器由 `general-namer` 合并至 `main`（[`7cf1e7a`](https://github.com/lailai0916/hydrocarbon-namer/commit/7cf1e7a)），新增多官能团、环和杂环命名，并修正立体化学判定及位置编号。
+
+在相同的 2-丁醇测试画法中，OH 画实楔得到 `(2R)-butan-2-ol`，画虚楔得到 `(2S)-butan-2-ol`；2-丁烯则标为 `(2E)-but-2-ene` 或 `(2Z)-but-2-ene`。170 项测试全部通过，RDKit 独立交叉核验 102/102 通过。
 
 :::warning
 
-本项目由 GPT-5.3-Codex (Extra High) 独立完成。
+初版由 GPT-5.3-Codex (Extra High) 独立完成。
 
 :::
 
