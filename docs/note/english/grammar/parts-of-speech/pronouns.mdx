@@ -1,54 +1,32 @@
 ---
 title: 代词
-description: 本文讲解英语代词的形式、指代与一致关系，辨析数量词及从句中的疑问词和关系词。
-summary: 代词的选择依次检查所指、句法功能、格和一致关系。人称与物主形式按同一范式对照，反身形式区分指回主语与亲自强调，相互形式表示成员之间的关系。数量表达按两者、整体数量和逐个分配分类，并区分主语中心与附加的 each；部分否定不等于全否定。one/ones 的替代按可数性、数和限定方式选择，是否同一对象由语境确定。疑问、指示、关系和内容从句中的同形词按功能识别，单数 they、前置介词后的 whom 及 what/which 的选择范围分别处理。
+description: 本文讲解英语人称、物主、反身、指示、疑问、不定等各类代词的形式与用法。
+summary: 英语代词的系统笔记。先以表格列出人称、物主、反身代词的三人称单复数形式，再讲人称代词的主格宾格及并列顺序、物主代词的形容词性与名词性、反身代词的反身与强调用法。随后覆盖相互代词、指示代词、疑问代词。不定代词分普通与复合两组，辨析 both/either/neither、other/another、some/any、few/little、many/much、each/every 等易混词。最后讲引导名词性从句的连接代词与引导定语从句的关系代词，并区分二者。
 ---
-
-## 参考资料
-
-- [英语语法精讲合集：代词 - 英语兔](https://www.bilibili.com/video/BV1XY411J7aG?p=15)
-- [Personal pronouns - British Council](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/personal-pronouns)
-- [Pronouns: indefinite (-body, -one, -thing, -where) - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-indefinite-body-one-thing)
 
 ## 简介
 
-**代词**（Pronoun）用来指称人、物或语境中的内容，常替代整个名词短语。
+代词（Pronoun）是代替名词或名词短语。
 
-- **依赖说话角色**：I、you 可直接指说话人和听者，不必先出现一个名词。
-- **依赖现场或话语**：this 可由手势、现场或前后文确定。
-- **不指具体对象**：「It is raining.」中 it 是语法主语，没有对应的某件事物。
-- **同形但功能不同**：this 可独立作代词，也可在名词前作限定词。
+$$
+\underbrace{\text{pronoun}}_{\text{代词}}
+=\underbrace{\text{pro}}_{\text{代替}}
++\underbrace{\text{noun}}_{\text{名词}}
+$$
 
-<EnglishExamples
-  title="同形形式的不同功能"
-  items={[
-    {
-      label: '独立指代',
-      sentence: 'This is useful.',
-      translation: '这很有用。',
-    },
-    {
-      label: '限定名词',
-      sentence: 'This book is useful.',
-      translation: '这本书很有用。',
-    },
-  ]}
-/>
+## 人称代词 & 物主代词 & 反身代词
 
-选择形式时，依次检查 **所指 → 句法功能 → 格与数 → 谓语及回指的一致关系**。
-
-## 人称、物主与反身代词
-
-### 形式表
+### 表格
 
 <table style={{ textAlign: 'center' }}>
   <thead>
     <tr>
-      <th rowSpan={2}>人称</th>
-      <th rowSpan={2}>数</th>
-      <th colSpan={2}>人称代词</th>
-      <th colSpan={2}>物主代词</th>
-      <th rowSpan={2}>反身代词</th>
+      <th rowSpan="2" colSpan="2">
+        人称 / 类别
+      </th>
+      <th colSpan="2">人称代词</th>
+      <th colSpan="2">物主代词</th>
+      <th rowSpan="2">反身代词</th>
     </tr>
     <tr>
       <th>主格</th>
@@ -59,7 +37,7 @@ summary: 代词的选择依次检查所指、句法功能、格和一致关系�
   </thead>
   <tbody>
     <tr>
-      <td rowSpan={2}>第一人称</td>
+      <td rowSpan="2">第一人称</td>
       <td>单数</td>
       <td>I</td>
       <td>me</td>
@@ -76,7 +54,7 @@ summary: 代词的选择依次检查所指、句法功能、格和一致关系�
       <td>ourselves</td>
     </tr>
     <tr>
-      <td rowSpan={2}>第二人称</td>
+      <td rowSpan="2">第二人称</td>
       <td>单数</td>
       <td>you</td>
       <td>you</td>
@@ -93,8 +71,8 @@ summary: 代词的选择依次检查所指、句法功能、格和一致关系�
       <td>yourselves</td>
     </tr>
     <tr>
-      <td rowSpan={4}>第三人称</td>
-      <td rowSpan={3}>单数</td>
+      <td rowSpan="4">第三人称</td>
+      <td rowSpan="3">单数</td>
       <td>he</td>
       <td>him</td>
       <td>his</td>
@@ -112,7 +90,7 @@ summary: 代词的选择依次检查所指、句法功能、格和一致关系�
       <td>it</td>
       <td>it</td>
       <td>its</td>
-      <td>—</td>
+      <td>its</td>
       <td>itself</td>
     </tr>
     <tr>
@@ -126,838 +104,456 @@ summary: 代词的选择依次检查所指、句法功能、格和一致关系�
   </tbody>
 </table>
 
-- 传统的形容词性物主代词对应 **物主限定词** my、your 等。
-- 传统的名词性物主代词对应 **独立物主形式** mine、yours 等。
-- it 没有与 mine 同样通用的独立物主形式，表中用 — 表示。of its own 等结构可以成立，不能因此将单独的 its 当作 mine 使用。
-
 ### 人称代词
 
-**人称代词**（Personal Pronoun）依照说话角色或语境指称人和事物；按当前句法功能选格。
+**人称代词**（Personal Pronoun）用于代替前文出现过的人或事物。
 
-#### 格与句法位置
+#### 主格
 
-- **普通限定分句的主语用主格**：疑问或倒装会改变表面顺序，不能按是否位于动词前判断。非限定分句另按结构选格，如 for **him** to leave。
-- **动词或介词的宾语用宾格**。
-- **并列结构逐项检查功能**。
-- **并列次序与格分开判断**：you and I、Anna and me 将自己放在后面是礼貌习惯；2-3-1 或担责时 I 放首位不是语法规则。
-- **表语区分语体**：me、her 等宾格形式用于自然的标准口语；I 等主格形式也见于很正式的传统用法。
+**主格** 在句中通常作 **主语**，位于动词前面。
 
-<EnglishExamples
-  title="表语代词的语体"
-  items={[
-    {
-      label: '口语宾格',
-      sentence: "It's me.",
-      analysis: ['自然的标准口语。'],
-    },
-    {
-      label: '口语宾格',
-      sentence: "That's her.",
-      analysis: ['自然的标准口语。'],
-    },
-    {
-      label: '正式主格',
-      sentence: 'It is I.',
-      analysis: ['很正式的传统用法。'],
-    },
-  ]}
-/>
+:::example
 
-<EnglishExamples
-  title="按句法功能选格"
-  items={[
-    {
-      sentence: 'He is a teacher.',
-      translation: '他是一名老师。',
-      label: '主格',
-    },
-    {
-      sentence: 'Are they ready?',
-      label: '疑问语序',
-      analysis: ['they 仍作主语，不按动词前后判断格。'],
-    },
-    {
-      sentence: 'I saw him yesterday.',
-      translation: '我昨天见到他了。',
-      label: '动词宾语',
-    },
-    {
-      sentence: 'This gift is for her.',
-      translation: '这份礼物是给她的。',
-      label: '介词宾语',
-    },
-    {
-      sentence: 'Anna and I are ready. I am ready.',
-      label: '并列主语逐项检查',
-      analysis: ['Anna and I are ready. 对应 I am ready.'],
-    },
-    {
-      sentence: 'She invited Anna and me. She invited me.',
-      label: '并列宾语逐项检查',
-      analysis: ['She invited Anna and me. 对应 She invited me.'],
-    },
-  ]}
-/>
+- **He** is a teacher.（他是一名老师。）
+- **They** are playing football.（他们在踢足球。）
 
-代词还需有清楚的所指。「Anna told Lisa that she had passed.」中 she 可以指 Anna 或 Lisa；需要消除歧义时重复姓名。
+:::
 
-#### 单数 they
+#### 宾格
 
-**单数 they**（Singular They）指性别未知、无需说明性别的人，或使用 they 作为代词的特定个体。
+**宾格** 在句中通常作 **宾语**，位于 **动词** 或 **介词** 后面。
 
-- **人称与物主形式**：主格 they，宾格 them，物主限定词 their，独立物主形式 theirs。
-- **反身形式**：themselves；也见 themself，具体采用哪种形式按所用词典或体例。
+:::example
 
-<EnglishExamples
-  title="单数 they 的一致关系"
-  items={[
-    {
-      sentence: 'Someone has left their umbrella.',
-      label: '主语单数与回指',
-      translation: '有人落下了伞。',
-      analysis: ['someone 作主语仍接单数谓语。'],
-    },
-    {
-      sentence: 'Every student has a password. They are expected to keep it private.',
-      label: '跨句回指',
-      translation: '每名学生都有密码，应妥善保管。',
-      analysis: ['回指的 they 保留 are、have 等形式，不用 they is。'],
-    },
-  ]}
-/>
+- I saw **him** yesterday.（我昨天见到他了。）
+- This gift is for **her**.（这份礼物是给她的。）
 
-- 语义上只有一个人，不会使 they 采用 he/she 的动词形式；everyone 接 has 与回指用 their 可以同时成立。
-- he or she、his or her 是另一套表达，现代标准英语也广泛接受单数 they；考试给定人称或选项时，按所指定结构判断。
+:::
 
-#### it 的非指称用法
+:::tip
 
-it 的非指称用法按天气、时间和形式主语等结构分别识别：
+人称代词的并列顺序：**第二人称 → 第三人称 → 第一人称**（2-3-1），即 **you and I**、**he and I**、**you, he and I**。
 
-<EnglishExamples
-  title="it 的非指称用法"
-  items={[
-    {
-      label: '天气',
-      sentence: 'It is raining.',
-      translation: '正在下雨。',
-      analysis: ['it 不指某件事物，仍占据语法主语位置。'],
-    },
-    {
-      label: '时间',
-      sentence: "It is five o'clock.",
-      translation: '现在是 5 点。',
-      analysis: ['it 用于表达时间。'],
-    },
-    {
-      label: '形式主语',
-      sentence: 'It is important to practise.',
-      translation: '练习很重要。',
-      analysis: ['it 占据主语位置，不定式内容后置。'],
-    },
-  ]}
-/>
+承认错误或承担责任时，将 **第一人称放在前面**（1-2-3），即 **I and you are to blame**。
+
+:::
+
+:::example
+
+- **You and I** are good friends.（你和我是好朋友。）_(常态顺序)_
+- **I and Tom** broke the window.（我和 Tom 打破了窗户。）_(担责顺序)_
+
+:::
 
 ### 物主代词
 
-物主形式表达所属或关联，分为依存形式与独立形式：
+**物主代词**（Possessive Pronoun）表示 **所属关系**，分为 **形容词性** 和 **名词性** 两种。
 
-- **后接名词短语**：物主限定词限定后面的名词。
-- **独立使用**：独立物主形式的所指名词可从语境恢复。
-- **双重所有格**：a friend of **mine**，不用 a friend of my。
-- **限定位置**：my、this、the 不叠占同一中心限定位置，用 my book，不用 the my book，详见 [冠词](/docs/note/english/grammar/parts-of-speech/articles)。
+#### 形容词性
 
-<EnglishExamples
-  title="物主限定与独立物主形式"
-  items={[
-    {
-      label: '限定名词',
-      sentence: 'My book is on the desk.',
-      translation: '我的书在桌上。',
-      analysis: ['my 限定 book。'],
-    },
-    {
-      label: '独立物主形式',
-      sentence: 'This book is mine.',
-      translation: '这本书是我的。',
-      analysis: ['mine 独立作表语，所指名词由语境恢复。'],
-    },
-    {
-      label: '独立物主形式作主语',
-      sentence: 'Yours is on the shelf.',
-      translation: '你的在架子上。',
-      analysis: ['yours 的所指名词可从语境恢复。'],
-    },
-  ]}
-/>
+**形容词性物主代词** 后必须加 **名词**，作 **定语**。
 
-按是否含动词区分同音形式：
+:::example
 
-- **its / it's**：its 表所属；it's 缩写 it is 或 it has。
+- **My** book is on the desk.（我的书在桌子上。）
+- **Their** house is large.（他们的房子很大。）
 
-<EnglishExamples
-  title="its 与 it's"
-  items={[
-    {
-      label: 'its 表所属',
-      sentence: 'The dog wagged its tail.',
-      translation: '狗摇了摇尾巴。',
-    },
-    {
-      label: 'it is 的缩写',
-      sentence: "It's raining.",
-      translation: '正在下雨。',
-      analysis: ["it's 在这里展开为 it is。"],
-    },
-    {
-      label: 'it has 的缩写',
-      sentence: "It's been a long day.",
-      translation: '真是漫长的一天。',
-      analysis: ["it's 在这里展开为 it has；has 后接过去分词 been。"],
-    },
-  ]}
-/>
+:::
 
-- **their / they're**：their 表所属，they're 缩写 they are。
-- **your / you're**：your 表所属，you're 缩写 you are。
-- **whose / who's**：whose 表所属，who's 缩写 who is 或 who has，不能把所有 's 都展开为 is。
+#### 名词性
+
+**名词性物主代词** 后 **不加名词**，本身相当于「形容词性物主代词 + 名词」。
+
+$$
+\underbrace{\text{形容词性物主代词}+\text{名词}}_{\text{my book}}
+=\underbrace{\text{名词性物主代词}}_{\text{mine}}
+$$
+
+:::example
+
+- This book is **mine**.（这本书是我的。）_(= my book)_
+- **Yours** is on the shelf.（你的在架子上。）_(= your book)_
+
+:::
+
+:::tip
+
+**its** 与 **it's**、**their** 与 **they're**、**your** 与 **you're**、**whose** 与 **who's** 是常见的拼写混淆。带 `'s` / `'re` 的都是 **be 动词缩写**，不是物主代词。
+
+:::
+
+:::example
+
+- The dog wagged **its** tail.（那条狗摇了摇它的尾巴。）_(物主代词)_
+- **It's** raining.（下雨了。）_(= it is)_
+
+:::
 
 ### 反身代词
 
-**反身代词**（Reflexive Pronoun）在局部结构中指回相应的主语；用于强调时，也可突出某人亲自做某事。
+**反身代词**（Reflexive Pronoun）由「物主代词 / 宾格 + -self / -selves」构成，表示 **动作回到主语自身**。
 
-- **可理解宾语的省略**：wash、dress 可不明说反身宾语，如「She washed and dressed.」。
+#### 反身用法
 
-<EnglishExamples
-  title="反身、强调与普通宾格"
-  items={[
-    {
-      sentence: 'He hurt himself.',
-      label: '反身宾语',
-      translation: '他伤到了自己。',
-    },
-    {
-      sentence: 'She taught herself English.',
-      label: '反身宾语',
-      translation: '她自学英语。',
-    },
-    {
-      sentence: 'He hurt him.',
-      label: '与他人对比',
-      analysis: ['him 按这一局部结构的普通解读指另一个男性，与 himself 不同。'],
-    },
-    {
-      sentence: 'The president himself answered.',
-      label: '亲自强调',
-      analysis: ['去掉强调成分后，句子骨架仍成立。'],
-    },
-    {
-      sentence: 'I did the work myself.',
-      translation: '这活儿是我自己做的。',
-      label: '亲自强调',
-      analysis: ['去掉强调成分后，句子骨架仍成立。'],
-    },
-    {
-      sentence: 'I took my bag with me.',
-      label: '非反身的同指结构',
-      analysis: ['with me 自然，不因 me 与主语同指就一律改成 myself。'],
-    },
-    {
-      sentence: 'Please contact Anna or me.',
-      label: '宾格与礼貌',
-      analysis: ['本句按普通宾语表达用 me，不能将 myself 当作更礼貌的宾格通用替代。'],
-    },
-  ]}
-/>
+当句子的 **主语** 与 **宾语** 是 **同一个人 / 物** 时，宾语必须用反身代词。
 
-常见搭配按意义归组：
+:::example
 
-- **独自或独立完成**：by oneself，如 by myself；I did it myself 强调亲自做，不必表示无人陪同或帮助。
-- **自我活动**：enjoy oneself（玩得开心）、teach oneself（自学）。
-- **自取或放松**：help oneself to（自取食物等）、make oneself at home（不拘束）。
-- **投入活动**：lose oneself in（沉浸于）。
+- He hurt **himself**.（他伤到了自己。）
+- Take care of **yourself**.（照顾好你自己。）
+- The cat is washing **itself**.（那只猫在给自己梳洗。）
+
+:::
+
+反身代词也常用于固定短语：
+
+| 短语                 | 含义         |
+| :------------------- | :----------- |
+| by oneself           | 独自；独立地 |
+| help oneself to      | 自取（食物） |
+| enjoy oneself        | 玩得开心     |
+| teach oneself        | 自学         |
+| make oneself at home | 别拘束       |
+| lose oneself in      | 沉浸于       |
+
+#### 强调用法
+
+反身代词放在 **被强调的名词或代词之后**，或 **句末**，起 **强调作用**，去掉不影响句子结构，这种用法又称 **强调代词**（Emphatic Pronoun）。
+
+:::example
+
+- The president **himself** answered the phone.（总统亲自接了电话。）
+- I did the work **myself**.（这活儿是我自己做的。）
+
+:::
+
+:::tip
+
+如何区分「反身用法」与「强调用法」：
+
+- **反身**：充当句子成分（宾语 / 表语），去掉句子不完整。
+- **强调**：不充当句子成分，去掉句子仍完整。
+
+:::
 
 ## 相互代词
 
-**相互代词**（Reciprocal Pronoun）each other、one another 表示成员之间的关系；现代英语中两者都可用于两者或多者。
+**相互代词**（Reciprocal Pronoun）表示动作 **互相之间** 发生，只有两个：**each other** 和 **one another**。
 
-相互形式的所有格用 each other's、one another's，不用 each others'。
+|    代词     |   传统区分（已弱化）    |                             示例                              |
+| :---------: | :---------------------: | :-----------------------------------------------------------: |
+| each other  |      两者 **之间**      |   Tom and Jerry love **each other**.（Tom 和 Jerry 相爱。）   |
+| one another | **三者及以上** 相互之间 | The team members trust **one another**.（团队成员彼此信任。） |
 
-<EnglishExamples
-  title="相互关系与反身关系"
-  items={[
-    {
-      label: '成员相互帮助',
-      sentence: 'The students helped each other / one another.',
-      translation: '学生们相互帮助。',
-    },
-    {
-      label: '相互形式的所有格',
-      sentence: "They read each other's notes.",
-      translation: '他们读对方的笔记。',
-      analysis: ["所有格为 each other's、one another's，不是 each others'。"],
-    },
-    {
-      label: '反身关系',
-      sentence: 'They looked at themselves in the mirror.',
-      translation: '他们在镜子里看自己。',
-      analysis: ['指看自己。'],
-    },
-    {
-      label: '相互关系',
-      sentence: 'They looked at each other.',
-      translation: '他们看着彼此。',
-      analysis: ['指看彼此。'],
-    },
-  ]}
-/>
+:::tip
 
-## 指示与疑问
+现代英语中 **each other** 与 **one another** 已基本通用，「两者 / 多者」的区分仅在严格的正式写作中保留。
 
-### 指示与替代
+相互代词有 **所有格** 形式：**each other's**、**one another's**。
 
-- **近指**：this 用于单数，these 用于复数。
-- **远指或回指**：that 用于单数，those 用于复数。
-- **事件或话语**：this、that 也可指整件事，远近不必是物理距离。
-- **电话惯用表达**：用 this/that 识别通话双方，不按中文我、你的词形直接替换。
+:::
 
-<EnglishExamples
-  title="指示指称与电话表达"
-  items={[
-    {
-      label: 'this 单数',
-      sentence: 'This is my book.',
-      translation: '这是我的书。',
-    },
-    {
-      label: 'these 复数',
-      sentence: 'These are my friends.',
-      translation: '这些是我的朋友。',
-    },
-    {
-      label: 'that 远指或回指',
-      sentence: 'That is what I mean.',
-      translation: '那就是我的意思。',
-    },
-    {
-      label: 'those 复数',
-      sentence: 'Those are yours.',
-      translation: '那些是你的。',
-    },
-    {
-      label: '电话中自报身份',
-      sentence: 'This is Anna speaking.',
-      translation: '我是 Anna。',
-    },
-    {
-      label: '电话中询问身份',
-      sentence: 'Is that Lisa?',
-      translation: '你是 Lisa 吗？',
-    },
-  ]}
-/>
+:::example
 
-比较与替代时，先检查名词的可数性、数和限定方式，再结合语境判断是否指同一对象：
+- They borrowed **each other's** notes.（他们互相借用了对方的笔记。）
 
-one/ones 替代可数名词，one 用于单数，ones 用于复数；限定方式影响所指。
+:::
 
-<EnglishExamples
-  title="先判名词类型再选择替代形式"
-  items={[
-    {
-      sentence: 'I lost my pen, but later found it.',
-      translation: '我丢了钢笔，但后来找到了它。',
-      label: 'it：同一对象',
-      analysis: ['仍是原来那支笔。'],
-    },
-    {
-      sentence: 'I lost my pen, so I bought one.',
-      translation: '我丢了钢笔，所以又买了一支。',
-      label: 'one：同类对象',
-      analysis: ['引入同类中的另一支笔。'],
-    },
-    {
-      sentence: 'These pens are blue; the red ones are mine.',
-      label: 'ones：复数替代',
-      analysis: ['用 ones 替代复数 pens。'],
-    },
-    {
-      sentence: 'I found my pen—the one I lost yesterday.',
-      label: '限定方式与同一性',
-      analysis: ['the one 仍指原来那支笔，one 不必表示换成另一对象。'],
-    },
-    {
-      sentence: 'Have you got any milk? Can I borrow some?',
-      label: '不可数义项',
-      analysis: ['用 some 指一定量的牛奶，不用 one 替代 milk 的物质义。'],
-    },
-    {
-      sentence: 'The weather here is warmer than that in Beijing.',
-      label: 'that：单数或不可数比较项',
-      analysis: ['对应 the weather。'],
-    },
-    {
-      sentence: 'The houses here are cheaper than those in London.',
-      label: 'those：复数比较项',
-      analysis: ['对应 the houses。'],
-    },
-  ]}
-/>
+## 指示代词
 
-### 疑问形式
+**指示代词**（Demonstrative Pronoun）用于 **指示** 特定的人或物，共 4 个。
 
-- **who**：询问人的身份，作主语或宾语。
-- **whom**：人的宾格形式，偏正式。
-- **whose**：询问所属，可独立使用或限定名词。
-- **what**：不先建立一组备选项。
-- **which**：从语境建立的备选范围选择，也能选人。
+| 代词  |  数  |      距离 / 时间      |                     示例                      |
+| :---: | :--: | :-------------------: | :-------------------------------------------: |
+| this  | 单数 | 近指（空间 / 时间近） |     **This** is my book.（这是我的书。）      |
+| these | 复数 | 近指（空间 / 时间近） | **These** are my friends.（这些是我的朋友。） |
+| that  | 单数 | 远指（空间 / 时间远） |  **That** was a long day.（那一天很漫长。）   |
+| those | 复数 | 远指（空间 / 时间远） |  **Those** were the days.（那些日子真好。）   |
 
-what/which 的区别是提问时怎样设定范围，不是客观世界中的选项是否有限。
+### 用法
 
-<EnglishExamples
-  title="疑问形式与选择范围"
-  items={[
-    {
-      label: '询问主语',
-      sentence: 'Who called?',
-      translation: '谁打了电话？',
-    },
-    {
-      label: '询问宾语',
-      sentence: 'Who did you see?',
-      translation: '你看见了谁？',
-    },
-    {
-      label: '正式宾格',
-      sentence: 'Whom did you invite?',
-      translation: '你邀请了谁？',
-    },
-    {
-      label: '独立询问所属',
-      sentence: 'Whose is this?',
-      translation: '这是谁的？',
-    },
-    {
-      label: '限定名词询问所属',
-      sentence: 'Whose book is this?',
-      translation: '这是谁的书？',
-    },
-    {
-      label: '未预设备选范围',
-      sentence: 'What do you want?',
-      translation: '你想要什么？',
-    },
-    {
-      label: '未预设颜色范围',
-      sentence: 'What colour is it?',
-      translation: '它是什么颜色？',
-      analysis: ['提问时没有先把颜色设定为一组已建立的备选项。'],
-    },
-    {
-      label: '已给定备选项',
-      sentence: 'Which do you prefer, tea or coffee?',
-      translation: '茶和咖啡，你更喜欢哪一种？',
-    },
-    {
-      label: '从人中选择',
-      sentence: 'Which of the students won?',
-      translation: '这些学生中谁赢了？',
-    },
-    {
-      label: '已建立颜色范围',
-      sentence: 'Which colour do you prefer?',
-      translation: '你更喜欢哪种颜色？',
-      analysis: ['把颜色当作一组已建立的备选项。'],
-    },
-  ]}
-/>
+|      用法       |                                      示例                                      |
+| :-------------: | :----------------------------------------------------------------------------: |
+|   指代人或物    |                    **This** is my brother.（这是我弟弟。）                     |
+| 电话 / 介绍他人 |            **This** is Tom speaking.（我是 Tom。） _(电话自我介绍)_            |
+|  避免重复名词   | The weather here is better than **that** of Beijing.（这里的天气比北京的好。） |
+| 指代前文 / 后文 |                  **That** is what I mean.（那就是我的意思。）                  |
 
-介词的位置决定正式宾格形式的用法：
+:::tip
 
-- **介词前置的正式结构**：前置介词后用宾格 whom。
-- **介词留在句末的自然口语**：可用 who。
+电话中介绍自己用 **this**（这里），询问对方用 **that**（那边）：
 
-<EnglishExamples
-  title="疑问句中的介词位置"
-  items={[
-    {
-      label: '前置介词',
-      sentence: 'To whom did you speak?',
-      translation: '你和谁说了话？',
-    },
-    {
-      label: '句末介词',
-      sentence: 'Who did you speak to?',
-      translation: '你和谁说了话？',
-    },
-  ]}
-/>
+- This is Tom (speaking).（我是 Tom。）_(我是 Tom)_
+- Is **that** Jerry?（你是 Jerry 吗？）_(你是 Jerry 吗?)_
 
-因此，正式结构中前置介词后用 whom，不等于句末有介词时也不能用 who。
+这与中文「我是…… / 您是……」的指向相反，需特别注意。
 
-## 不定与数量
+:::
 
-一些词既可独立指代，也可在名词前限定；every 则需接名词或 one，不直接独立使用。
+## 疑问代词
 
-<EnglishExamples
-  title="独立指代与限定名词"
-  items={[
-    {
-      label: '独立指代',
-      sentence: 'Some are missing.',
-    },
-    {
-      label: '限定名词',
-      sentence: 'Some books are missing.',
-    },
-  ]}
-/>
+**疑问代词**（Interrogative Pronoun）用于构成 **特殊疑问句**，对人、物、所属等提问。
 
-### 两者与整体
+| 代词  |    询问对象    |       在从句中成分        |                       示例                       |
+| :---: | :------------: | :-----------------------: | :----------------------------------------------: |
+|  who  |   人（主格）   |        主语 / 表语        |      **Who** is calling?（是谁在打电话？）       |
+| whom  |   人（宾格）   |     动词 / 介词的宾语     |   To **whom** did you speak?（你和谁说话了？）   |
+| whose |    所属关系    |       定语 / 名词性       |     **Whose** book is this?（这是谁的书？）      |
+| what  |  事物 / 职业   | 主语 / 宾语 / 表语 / 定语 |      **What** do you want?（你想要什么？）       |
+| which | 一定范围内选择 |    主语 / 宾语 / 定语     | **Which** color do you like?（你喜欢哪种颜色？） |
 
-明确涉及两者时，区分以下 3 个量词：
+:::tip
 
-- **both**：两者都，如 both answers、both of them；作主语用复数。
-- **either**：两者中任一，如 either answer、either of them；正式写作按单数。
-- **neither**：两者都不，如 neither answer、neither of them；正式写作按单数。
+**what** 与 **which** 的区别：
 
-<EnglishExamples
-  title="两者范围中的一致关系"
-  items={[
-    {
-      label: 'both 复数',
-      sentence: 'Both are correct.',
-      translation: '两个都正确。',
-    },
-    {
-      label: 'either 单数',
-      sentence: 'Either is fine.',
-      translation: '两个中任一个都可以。',
-    },
-    {
-      label: 'neither 单数',
-      sentence: 'Neither is correct.',
-      translation: '两个都不正确。',
-    },
-  ]}
-/>
+- **what**：在 **无限定范围** 内提问。
+- **which**：在 **限定范围** 内选择。
 
-指整个集合或总量时，另看所指的数：
+例如「你喜欢什么颜色？」是 _What color do you like?_；「红色和蓝色你喜欢哪种？」是 _Which color do you like, red or blue?_
 
-- **all + 可数复数**：全部成员，如 all the books。
-- **all + 不可数**：整个量或情状，如 all the water。
-- **none + 不可数所指**：没有任何量，用单数谓语。
-- **none of + 可数复数**：没有一个，单复数谓语均有标准用例；单数可突出没有任何一个，复数可按多个成员组织一致关系。
+:::
 
-<EnglishExamples
-  title="整体数量与 none 的一致关系"
-  items={[
-    {
-      label: '多个成员',
-      sentence: 'All are ready.',
-      translation: '所有人都准备好了。',
-    },
-    {
-      label: '整个情状',
-      sentence: 'All is well.',
-      translation: '一切都好。',
-    },
-    {
-      label: '不可数总量',
-      sentence: 'None of the water was wasted.',
-      translation: '这些水一点也没浪费。',
-    },
-    {
-      label: '可数复数所指',
-      sentence: 'None of the answers is/are correct.',
-      translation: '这些答案都不正确。',
-      analysis: ['单复数谓语均有标准用例；单数可突出没有任何一个，复数可按多个成员组织一致关系。'],
-    },
-  ]}
-/>
+:::tip
 
-范围与语体另行检查：
+口语中 **who** 常代替 **whom** 作宾语，但在介词之后必须用 **whom**：
 
-- **否定对象范围**：明确否定两者时，用 neither 更直接；none 也能否定不可数的量，不限于 3 个及以上对象。
-- **一致关系的语体**：either/neither of + 复数名词在非正式英语中可见复数谓语；正式写作和多数学校语法题取单数。
+- **Who** did you see?（你见到了谁？）_(口语)_
+- To **whom** did you speak?（你和谁说话了？）_(正式)_
 
-### 逐个分配
+:::
 
-<EnglishExamples
-  title="each 的位置与一致关系"
-  items={[
-    {
-      sentence: 'Each of the students has a book.',
-      translation: '每个学生都有一本书。',
-      label: 'each 作主语中心',
-      analysis: ['单数谓语与 each 一致。'],
-    },
-    {
-      sentence: 'The students each have a book.',
-      translation: '学生们每人都有一本书。',
-      label: 'each 为附加分配成分',
-      analysis: ['主语中心是复数 students。'],
-    },
-  ]}
-/>
+## 不定代词
 
-- **each 可独立使用**：「Each is different.」；each of us、each student 均成立。
-- **every 不直接独立使用**：every student、every one of us，不用 every of us。
-- **数量范围**：each 可用于 2 个及以上成员；every 的常见分配用法面向 3 个及以上成员，明确仅两者时用 both 或 each 更自然。
-- **every + 数量间隔**：every two days 表每两天一次，即隔一天；它按每个两天的间隔组织，不是 every + 单数名词规则的反例。
+**不定代词**（Indefinite Pronoun）指代 **不确定的** 人或事物，分为 **普通不定代词** 和 **复合不定代词**。
 
-否定的位置决定范围：
+### 普通不定代词
 
-- **not both**：两个不全成立，至少一个不成立；不保证恰好有一个成立。
-- **neither**：两个都不成立。
-- **not all**：并非全部成立；**none**：没有一个成立。部分否定不能直接改写为全部否定。
-- **on either side of the road**：道路两侧各一边，不能只因 either 表任一就译为仅道路一边。
+#### both & either & all & neither & none
 
-### 不定数量
+按 **数量** 与 **肯定 / 否定** 区分：
 
-|     对象     | 少，近乎没有 | 少，但有一些  |      多      |
-| :----------: | :----------: | :-----------: | :----------: |
-| 复数可数名词 | few friends  | a few friends | many friends |
-|  不可数名词  | little time  | a little time |  much time   |
+|  代词   |    数量    | 肯否 |      语义       |                 示例                  |
+| :-----: | :--------: | :--: | :-------------: | :-----------------------------------: |
+|  both   |    两者    | 肯定 |     两者都      |   **Both** are right.（两者都对。）   |
+| either  |    两者    | 肯定 | 两者中任一 / 都 |   **Either** will do.（哪个都行。）   |
+| neither |    两者    | 否定 |    两者都不     | **Neither** is right.（两者都不对。） |
+|   all   | 三者及以上 | 肯定 |     全部都      |   **All** are here.（大家都到了。）   |
+|  none   | 三者及以上 | 否定 |    全部都不     |   **None** is here.（一个都没到。）   |
 
-- few/little 强调数量少或不足，a few/a little 肯定仍有一些；这是语义与语用倾向，不等于说话人的情绪必然消极或积极。
-- quite a few 表相当多，不能逐字解释为很少。
-- a lot of/lots of 可接复数可数或不可数名词，如 a lot of books、a lot of time。
-- 普通肯定句中单独的 much 较正式；日常常用 a lot of。否定、疑问及 so、too 等修饰结构中用 much 自然。
+:::tip
 
-<EnglishExamples
-  title="much 与 a lot of 的语境"
-  items={[
-    {
-      label: '日常肯定句',
-      sentence: 'We have a lot of time.',
-      translation: '我们有很多时间。',
-    },
-    {
-      label: '否定句',
-      sentence: "We don't have much time.",
-      translation: '我们没有多少时间。',
-    },
-    {
-      label: 'too 修饰 much',
-      sentence: 'There is too much noise.',
-      translation: '噪声太大了。',
-    },
-  ]}
-/>
+- **both** 作主语时谓语用 **复数**。
+- **either / neither** 作主语时谓语用 **单数**。
+- **all / none** 作主语时，可数用复数、不可数用单数。
 
-some/any 按数量意义及语境判断：
+:::
 
-- **some 表一定数量**：肯定有一些。
-- **some 用于提供或期待肯定回应**：不是所有问句都用 any。
-- **any 用于疑问、否定或条件**：询问不预设一定存在，条件则把存在作为条件。
-- **any 表自由选择**：不限于否定或疑问。
+:::example
 
-<EnglishExamples
-  title="some 与 any 的数量语境"
-  items={[
-    {
-      label: '肯定存在',
-      sentence: 'I have some questions.',
-      translation: '我有一些问题。',
-    },
-    {
-      label: '提供物品',
-      sentence: 'Would you like some tea?',
-      translation: '你想喝点茶吗？',
-    },
-    {
-      label: '不预设存在的询问',
-      sentence: 'Do you have any questions?',
-      translation: '你有什么问题吗？',
-    },
-    {
-      label: '否定存在',
-      sentence: "I don't have any questions.",
-      translation: '我没有任何问题。',
-    },
-    {
-      label: '存在作为条件',
-      sentence: 'If you have any questions, ask me.',
-      translation: '如果你有什么问题，就问我。',
-    },
-    {
-      label: '自由选择',
-      sentence: 'Any student can apply.',
-      translation: '任何学生都可以申请。',
-    },
-  ]}
-/>
+- **Both** of them **are** my friends.（他们两个都是我的朋友。）
+- **Neither** of the answers **is** correct.（这两个答案都不对。）
+- **None** of the water **was** wasted.（这些水一点也没浪费。）
 
-### 其他与剩余
+:::
 
-- **another**：再一个或另一个，如 another book；后接数量短语时还可说 another two days（再两天）。
-- **other + 名词**：other books、other information；前有适当限定词时也可接单数，如 my other hand、one other question。
-- **others 独立使用**：后面不再直接接名词。
-- **the other**：已确定的另一个，如 one hand ... the other；也可限定复数，如 the other students。
-- **the others**：某组其余全部，独立使用。
+#### other & another & others & the other & the others
 
-<EnglishExamples
-  title="others 与 the others"
-  items={[
-    {
-      label: '泛指其他成员',
-      sentence: 'Some stayed; others left.',
-      translation: '有些人留了下来，其他人离开了。',
-    },
-    {
-      label: '其余全部',
-      sentence: 'Three left; the others stayed.',
-      translation: '3 人离开，其余人留了下来。',
-    },
-  ]}
-/>
+|    代词    |        含义        |           限定性           |            说明             |
+| :--------: | :----------------: | :------------------------: | :-------------------------: |
+|  another   |       另一个       | 不限定（从多个中再取一个） |    后接 **单数可数名词**    |
+|   other    |       其他的       |          形容词性          |  后接 **名词**，通常用复数  |
+|   others   |    其他人 / 物     |       不限定（泛指）       | =other + 复数名词，泛指其他 |
+| the other  | 另一个（两者中的） |     限定（两者剩下的）     |          通常单数           |
+| the others |   其余的（全部）   |  限定（一组中剩下的全部）  |   = the other + 复数名词    |
+
+:::tip
+
+记忆口诀：**one... the other**（两个之间），**some... others**（多个泛指），**some... the others**（多个中剩下全部）。
+
+:::
+
+:::example
+
+- I have two pens; one is red, **the other** is blue.（我有两支笔，一支是红的，另一支是蓝的。）
+- Some students like math, **others** like English.（有些学生喜欢数学，另一些喜欢英语。）
+- Of the ten apples, three are rotten and **the others** are fresh.（这十个苹果里，三个烂了，其余的都是新鲜的。）
+- Would you like **another** cup of tea?（你要再来一杯茶吗？）
+
+:::
+
+#### some & any
+
+二者均表示「**一些**」，区别在 **句型**。
+
+| 代词 |           典型句型            |                                              示例                                              |
+| :--: | :---------------------------: | :--------------------------------------------------------------------------------------------: |
+| some | 肯定句、表请求 / 邀请的疑问句 | I have **some** questions.（我有一些问题。） / Would you like **some** tea?（你要来点茶吗？）  |
+| any  |  否定句、一般疑问句、条件句   | I don't have **any** money.（我没有钱。） / Do you have **any** questions?（你有什么问题吗？） |
+
+:::tip
+
+**any** 出现在肯定句中表示「**任何一个**」，强调泛指。
+
+:::
+
+:::example
+
+- **Any** child can do this.（任何一个孩子都能做到。）_(任何一个孩子)_
+- You may take **any** book you like.（你可以拿任何你喜欢的书。）
+
+:::
+
+#### few & a few & little & a little
+
+按 **可数 / 不可数** 与 **肯定 / 否定** 区分：
+
+|   代词   |  修饰对象  |     语义倾向     |                   示例                    |
+| :------: | :--------: | :--------------: | :---------------------------------------: |
+|   few    |  可数名词  | 否定（几乎没有） |  He has **few** friends. _(没什么朋友)_   |
+|  a few   |  可数名词  |   肯定（一些）   | He has **a few** friends. _(有几个朋友)_  |
+|  little  | 不可数名词 | 否定（几乎没有） |  There is **little** water. _(几乎没水)_  |
+| a little | 不可数名词 |   肯定（一些）   | There is **a little** water. _(有一些水)_ |
+
+:::tip
+
+加上 **a** 后语义由 **消极** 转为 **积极**，这是该组词最易混淆之处。
+
+:::
+
+#### many & much
+
+二者均表示「**许多**」，按 **可数 / 不可数** 区分。
+
+| 代词 |  修饰对象  |                  示例                  |
+| :--: | :--------: | :------------------------------------: |
+| many |  可数名词  | I have **many** books.（我有很多书。） |
+| much | 不可数名词 | There is **much** water.（有很多水。） |
+
+:::tip
+
+**a lot of** / **lots of** 可同时修饰可数与不可数名词，是 **many** / **much** 的常用替代，在口语中更自然。
+
+**much** 在肯定句中较少单独使用，常用于否定句和疑问句。
+
+:::
+
+#### each & every
+
+二者均表示「**每一个**」，但 **侧重点** 不同。
+
+| 代词  |        侧重点        |     词性      |                         示例                         |
+| :---: | :------------------: | :-----------: | :--------------------------------------------------: |
+| each  |   **个体**（逐个）   | 代词 / 形容词 | **Each** of us has a book.（我们每个人都有一本书。） |
+| every | **整体**（无一例外） |   仅形容词    |  **Every** student must come.（每个学生都必须来。）  |
+
+:::tip
+
+- **each** 可单独作主语 / 宾语；**every** 只能作 **定语**。
+- **each** 用于 **两者及以上**；**every** 用于 **三者及以上**。
+- 谓语都用 **单数**。
+
+:::
+
+:::example
+
+- **Each** of the students has a textbook.（每个学生都有一本教科书。）
+- **Every** student has a textbook.（每个学生都有一本教科书。）
+
+:::
 
 ### 复合不定代词
 
-|      结尾      |   some-   |   any-   |   every-   |   no-   |
-| :------------: | :-------: | :------: | :--------: | :-----: |
-|   -one（人）   |  someone  |  anyone  |  everyone  | no one  |
-|  -body（人）   | somebody  | anybody  | everybody  | nobody  |
-| -thing（事物） | something | anything | everything | nothing |
+由 **some- / any- / every- / no-** 加 **-one / -body / -thing** 构成 12 个 **复合不定代词**。
 
-- **作主语**：接单数谓语；回指人时可用单数 they。
+|  类别  |   some-   |   any-   |   every-   |   no-   |
+| :----: | :-------: | :------: | :--------: | :-----: |
+|  -one  |  someone  |  anyone  |  everyone  | no one  |
+| -body  | somebody  | anybody  | everybody  | nobody  |
+| -thing | something | anything | everything | nothing |
 
-<EnglishExamples
-  title="复合不定代词与回指"
-  items={[
-    {
-      label: '单数一致',
-      sentence: 'Everyone is ready.',
-      translation: '每个人都准备好了。',
-    },
-    {
-      label: '单数一致与单数 they',
-      sentence: 'Everyone has brought their ticket.',
-      translation: '每个人都带了自己的票。',
-    },
-  ]}
-/>
+:::tip
 
-- **后接修饰语**：something **important**、nothing **to say**，不用把形容词机械前置。
-- **拼写**：no one 分写，英式英语也见 no-one。
-- **-one/-body**：多数场景可互换，不按书面或口语一刀切。
-- **否定范围**：下列 2 句均可表达没见到任何人；标准英语不叠成「I didn't see no one.」表达同一个单重否定。
+复合不定代词的用法要点：
 
-<EnglishExamples
-  title="anyone 与 no one 的否定表达"
-  items={[
-    {
-      label: '谓语否定',
-      sentence: "I didn't see anyone.",
-      translation: '我没见到任何人。',
-    },
-    {
-      label: 'no one 表否定',
-      sentence: 'I saw no one.',
-      translation: '我没见到任何人。',
-    },
-  ]}
-/>
+1. 作主语时谓语用 **单数**。
+2. 形容词 **后置** 修饰（something **important**，不是 ~~important something~~）。
+3. **no one** 是唯一 **分写** 的形式，其余都连写。
+4. **-one** 与 **-body** 含义相同，前者更书面。
 
-## 从句中的代词
+:::
 
-### 结构与功能
+:::example
 
-同一个 who、what、which 或 that，先按所在结构分类，再判断从句内部功能。
+- **Someone** is knocking at the door.（有人在敲门。）
+- I have **nothing important** to say.（我没什么重要的话要说。）
+- **Everyone** **was** happy.（每个人都很开心。）
 
-- 传统的 **连接代词** 引导名词性从句，并在从句内部作成分。
-- 传统的 **关系代词** 引导关系从句，关联先行内容并在内部作成分；现代语法对部分形式另有分析。
+:::
 
-<EnglishExamples
-  title="同形词在不同从句中的功能"
-  items={[
-    {
-      sentence: 'What do you need?',
-      label: '直接疑问',
-      analysis: ['直接提出问题，what 作 need 的宾语。'],
-    },
-    {
-      sentence: 'I wonder which book she chose.',
-      label: '间接疑问',
-      analysis: ['从句作 wonder 的宾语，which 在从句内限定 book。'],
-    },
-    {
-      sentence: 'the book which she chose',
-      label: '普通关系从句',
-      analysis: ['从句修饰名词 book，which 作 chose 的宾语。'],
-    },
-    {
-      sentence: 'What she chose surprised me.',
-      label: '融合关系结构',
-      analysis: ['整体接近 the thing that she chose，并作主语。'],
-    },
-    {
-      sentence: 'I know that she left.',
-      label: '内容从句',
-      analysis: ['that 标记从属，不代替名词，也不在 she left 内作主语或宾语。'],
-    },
-  ]}
-/>
+## 连接代词
 
-what 的 2 种位置不能混用：
+**连接代词**（Conjunctive Pronoun）引导 **名词性从句**（主语从句、宾语从句、表语从句、同位语从句），且 **在从句中充当成分**（详见 [从句](/docs/note/english/grammar/sentences/clauses)）。
 
-- 有显式名词先行词时，用 the book **that/which** I need，不用 the book what I need 引导普通关系从句。
-- 「**What I need** is a book.」没有另一个名词先行词，what 将所指与关系功能融合；传统学校语法常将整体归为名词性从句。
+常见连接代词：**who / whom / whose / what / which / whatever / whoever / whichever**。
 
-### 关系形式
+:::example
 
-- **who**：关联人，作主语，也常作宾语。
-- **whom**：关联人，作较正式的宾语形式。
-- **whose**：关联人或物的所属，如 a house **whose roof** is red。
-- **which**：关联物或整个前句，作主语或宾语。
-- **that**：关联人或物，用于限制性关系从句；传统分析将其列为关系代词，与内容从句中的连词 that 区分。
-- **as**：可关联整个事实，如「**As we expected**, the train was late.」，不必代替前面一个名词。
+- I don't know **who** he is.（我不知道他是谁。）_(who 在从句中作表语)_
+- Tell me **what** you want.（告诉我你想要什么。）_(what 在从句中作宾语)_
+- **Whoever** breaks the rule will be punished.（谁违反规则谁就会受罚。）_(whoever 引导主语从句)_
 
-关系词的可省略性取决于功能与结构：
+:::
 
-- **从句主语**：普通关系从句的主语关系词不能直接删除。
-- **限制性关系从句的宾语**：在许可省略的结构中可以省去关系词。
+## 关系代词
 
-<EnglishExamples
-  title="关系词的主语与宾语功能"
-  items={[
-    {
-      label: '关系词作从句主语',
-      sentence: 'The man who called is my uncle.',
-      translation: '打电话的那个人是我叔叔。',
-      analysis: ['who 作 called 的主语，不能直接删除。'],
-    },
-    {
-      label: '关系词作从句宾语',
-      sentence: 'The book which I bought is useful.',
-      translation: '我买的那本书很有用。',
-      analysis: ['which 作 bought 的宾语，在这个限制性结构中可以省略。'],
-    },
-  ]}
-/>
+**关系代词**（Relative Pronoun）引导 **定语从句**，**代替先行词** 并 **在从句中充当成分**（详见 [从句](/docs/note/english/grammar/sentences/clauses)）。
 
-### wh-ever 形式
+常见关系代词：**who / whom / whose / which / that / as**。
 
-- **泛指所指**：whoever、whatever、whichever 可引导相应结构。
-- **内部格决定形式**：whomever 是较正式的宾格形式，需看它在从句内的功能。
-- **外层介词不直接决定格**：内部作主语时，不因外层介词而改成宾格。
+| 关系代词 | 先行词  |    在从句中成分    |
+| :------: | :-----: | :----------------: |
+|   who    |   人    |    主语 / 宾语     |
+|   whom   |   人    |  动词 / 介词宾语   |
+|  whose   | 人 / 物 |        定语        |
+|  which   |   物    |    主语 / 宾语     |
+|   that   | 人 / 物 |    主语 / 宾语     |
+|    as    | 人 / 物 | 主语 / 宾语 / 表语 |
 
-<EnglishExamples
-  title="wh-ever 的内部功能"
-  items={[
-    {
-      label: '整个分句作主语',
-      sentence: 'Whoever arrives first may choose a seat.',
-      translation: '谁先到，谁就可选座。',
-      analysis: ['whoever 在从句内作 arrives 的主语。'],
-    },
-    {
-      label: '外层介词后的分句',
-      sentence: 'Give it to whoever needs it.',
-      translation: '把它给需要它的人。',
-      analysis: ['whoever 作 needs 的主语，不因外层有 to 就改成 whomever。'],
-    },
-  ]}
-/>
+:::example
 
-非限制性关系从句、前置介词和省略规则详见 [从句](/docs/note/english/grammar/sentences/clauses)。
+- The man **who** called me is my uncle.（给我打电话的那个人是我叔叔。）
+- The book **which / that** I bought is interesting.（我买的那本书很有趣。）
+- The girl **whose** hair is long is my sister.（那个长头发的女孩是我妹妹。）
+
+:::
+
+:::tip
+
+**连接代词** 与 **关系代词** 形式重合（who / whom / whose / which / what），区别在于：
+
+- **连接代词**：引导 **名词性从句**，无先行词。
+- **关系代词**：引导 **定语从句**，必有先行词，且代替它。
+
+**that** 只作关系代词，不作连接代词。**what** 只作连接代词，不作关系代词。
+
+:::
+
+## 思维导图
+
+```mermaid
+graph TD;
+    A1[代词];
+    A1 --> B1[人称代词];
+    A1 --> B2[物主代词];
+    A1 --> B3[反身代词];
+    B3 --> C3a[反身用法];
+    B3 --> C3b[强调用法 / 强调代词];
+    A1 --> B5[相互代词];
+    A1 --> B6[指示代词];
+    A1 --> B7[不定代词];
+    B7 --> C7a[普通不定代词];
+    B7 --> C7b[复合不定代词];
+    A1 --> B8[疑问代词];
+    A1 --> B9[连接代词];
+    A1 --> B10[关系代词];
+```

@@ -1,398 +1,471 @@
 ---
 title: 英语语法
-description: 本文为英语语法笔记综述，按结构层级、句法功能和动词构造串联各专题。
-summary: 英语语法先按词、短语、分句和句子区分结构层级，再分别判断结构形式、句法功能和表达意义。综述从主语和谓语建立基本句型，区分谓语、动词短语与限定形式，再用配价、时体、情态和语态组织动词系统。词类采用传统教学名称，并说明限定词的分类口径；句子按独立分句数量与从属关系分类。分析句子时先定位各层主语与动词核心，再识别补足成分、修饰关系和从句边界，附英语兔全部 29 集课程与笔记的对应索引。
+description: 本文为英语语法笔记总纲，从简单句五种基本句型搭建框架，归纳句子成分并索引十大词性。
+summary: 英语语法笔记的总纲，从简单句切入搭建整个语法框架。先讲谓语与谓语动词的区别，谓语动词分不及物、单及物、双及物、复杂及物与连系动词五类，对应简单句的五种基本句型。句子分简单句、复合句、复杂句三类，归纳主语、谓语、宾语、补语、定语、状语、同位语八种成分，并说明除谓语动词外每种成分都可由相应从句替代。随后逐一索引动词、名词、冠词、代词、数词、形容词、副词、介词、连词、叹词十大词性与单词变形。
 ---
 
 ## 参考资料
 
-- [英语语法精讲合集 - 英语兔](https://www.bilibili.com/video/BV1XY411J7aG)
-- [Word classes and phrase classes - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/phrase)
-- [Clause structure and verb patterns - British Council](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/clause-structure-verb-patterns)
-- [英语语法笔记 - Liuwei's Docs](https://docs.liuwei.vin/notes/english/yingyutu/)
-
-## 说明
-
-- 本笔记以英语兔课程为主线，按定义、分类、构造规则和例句组织。
-- 课程采用的教学模型与不同语法体系的分析口径，在对应专题中分别说明。
-- 补充解释与例句结合词典及语法资料核对，不全部视为课程原话。
-
-## 分析框架
-
-### 结构层级
-
-1. **词**（Word）：词汇单位，如 book、read；
-2. **短语**（Phrase）：以中心词组织的结构，如 the old book、very useful；短语也可仅含 1 个词；
-3. **分句**（Clause）：以述谓关系组织的结构，如 she reads the book；典型限定分句包含主语和限定动词短语；
-4. **句子**（Sentence）：由至少 1 个分句构成的独立语法单位，如「She reads because she enjoys it.」。
-
-分析时分别处理以下情况：
-
-- **祈使句**：主语可不明说，如「Open the door.」。
-- **非限定分句**：可没有显式主语，如 to leave early，其逻辑主语由结构和语境确定。
-- **独立话语**：「Yes.」「Thanks.」能独立使用，不必具有普通陈述句的结构。
-
-### 形式与功能
-
-- **形式**：片段本身属于什么结构。
-- **功能**：片段在当前结构中承担什么作用。
-
-同一形式可承担不同功能：
-
-<EnglishExamples
-  title="同一结构形式承担不同功能"
-  items={[
-    {
-      label: '名词短语作主语',
-      sentence: 'The young student smiled.',
-      analysis: ['The young student 是名词短语，在本句作主语。'],
-      translation: '那位年轻学生笑了。',
-    },
-    {
-      label: '名词短语作宾语',
-      sentence: 'I saw the young student.',
-      analysis: ['the young student 仍是名词短语，在本句作宾语。'],
-      translation: '我看见了那位年轻学生。',
-    },
-    {
-      label: '介词短语修饰名词',
-      sentence: 'the student in the room',
-      analysis: ['in the room 是介词短语，在此后置修饰 student。'],
-      translation: '房间里的那位学生',
-    },
-    {
-      label: '介词短语作状语',
-      sentence: 'She studied in the room.',
-      analysis: ['in the room 是介词短语，在本句作地点状语。'],
-      translation: '她在房间里学习。',
-    },
-    {
-      label: '限定内容分句作宾语',
-      sentence: 'I know that she left.',
-      analysis: ['that she left 是限定内容分句，在本句作宾语。'],
-      translation: '我知道她离开了。',
-    },
-    {
-      label: '非限定分句作补足成分',
-      sentence: 'I want to leave early.',
-      analysis: ['to leave early 是非限定分句，作 want 的补足成分。'],
-      translation: '我想早点离开。',
-    },
-  ]}
-/>
-
-判断顺序是 **先识别结构，再确定功能**：
-
-- 名词能作主语、形容词能作定语、副词能作状语。
-- 主语、定语和状语也能由其他结构实现。
-
-### 句法与意义
-
-- **主语、宾语**：句法功能。
-- **施事、受事**：语义角色。
-
-<EnglishExamples
-  title="句法成分与语义角色"
-  items={[
-    {
-      label: '被动结构',
-      sentence: 'The window was broken by Tom.',
-      translation: '窗户被汤姆打破了。',
-      analysis: ['the window 是主语；Tom 是施事。', '句法功能与语义角色分别判断。'],
-    },
-    {
-      label: '天气表达',
-      sentence: 'It is raining.',
-      translation: '正在下雨。',
-      analysis: ['it 是虚主语，不指执行动作的人或物。'],
-    },
-    {
-      label: '认知状态',
-      sentence: 'She knows the answer.',
-      translation: '她知道答案。',
-      analysis: ['the answer 是宾语，但没有被动作改变。'],
-    },
-  ]}
-/>
-
-## 句子骨架
-
-### 主语与谓语
-
-典型陈述分句先分成 **主语 + 谓语**：
-
-- **主语**（Subject）：当前分句陈述所围绕的成分。
-- **谓语**（Predicate）：对主语作陈述的部分，包含动词短语及相关宾语、补语、状语。
-- **动词短语**（Verb Phrase）：本笔记采用狭义定义，指主要动词与助动词组成的链。
-
-<EnglishExamples
-  title="主语、谓语与动词链"
-  items={[
-    {
-      sentence: 'The cat has been eating a fish.',
-      translation: '猫一直在吃一条鱼。',
-      analysis: [
-        '主语：The cat。',
-        '谓语：has been eating a fish。',
-        '动词短语：has been eating。',
-        '限定形式是 has；been、eating 是非限定形式。',
-      ],
-    },
-  ]}
-/>
-
-动词词形数量不等于分句数量：
-
-- has been eating 包含 3 个动词词形，仍属于同一动词短语。
-- 「She opened the book and started reading.」可分析为同一主语下的并列谓语；reading 属于非限定结构，学校语法仍可把整句归为简单句。
-
-具体分类见 [句子分类](/docs/note/english/grammar/sentences/sentence-types)。
-
-### 基本句型
-
-先统一记号：
-
-- **S**：主语（Subject）。
-- **V**：动词性核心（Verb）。
-- **O**：宾语（Object）。
-- **C**：补语（Complement）；描述主语的补语称表语，描述宾语的补语称宾补。
-- **IO、DO**：间接宾语（Indirect Object）和直接宾语（Direct Object）。
-
-按动词当前用法要求的成分，5 种基本句型分别对应以下用法。动词的完整分类见 [动词分类](/docs/note/english/grammar/verbs/verb-classification)：
-
-1. **S + V**：不及物用法，不要求宾语或表语，如「The baby slept.」；
-2. **S + V + O**：单及物用法，接 1 个宾语，不要求描述该宾语的补语，如「She opened **the door**.」；
-3. **S + V + IO + DO**：双及物用法，接间接宾语和直接宾语，如「She gave **me** **a book**.」；
-4. **S + V + O + C**：复杂及物用法，接宾语及描述宾语的补语，如「They elected **her** **captain**.」；
-5. **S + V + C**：系动词用法，不接宾语，由动词连接主语及描述主语的补语，如「She became **a doctor**.」。
-
-双宾语与宾补结构结合 2 项证据判断：
-
-- **指称关系**：gave me a book 不表示「我就是书」；elected her captain 表示「她担任队长」。
-- **动词搭配**：上述关系只是诊断线索，最终还要检查该动词允许的补足结构。
-
-其他句型口径：
-
-- 有的教材用 **P**（Predicative）单独标记表语，本笔记用 C，再区分主语补语与宾语补语。
-- 有的体系增列 **S + V + A、S + V + O + A**，A 表示状语性成分。「She put the keys **on the desk**.」中，地点成分由 put 的当前用法要求，不能任意删除。
-- **存在句**「There is a book on the desk.」中的 there 不表示地点，也不直接按普通主系表倒装处理。学校语法把 a book 称为真正主语；一致关系见 [主谓一致](/docs/note/english/grammar/sentences/subject-verb-agreement)。
-
-### 成分与从句
-
-- **主语**：可由名词短语、代词、从句等实现，如「**Reading** helps.」。
-- **宾语**：可由名词短语、代词、从句等实现，如「I know **that she left**.」。
-- **表语**：可由名词短语、形容词短语、介词短语、从句等实现，如「The answer is **clear**.」。
-- **宾补**：可由名词短语、形容词短语、非限定结构等实现，如「We found the task **difficult**.」。
-- **定语**：可由形容词、名词、介词短语、关系从句等实现，如 the book **on the desk**。
-- **状语**：可由副词、介词短语、从句等实现，如「She left **because she was tired**.」。
-- **同位语**：以另一个名词性成分说明指称，如 my friend **Tom**。
-
-传统从句分类按外部功能归组：
-
-1. **名词性从句**：占据主语、宾语、表语、同位语等位置；
-2. **定语从句**：修饰先行词；
-3. **状语从句**：表达时间、条件、原因等关系。
-
-名称不直接决定内部形式，what she wrote 与 that she left 就具有不同结构。详见 [从句](/docs/note/english/grammar/sentences/clauses)。
-
-<EnglishExamples
-  title="形式宾语与融合关系结构"
-  items={[
-    {
-      label: '形式宾语和外置内容分句',
-      sentence: 'She made it clear that she disagreed.',
-      analysis: [
-        'clear 是宾语补足语，it 是形式宾语。',
-        'that she disagreed 是内容分句，在学校语法中称真正宾语。',
-      ],
-      translation: '她明确表示自己不同意。',
-    },
-    {
-      label: '融合关系结构作宾语补足语',
-      sentence: 'You can call me what you like.',
-      analysis: ['what you like 是融合关系结构，整体作宾语补足语。'],
-      translation: '你想怎么称呼我都可以。',
-    },
-  ]}
-/>
-
-### 并列与从属
-
-本笔记采用学校语法按限定分句分类的口径，先数独立分句，再检查是否含从属分句：
-
-| 独立分句数量 |         无从属分句          |               有从属分句                |
-| :----------: | :-------------------------: | :-------------------------------------: |
-|     1 个     |  简单句（Simple Sentence）  |     主从复合句（Complex Sentence）      |
-|  至少 2 个   | 并列句（Compound Sentence） | 并列复合句（Compound-complex Sentence） |
-
-<EnglishExamples
-  title="逐层判断并列与从属"
-  items={[
-    {
-      label: '并列复合句',
-      sentence: 'I read when I have time; she writes every evening.',
-      analysis: [
-        '分号连接 2 个独立分句。',
-        'when I have time 从属于前一个独立分句。',
-        '整句含至少 2 个独立分句及从属分句，属于并列复合句。',
-      ],
-      translation: '我有空时就读书；她每天晚上都写作。',
-    },
-  ]}
-/>
-
-## 动词系统
-
-### 组合维度
-
-分析同一动词结构时，依次区分以下维度：
-
-1. **配价与搭配**：动词当前用法要求哪些成分；sleep、read a book、put it here 的要求不同；
-2. **限定性**：哪个词形承担时态和一致关系；reads 本身是限定形式，has read 中由 has 承担；
-3. **时与体**：从什么时间视角、以什么方式呈现事件；比较 read、was reading、has read；
-4. **情态与语气**：表达何种可能、义务、意愿或假设；比较 can read、must read、if I were；
-5. **语态**：主语与事件参与者的关系；比较 wrote the book、the book was written。
-
-**配价**（Valency）包括动词某一用法要求的主语、宾语及其他补足成分的种类和数量。
-
-这些维度能够组合。例如「The report **may have been revised**.」同时包含情态 may、完成 have 和被动 been revised。
-
-### 时态矩阵
-
-- 传统教学用 **4 种时间视角 × 4 种体形式** 组织 16 种时态，便于横纵比较。
-- 形态分析区分现在和过去的屈折形式；将来意义还借助情态动词、现在时形式等表达。两种分类采用不同口径。
-- **完成体**：不能单独保证动作结束。
-- **进行体**：不能单独保证动作发生在此刻。
-- **过去形式**：也能表达假设距离。
-- **过去将来**：以过去为视点谈其后的时间，不要求该时间晚于现在。
-  - 例如周五回顾「I knew on Monday that she would arrive on Tuesday.」。
-  - 周二晚于周一，即使已经过去，仍可用 would arrive。
-
-构造和参照时间见 [动词时态](/docs/note/english/grammar/verbs/verb-tenses)。其他专题分别处理：
-
-- [动词分类](/docs/note/english/grammar/verbs/verb-classification)：实义与助动、及物与不及物、动态与状态。
-- [动词语气](/docs/note/english/grammar/verbs/verb-moods)：假设、愿望、建议与反事实。
-- [非谓语动词](/docs/note/english/grammar/verbs/non-finite-verbs)：不定式、分词的功能、逻辑主语与相对时间。
-- [助动词与情态动词](/docs/note/english/grammar/verbs/auxiliary-modal-verbs)：助动词链、否定疑问与情态推测。
-- [系动词](/docs/note/english/grammar/verbs/linking-verbs)：表语与宾语的区分。
-- [使役动词](/docs/note/english/grammar/verbs/causative-verbs)：make、let、have、get 的补足结构。
-
-## 词类系统
-
-### 词类与限定词
-
-**词类**（Word Class / Part of Speech）根据形态、分布和组合方式判断。传统教学名称包括：
-
-- **动词**：组织述谓和补足结构，如 read、be、can。
-- [名词](/docs/note/english/grammar/parts-of-speech/nouns)：构成名词短语中心，如 student、information。
-- [冠词](/docs/note/english/grammar/parts-of-speech/articles)：表示指称方式，如 a、an、the。
-- [代词](/docs/note/english/grammar/parts-of-speech/pronouns)：指称或替代名词短语等，如 she、mine、someone。
-- [数词](/docs/note/english/grammar/parts-of-speech/numerals)：表示数量或顺序，如 three、third。
-- [形容词](/docs/note/english/grammar/parts-of-speech/adjectives)：描写性质，如 useful、happy。
-- [副词](/docs/note/english/grammar/parts-of-speech/adverbs)：修饰动词、形容词或分句等，如 slowly、very、fortunately。
-- [介词](/docs/note/english/grammar/parts-of-speech/prepositions)：引入关系及补足成分，如 in、after、with。
-- [连词](/docs/note/english/grammar/parts-of-speech/conjunctions)：标记并列或从属关系，如 and、because、if。
-- [叹词](/docs/note/english/grammar/parts-of-speech/interjections)：独立表达反应或情感，如 oh、ouch。
-
-**限定词**（Determiner）按限定作用归组：
-
-- 包括冠词、指示词、物主词、量词等。
-- 采用另一套分类口径，不直接作为上述分类中互斥的第 11 项。
-- 具体分类与排列条件见 [限定词](/docs/note/english/grammar/parts-of-speech/determiners)。
-
-同一词形结合语境判断：
-
-- this book 中 this 限定 book。
-- 「**This** is useful.」中 this 独立指称。
-- 「I **booked** a room.」中 booked 是动词。
-
-### 屈折与构词
-
-- **屈折变化**（Inflection）：改变同一词的语法形式，如 book → books、write → wrote、small → smaller。
-- **构词**（Word Formation）：形成新词或新词类用法，如 happy → happiness、email → to email。
-
-常见词形与所有格按词类归组：
-
-- [名词](/docs/note/english/grammar/parts-of-speech/nouns)：
-  - **数**：单数与复数，如 book → books。
-  - **所有格**：如 the student's book、the students' books。
-- **动词**：原形、第三人称单数现在式、过去式、过去分词和 -ing 形式，如 write、writes、wrote、written、writing；词形构成规则见 [动词时态](/docs/note/english/grammar/verbs/verb-tenses)。
-- [形容词](/docs/note/english/grammar/parts-of-speech/adjectives) 和 [副词](/docs/note/english/grammar/parts-of-speech/adverbs)：可分级用法区分原级、比较级与最高级，如 small → smaller → smallest、carefully → more carefully → most carefully。
-
-传统教学用 's，或在以 s 结尾的复数名词后加 '，标记所有格。现代分析也将所有格标记作为附着于名词短语末尾的形式，如 the man next door's car。这里将所有格与词形一并索引，不把它们全部归为屈折。
-
-动词词形与限定性分别判断：
-
-- 「I **work**.」中 work 是限定形式。
-- 「I **must work**.」中 must 是限定形式，work 是非限定原形。
-
-构词过程及词族关系见 [构词法](/docs/note/english/vocabulary/word-formation)。
-
-## 学习与应用
-
-### 学习顺序
-
-1. 从本页和 [句子分类](/docs/note/english/grammar/sentences/sentence-types) 区分词类、成分、短语与分句；
-2. 用动词分类和基本句型确定骨架，再学习名词、限定词与修饰结构；
-3. 用时态矩阵比较参照时间和体，结合情态、语态与非谓语组合动词形式；
-4. 学习 [从句](/docs/note/english/grammar/sentences/clauses) 的引导形式、内部结构和外部功能；
-5. 学习 [被动](/docs/note/english/grammar/sentences/passive-voice)、[倒装](/docs/note/english/grammar/sentences/inversion)、[强调](/docs/note/english/grammar/sentences/emphasis)、[省略](/docs/note/english/grammar/sentences/ellipsis) 与 [标点](/docs/note/english/grammar/sentences/punctuation)，比较信息安排和语体差异。
-
-### 长难句分析
-
-1. 定位当前层的动词核心与主语；
-2. 识别动词要求的宾语、补语及附加成分；
-3. 遇到关系词或从属连词，划出从句边界；
-4. 在从句内部重复上述分析。
-
-<EnglishExamples
-  title="逐层分析长句"
-  items={[
-    {
-      sentence: 'The book that you recommended has helped me understand why these forms differ.',
-      translation: '你推荐的书帮助我理解了这些形式为何不同。',
-      analysis: [
-        '主句主语是 The book that you recommended，动词短语是 has helped。',
-        '关系从句 that you recommended 修饰 book；不再添加宾语 it。',
-        'help 后接 me 与原形 understand。',
-        'why these forms differ 作 understand 的补足成分，保持陈述语序。',
-      ],
-    },
-  ]}
-/>
-
-词形选择先由结构确定所需成分和词类，再判断限定性、时间、语态、一致与搭配。
-
-## 课程索引
-
-P1 为学习说明，P2 为总览，其余专题对应以下笔记。视频按分集顺序排列，笔记按知识结构归类：
-
-- **P1** [请先看这里](https://www.bilibili.com/video/BV1XY411J7aG?p=1)：本页说明与学习顺序。
-- **P2** [英语语法综述](https://www.bilibili.com/video/BV1XY411J7aG?p=2)：本页分析框架。
-- **P3** [动词分类](https://www.bilibili.com/video/BV1XY411J7aG?p=3)：[动词分类](/docs/note/english/grammar/verbs/verb-classification)。
-- **P4** [动词时态](https://www.bilibili.com/video/BV1XY411J7aG?p=4)：[动词时态](/docs/note/english/grammar/verbs/verb-tenses)。
-- **P5** [动词语气(虚拟语气)](https://www.bilibili.com/video/BV1XY411J7aG?p=5)：[动词语气](/docs/note/english/grammar/verbs/verb-moods)。
-- **P6** [非谓语动词](https://www.bilibili.com/video/BV1XY411J7aG?p=6)：[非谓语动词](/docs/note/english/grammar/verbs/non-finite-verbs)。
-- **P7** [独立主格](https://www.bilibili.com/video/BV1XY411J7aG?p=7)：[独立主格](/docs/note/english/grammar/sentences/absolute-constructions)。
-- **P8** [助动词&情态动词](https://www.bilibili.com/video/BV1XY411J7aG?p=8)：[助动词与情态动词](/docs/note/english/grammar/verbs/auxiliary-modal-verbs)。
-- **P9** [系动词](https://www.bilibili.com/video/BV1XY411J7aG?p=9)：[系动词](/docs/note/english/grammar/verbs/linking-verbs)。
-- **P10** [使役动词](https://www.bilibili.com/video/BV1XY411J7aG?p=10)：[使役动词](/docs/note/english/grammar/verbs/causative-verbs)。
-- **P11** [从句](https://www.bilibili.com/video/BV1XY411J7aG?p=11)：[从句](/docs/note/english/grammar/sentences/clauses)。
-- **P12** [冠词](https://www.bilibili.com/video/BV1XY411J7aG?p=12)：[冠词](/docs/note/english/grammar/parts-of-speech/articles)。
-- **P13** [介词](https://www.bilibili.com/video/BV1XY411J7aG?p=13)：[介词](/docs/note/english/grammar/parts-of-speech/prepositions)。
-- **P14** [名词](https://www.bilibili.com/video/BV1XY411J7aG?p=14)：[名词](/docs/note/english/grammar/parts-of-speech/nouns)。
-- **P15** [代词](https://www.bilibili.com/video/BV1XY411J7aG?p=15)：[代词](/docs/note/english/grammar/parts-of-speech/pronouns)。
-- **P16** [数词](https://www.bilibili.com/video/BV1XY411J7aG?p=16)：[数词](/docs/note/english/grammar/parts-of-speech/numerals)。
-- **P17** [形容词](https://www.bilibili.com/video/BV1XY411J7aG?p=17)：[形容词](/docs/note/english/grammar/parts-of-speech/adjectives)。
-- **P18** [副词](https://www.bilibili.com/video/BV1XY411J7aG?p=18)：[副词](/docs/note/english/grammar/parts-of-speech/adverbs)。
-- **P19** [连词](https://www.bilibili.com/video/BV1XY411J7aG?p=19)：[连词](/docs/note/english/grammar/parts-of-speech/conjunctions)。
-- **P20** [叹词](https://www.bilibili.com/video/BV1XY411J7aG?p=20)：[叹词](/docs/note/english/grammar/parts-of-speech/interjections)。
-- **P21** [限定词](https://www.bilibili.com/video/BV1XY411J7aG?p=21)：[限定词](/docs/note/english/grammar/parts-of-speech/determiners)。
-- **P22** [构词法](https://www.bilibili.com/video/BV1XY411J7aG?p=22)：[构词法](/docs/note/english/vocabulary/word-formation)。
-- **P23** [句子成分&分类](https://www.bilibili.com/video/BV1XY411J7aG?p=23)：[句子分类](/docs/note/english/grammar/sentences/sentence-types)。
-- **P24** [被动](https://www.bilibili.com/video/BV1XY411J7aG?p=24)：[被动](/docs/note/english/grammar/sentences/passive-voice)。
-- **P25** [倒装](https://www.bilibili.com/video/BV1XY411J7aG?p=25)：[倒装](/docs/note/english/grammar/sentences/inversion)。
-- **P26** [强调](https://www.bilibili.com/video/BV1XY411J7aG?p=26)：[强调](/docs/note/english/grammar/sentences/emphasis)。
-- **P27** [省略](https://www.bilibili.com/video/BV1XY411J7aG?p=27)：[省略](/docs/note/english/grammar/sentences/ellipsis)。
-- **P28** [主谓一致](https://www.bilibili.com/video/BV1XY411J7aG?p=28)：[主谓一致](/docs/note/english/grammar/sentences/subject-verb-agreement)。
-- **P29** [英文标点](https://www.bilibili.com/video/BV1XY411J7aG?p=29)：[标点](/docs/note/english/grammar/sentences/punctuation)。
+- [英语语法 - 维基百科](https://zh.wikipedia.org/wiki/英語文法)
+- [一个视频说清整个英语语法体系(重塑你的语法认知框架) - bilibili](https://www.bilibili.com/video/BV1r54y1m7gd)
+- [英语语法笔记 | 𝐿𝑖𝑢𝑤𝑒𝑖'𝑠 𝐷𝑜𝑐𝑠](https://docs.liuwei.vin/notes/english/yingyutu/)
+
+## 前言
+
+每种语言都有独特的 **语法体系**，它构成了语言的骨架，规范了表达方式与结构规则。
+
+系统学习语法，有助于将零散的语法现象有机整合，建立清晰完整的认知框架。
+
+## 引入
+
+所有英语句子拆到不能再拆，就是 **简单句**。
+
+简单句是英语句子的基础形式，可概括为「**什么**」+「**怎么样**」。
+
+这包括句子的两个重要部分：「什么」是 **主语**，「怎么样」是 **谓语**。
+
+## 动词
+
+### 谓语动词
+
+**谓语** 包含一个核心动词，称为 **谓语动词**。
+
+$$
+\underbrace{\text{The cat}}_{\text{主语}}
+\underbrace{\overbrace{\text{eats}}^{\text{谓语动词}}\text{ a fish}}_{\text{谓语}}
+\text{.}
+$$
+
+**谓语** 和 **谓语动词** 是有区别的，句子主语后面的余下句子部分都是谓语，而谓语动词只是谓语的一部分。
+
+$$
+\text{谓语}\supseteq\text{谓语动词}
+$$
+
+每个简单句 **有且仅有** 一个谓语动词。
+
+### 动词分类
+
+详见 [动词分类](/docs/note/english/grammar/verbs/verb-classification)。
+
+谓语动词有 5 种类别：
+
+1. 不及物动词（Intransitive Verbs）：不需要宾语，描述动作或状态。
+2. 单及物动词（Monotransitive Verbs）：需要一个直接宾语。
+3. 双及物动词（Ditransitive Verbs）：需要一个直接宾语和一个间接宾语。
+4. 复杂及物动词（Complex Transitive Verbs）：需要一个直接宾语和一个补语。
+5. 连系动词（Linking Verbs）：连接主语和表语，描述状态或身份。
+
+## 句子
+
+### 句子分类
+
+详见 [句子分类](/docs/note/english/grammar/sentences/sentence-types)。
+
+英语中，句子有 3 种类别：
+
+1. 简单句（Simple Sentences）：不能再拆分的句子。
+2. 复合句（Compound Sentences）：由多个 **并列的简单句** 组成，通常用并列连词连接。
+3. 复杂句（Complex Sentences）：由 **主句** 和 **从句** 组成，从句充当主句的某个句子成分。
+
+### 简单句
+
+上文的 5 种谓语动词分别对应了简单句的 5 种 **基本句型**：
+
+1. 主语 + **不及物动词**（S + V）
+
+:::example
+
+- He **sleeps**.（他睡觉。）
+
+:::
+
+2. 主语 + **单及物动词** + 宾语（S + V + O）
+
+:::example
+
+- She **bought** a dress.（她买了一条裙子。）
+
+:::
+
+3. 主语 + **双及物动词** + 间接宾语 + 直接宾语（S + V + IO + DO）
+
+:::example
+
+- I **teach** you English.（我教你英语。）
+
+:::
+
+4. 主语 + **复杂及物动词** + 宾语 + 宾语补语（S + V + O + OC）
+
+:::example
+
+- Peter **considers** you smart.（Peter 认为你很聪明。）
+
+:::
+
+5. 主语 + **连系动词** + 主语补语（表语）（S + V + P）
+
+:::example
+
+- He **is** tall.（他很高。）
+- The soup **smells** nice.（这汤闻起来很香。）
+
+:::
+
+:::tip
+
+- 平时所谓的「主谓宾」就是第 2 种句型，「主系表」就是第 5 种句型。
+- 「及物」的「及」意为「达到、关联、带着」，「及物」指动作需要带有对象，而这个对象就是宾语。
+- 「连系动词」也称为「系动词」，「主语补语」也称为「表语」。
+
+:::
+
+<details>
+<summary>扩展句型</summary>
+
+还有一些句型，可以理解为以上 5 种句型的扩展：
+
+6. there + be + 主语（存现句）
+
+:::example
+
+- There **is** a cat.（有一只猫。）
+
+:::
+
+可理解为第 5 种句型「主语 + 连系动词 + 表语」的倒装。
+
+7. 主语 + 谓语动词 + 状语
+
+:::example
+
+- I **live** in China.（我住在中国。）
+
+:::
+
+可理解为第 1 种句型「主语 + 谓语动词」的延伸（但这里的状语比较重要）。
+
+8. 主语 + 谓语动词 + 宾语 + 状语
+
+:::example
+
+- I **put** the apple on the table.（我把苹果放在桌上。）
+
+:::
+
+可理解为第 4 种句型「主语 + 谓语动词 + 宾语 + 宾语补语」的延伸。
+
+</details>
+
+### 句子成分
+
+句子成分是构成句子的不同部分，每个部分承担特定的语法功能，帮助表达完整的意义。
+
+上文的简单句中已经出现了 5 种句子成分：
+
+1. 主语（Subject）
+
+- 句子中执行动作或被描述的对象。
+- 通常为 **名词**。
+
+2. 谓语动词（Predicate Verb）
+
+- 描述主语的动作或状态。
+- 通常为 **动词**。
+
+3. 宾语（Object）
+
+- 动作的承受者或被影响的对象。
+- 通常为 **名词**。
+
+4. 宾语补语（Object Complement）
+
+- 补充说明宾语的性质或状态。
+- 通常为 **名词** 或 **形容词**。
+
+5. 主语补语（表语）（Predicative）
+
+- 补充说明主语的性质或状态的词语。
+- 通常为 **名词** 或 **形容词**。
+
+还有另外 3 种句子成分：
+
+6. 定语（Attribute）
+
+- 修饰名词或代词的词语。
+- 通常为 **形容词**。
+
+7. 状语（Adverbial）
+
+- 修饰动词、形容词或副词的词语。
+- 通常为 **副词**。
+
+8. 同位语（Appositive）
+
+- 紧跟在名词或代词后面，解释说明它的词语。
+- 通常为 **名词**。
+
+### 复合句
+
+由多个 **并列的简单句** 组成，通常用并列连词连接。
+
+:::example
+
+- He likes coffee, **and** she likes tea.（他喜欢咖啡，她喜欢茶。）
+- She wanted to go to the park, **but** it was raining.（她想去公园，但当时正下着雨。）
+- He studied for the test, **yet** he didn’t pass.（他为考试做了准备，却仍没通过。）
+
+:::
+
+### 复杂句
+
+由 **主句** 和 **从句** 组成，从句充当主句的某个句子成分。
+
+充当什么句子成分，就是什么从句。
+
+:::example
+
+- I saw **that the cat ate a fish**.（我看见那只猫吃了一条鱼。）
+- I wonder **where she is from**.（我想知道她来自哪里。）
+
+:::
+
+详见 [从句](/docs/note/english/grammar/sentences/clauses)。
+
+这是一个简单句 A：
+
+$$
+\text{I saw something.}
+$$
+
+这是另一个简单句 B：
+
+$$
+\text{The cat ate a fish.}
+$$
+
+将 B 句稍作修改后替换 A 句的宾语 something：
+
+$$
+\text{I saw }
+\underbrace{\text{that the cat ate a fish}}_{\text{宾语（something）}}
+\text{.}
+$$
+
+此时 B 句充当 A 句的 **宾语**，形成一个 **宾语从句**。
+
+$$
+\underbrace{\text{I saw}}_{\text{主句}}
+\text{ }
+\underbrace{\text{that the cat ate a fish}}_{\text{（宾语）从句}}
+\text{.}
+$$
+
+上文中有 8 种句子成分，除了谓语动词不可由从句代替，其余 7 种分别对应以下从句：
+
+1. 主语从句
+
+:::example
+
+- **That she left** surprised me.（她离开了这件事让我很意外。）
+
+:::
+
+2. 宾语从句
+
+:::example
+
+- I know **that he is honest**.（我知道他是诚实的。）
+
+:::
+
+3. 宾语补语从句
+
+:::example
+
+- She made it clear **that she disagreed**.（她明确表示她不同意。）
+
+:::
+
+4. 表语从句
+
+:::example
+
+- The problem is **that we lack time**.（问题在于我们缺少时间。）
+
+:::
+
+5. 定语从句
+
+:::example
+
+- The book **that I read** is great.（我读的那本书很棒。）
+
+:::
+
+6. 状语从句
+
+:::example
+
+- I’ll go **if it doesn’t rain**.（如果不下雨，我就去。）
+
+:::
+
+7. 同位语从句
+
+:::example
+
+- The news **that he won** excited us.（他获胜的消息让我们很激动。）
+
+:::
+
+这些从句还可以按词性分类。
+
+1. 名词性从句：主语从句、宾语从句、宾语补语从句、表语从句、同位语从句都有 **名词** 的性质。
+2. 形容词性从句：定语从句有 **形容词** 的性质。
+3. 副词性从句：状语从句有 **副词** 的性质。
+
+## 词性
+
+### 动词
+
+详见 [动词分类](/docs/note/english/grammar/verbs/verb-classification)。
+
+表示动作或状态。
+
+:::example
+
+- He **runs** fast.（他跑得很快。）
+
+:::
+
+:::tip
+
+英语的核心是动词，因此设置一个独立的章节讲解。
+
+:::
+
+### 名词
+
+详见 [名词](/docs/note/english/grammar/parts-of-speech/nouns)。
+
+表示人、事物、地点或概念。
+
+:::example
+
+- The **dog** barks.（狗在叫。）
+
+:::
+
+### 冠词
+
+详见 [冠词](/docs/note/english/grammar/parts-of-speech/articles)。
+
+限定名词的范围。
+
+:::example
+
+- **The** cat sleeps.（这只猫在睡觉。）
+
+:::
+
+### 代词
+
+详见 [代词](/docs/note/english/grammar/parts-of-speech/pronouns)。
+
+代替名词或名词短语。
+
+:::example
+
+- **She** is here.（她在这里。）
+
+:::
+
+### 数词
+
+详见 [数词](/docs/note/english/grammar/parts-of-speech/numerals)。
+
+表示数目和次序。
+
+:::example
+
+- I have **two** books.（我有两本书。）
+
+:::
+
+### 形容词
+
+详见 [形容词](/docs/note/english/grammar/parts-of-speech/adjectives)。
+
+修饰名词或代词。
+
+:::example
+
+- There is a **big** house.（有一座大房子。）
+
+:::
+
+### 副词
+
+详见 [副词](/docs/note/english/grammar/parts-of-speech/adverbs)。
+
+修饰动词、形容词、副词或整个句子。
+
+:::example
+
+- He runs **quickly**.（他跑得很快。）
+
+:::
+
+### 介词
+
+详见 [介词](/docs/note/english/grammar/parts-of-speech/prepositions)。
+
+表示名词与句子中其他词的关系。
+
+:::example
+
+- She lives **in** London.（她住在伦敦。）
+
+:::
+
+### 连词
+
+详见 [连词](/docs/note/english/grammar/parts-of-speech/conjunctions)。
+
+连接词、短语或句子。
+
+:::example
+
+- I like tea **and** coffee.（我喜欢茶和咖啡。）
+
+:::
+
+### 叹词
+
+详见 [叹词](/docs/note/english/grammar/parts-of-speech/interjections)。
+
+表达强烈情感或反应。
+
+:::example
+
+- **Wow**! That’s amazing.（哇！太棒了。）
+
+:::
+
+## 单词变形
+
+- 名词——复数
+- 名词——所有格
+- 动词——三单
+- 动词——现在分词
+- 动词——过去式
+- 动词——过去分词
+- 形容词和副词——比较级和最高级
+
+:::tip
+
+英语单词的变形包含许多不规则变化，这些变化通常与发音规律、历史演变或语言习惯有关。
+
+:::

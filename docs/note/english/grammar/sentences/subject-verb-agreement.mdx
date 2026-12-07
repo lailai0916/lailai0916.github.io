@@ -1,670 +1,245 @@
 ---
 title: 主谓一致
-description: 本文讲解英语主谓一致的结构判断、数量表达、集合名词及就近规则的边界。
-summary: 主谓一致先定位限定动词和主语中心，再识别量化、并列与附加结构，最后判断数量意义和语体变体。each 作主语与复数主语后的 each、a number of 与 the number of、整体数量与多个单位应分别处理。and 的一致取决于是否指不同对象或一个整体；or、neither...nor 等的就近规则不能推广到普通名词短语。集合名词须结合整体或成员视角及英美习惯，police、不可数名词与单复数同形词另行判断。关系从句、存在句和 what 主语结构各有条件，不能仅看距离或表面词尾选谓语。
+description: 本文讲解英语主谓一致的语法、意义、就近三条原则及各类特殊结构。
+summary: 主谓一致指谓语在人称和数上与主语相符，遵循语法一致、意义一致、就近一致三条原则。语法一致讲单复数对应、and 连接的并列主语及其表同一人或整体概念、each every 修饰等例外、不定代词、集合名词。意义一致讲时间距离金额视为整体用单数、书名剧名用单数、算术运算用单数，以及 news、学科名、国名、疾病名等形复实单，people、police 及 the rich 等形单实复，还有成对名词。就近一致讲 either...or、neither...nor、not only...but also 及 there be。特殊结构补充 as well as、定语从句先行词、what 从句作主语。
 ---
 
-## 参考资料
-
-- [英语语法精讲合集：主谓一致 - 英语兔](https://www.bilibili.com/video/BV1XY411J7aG?p=28)
-- [Subject–verb agreement - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement)
-- [Group nouns - British Council](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/group-nouns)
-
-## 判断框架
-
-**主谓一致**（Subject–Verb Agreement）指限定谓语与主语在 **人称** 和 **数** 上匹配。
-
-### 判断步骤
-
-1. **定位限定动词和整个主语**，找出主语中心，先排除定语、介词短语和插入成分的干扰；
-2. **识别主语结构**：普通名词短语、量化结构、并列结构、从句或非谓语结构，分别进入相应规则；
-3. **判断所指的数与数量意义**：可数或不可数、单个或多个、一个总量或多个单位，不能仅看词尾；
-4. **检查特定边界**：只有结构允许时才考虑就近一致；集合名词和部分不定代词还需检查英美习惯与语体；
-5. **把变化落实到限定位置**，后续动词仍按助动词结构选择形式。
-
-3 条常见原则分别用于不同判断环节：
-
-- **语法一致**（Grammatical Concord）：通常与主语的语法人称和数一致，如 The book **is** new. / The books **are** new.
-- **意义一致**（Notional Concord）：数量或集合按当前所指选择，如 Ten years **is** a long time.
-- **就近一致**（Proximity Concord）：限于某些并列或存在结构，如 Either the teacher or the students **are** coming.
-
-它们不是可随意挑选的同级口诀，意义或距离不能任意推翻结构关系。
-
-### 一致的形式
-
-一般现在时的人称和数对照如下，分别以 work、be、have、do 展示具体词形。
-
-|             主语              | work  | be  | have |  do  |
-| :---------------------------: | :---: | :-: | :--: | :--: |
-|               I               | work  | am  | have |  do  |
-|    you、we、they、复数名词    | work  | are | have |  do  |
-| he、she、it、第三人称单数名词 | works | is  | has  | does |
-
-- I 是单数，但不是第三人称，不能据此给 work 加 -s。
-
-- 大多数一般过去时动词不区分人称和数，be 常区分 was/were。
-- can、must 等情态动词不因第三人称单数加 -s；非现实原形和 were 见 [动词语气](/docs/note/english/grammar/verbs/verb-moods)。
-
-<EnglishExamples
-  title="一致变化在限定位置"
-  items={[
-    {
-      label: 'do 助动词',
-      sentence: 'She does not work.',
-      analysis: ['变化落在 does，work 用原形。'],
-    },
-    {
-      label: '完成助动词',
-      sentence: 'She has finished.',
-      analysis: ['变化落在 has，finished 仍是过去分词。'],
-    },
-  ]}
-/>
-
-## 主语中心
-
-### 普通名词短语
-
-先标出完整主语，再找中心词，不能让距离谓语最近的名词决定一切。
-
-<EnglishExamples
-  title="主语中心与介词短语"
-  items={[
-    {
-      label: '中心词是 quality',
-      sentence: 'The quality of the products is excellent.',
-      translation: '这些产品的质量很好。',
-      analysis: ['主语是整个 the quality of the products，中心词是 quality。'],
-    },
-    {
-      label: '中心词是 products',
-      sentence: 'The products in the box are new.',
-      translation: '箱子里的产品是新的。',
-      analysis: ['中心词是 products，in the box 不改变其数。'],
-    },
-  ]}
-/>
-
-### 附加与排除成分
-
-若后面的短语只是附加或排除信息，仍按原主语中心判断。
-
-- **附加信息**：with、along with、together with、as well as、including、in addition to 等通常不构成 and 式并列。
-- **排除信息**：except、but 表示「除……以外」时，被排除的对象不控制谓语。
-
-<EnglishExamples
-  title="附加成分与并列主语"
-  items={[
-    {
-      label: 'as well as 附加',
-      sentence: 'Tom, as well as his friends, is coming.',
-      translation: 'Tom 和他的朋友们都会来。',
-    },
-    {
-      label: 'together with 附加',
-      sentence: 'The teacher, together with the students, was invited.',
-      translation: '老师和学生们都受到了邀请。',
-    },
-    {
-      label: '改成 and 并列',
-      sentence: 'Tom and his friends are coming.',
-      analysis: ['改用 and 后，才形成这里的复数并列主语。'],
-    },
-    {
-      label: 'except 排除',
-      sentence: 'Everyone except the twins is ready.',
-      translation: '除那对双胞胎外，大家都准备好了。',
-      analysis: ['主语中心仍是 everyone。'],
-    },
-    {
-      label: 'but 排除',
-      sentence: 'Everyone but the twins is ready.',
-      translation: '除那对双胞胎外，大家都准备好了。',
-      analysis: ['主语中心仍是 everyone。'],
-    },
-  ]}
-/>
-
-「就前一致」只是这类结构的表面结果，不是可以独立套用的算法。
-
-## 量化结构
-
-### 逐个与复数群体
-
-先判断量化词是否构成主语中心，还是只附加在复数主语后。
-
-- **通常用单数**：each、each of...、every + 单数名词，以及 everyone、someone、anyone、nobody、everything 等。
-- **通常用复数**：both、many、few、several 等指多个对象时。
-- **复数主语后的 each** 不改变主语的数。
-- **every 不能像 each 那样单独作代词**：用 each of the students 或 every one of the students，不用 every of the students。
-
-<EnglishExamples
-  title="逐个量化与复数群体"
-  items={[
-    {
-      label: 'each 作主语中心',
-      sentence: 'Each of the students has a book.',
-    },
-    {
-      label: 'every + 单数名词',
-      sentence: 'Every student has a book.',
-    },
-    {
-      label: 'everyone',
-      sentence: 'Everyone is ready.',
-    },
-    {
-      label: 'both 指多个对象',
-      sentence: 'Both of them are ready.',
-    },
-    {
-      label: '复数主语后浮动 each',
-      sentence: 'The students each have a dictionary.',
-      translation: '学生们每人都有一本词典。',
-      analysis: ['主语仍是 students。'],
-    },
-  ]}
-/>
-
-### 部分数量
-
-some、all、most、half、plenty of、分数、百分数等，通常按所指名词的可数性和数选择谓语。
-
-- **指不可数事物**：按不可数所指选择。
-- **指复数个体**：按复数所指选择。
-- **所指名词省去**：仍按语境判断。
-
-<EnglishExamples
-  title="部分数量与语境中的所指"
-  items={[
-    {
-      label: '不可数事物',
-      sentence: 'All of the water is clean.',
-      translation: '所有的水都是干净的。',
-    },
-    {
-      label: '不可数事物',
-      sentence: 'Half of the work is finished.',
-    },
-    {
-      label: '复数个体',
-      sentence: 'All of the students are here.',
-    },
-    {
-      label: '复数个体',
-      sentence: 'Half of the students have finished.',
-    },
-    {
-      label: '所指名词省去：一切情况',
-      sentence: 'All is quiet.',
-      analysis: ['all 指一切情况。'],
-    },
-    {
-      label: '所指名词省去：所有人',
-      sentence: 'All are quiet.',
-      analysis: ['all 指所有人。'],
-    },
-  ]}
-/>
-
-none、either、neither 还须区分结构与语体：
-
-- **none of + 不可数名词**：通常用单数。
-- **none of + 复数名词**：单复数 2 种一致都有标准用法；单数可强调「没有任何一个」，复数可按复数群体理解。
-- **either/neither 单独使用或接 of 短语**：正式语体通常用单数。
-- **neither of + 复数名词**：口语中也可接复数谓语。它与 neither...nor... 并列结构不同，不能混用规则。
-
-<EnglishExamples
-  title="none 与 neither 的结构和语体"
-  items={[
-    {
-      label: 'none of + 不可数名词',
-      sentence: 'None of the water is clean.',
-    },
-    {
-      label: 'none of + 复数名词：单数',
-      sentence: 'None of the students is ready.',
-      analysis: ['单数可强调「没有任何一个」。'],
-    },
-    {
-      label: 'none of + 复数名词：复数',
-      sentence: 'None of the students are ready.',
-      analysis: ['复数可按复数群体理解，2 种一致都有标准用法。'],
-    },
-    {
-      label: 'neither of：正式表达',
-      sentence: 'Neither of the answers is correct.',
-      analysis: ['either/neither 单独使用或接 of 短语，正式语体通常用单数。'],
-    },
-  ]}
-/>
-
-### 数量中心与单位中心
-
-- **a number of + 复数名词** 表示若干个，通常用复数。
-- **the number of + 复数名词** 指数量，中心是 number，用单数。
-- **one of + 复数名词** 的外层主语中心是 one。
-- **a pair of / two pairs of** 按 pair 的数判断。
-
-<EnglishExamples
-  title="数量中心与单位中心"
-  items={[
-    {
-      label: 'a number of',
-      sentence: 'A number of students are absent.',
-      analysis: ['a number of + 复数名词表示若干个，通常用复数。'],
-    },
-    {
-      label: 'the number of',
-      sentence: 'The number of students is increasing.',
-      analysis: ['the number of + 复数名词指数量，中心是 number，用单数。'],
-    },
-    {
-      label: 'one of',
-      sentence: 'One of the students is absent.',
-      analysis: ['外层主语中心是 one。'],
-    },
-    {
-      label: 'a pair of',
-      sentence: 'A pair of scissors is on the table.',
-      analysis: ['按 pair 的单数形式判断。'],
-    },
-    {
-      label: 'two pairs of',
-      sentence: 'Two pairs of scissors are on the table.',
-      analysis: ['按 pairs 的复数形式判断。'],
-    },
-  ]}
-/>
-
-## 并列结构
-
-### and 并列
-
-遇到 and，依次检查限定词的位置、整体含义和普通并列。
-
-1. **each/every 直接限定并列的单数项** 时，相应结构通常用单数；并列复数主语后的浮动 each 不进入这一分支；
-2. **再判断是否同一对象或一个整体**，这类解释可用单数；
-3. **其余不同对象的普通并列** 通常用复数。
-
-<EnglishExamples
-  title="and 并列的判断分支"
-  items={[
-    {
-      label: 'every 直接限定单数项',
-      sentence: 'Every boy and every girl has a ticket.',
-      analysis: ['every 直接限定并列的单数项，通常用单数。'],
-    },
-    {
-      label: '共享 every',
-      sentence: 'Every man and woman has a ticket.',
-      analysis: ['every 直接限定并列的单数项，通常用单数。'],
-    },
-    {
-      label: '浮动 each',
-      sentence: 'Tom and Lily each have a ticket.',
-      analysis: ['each 不直接限定并列的单数项，仍按复数主语 Tom and Lily 处理。'],
-    },
-    {
-      label: '同一人',
-      sentence: 'The singer and dancer is my sister.',
-      translation: '那位歌手兼舞者是我姐姐。',
-      analysis: ['同一人兼有 2 个身份，可用单数。'],
-    },
-    {
-      label: '一个整体',
-      sentence: 'Bread and butter is my usual breakfast.',
-      analysis: ['把它作为一道早餐看待，可用单数。'],
-    },
-    {
-      label: '不同的人',
-      sentence: 'The singer and the dancer are here.',
-      analysis: ['指 2 个不同的人，普通并列用复数。'],
-    },
-    {
-      label: '不同商品',
-      sentence: 'Bread and butter are sold here.',
-      analysis: ['把两者作为不同商品陈述，普通并列用复数。'],
-    },
-  ]}
-/>
-
-冠词有助于判断所指，但不能把「只出现一个 the」当作必然同一人的充分条件。
-
-### or 与关联结构
-
-只有确认是相应并列主语，才考虑就近一致。
-
-- **or、either...or、neither...nor、not only...but also** 连接不同人称或数的主语时，谓语常与靠近它的并列项一致。
-- **not...but...** 否定一项、肯定另一项时，通常按被肯定的主语选择。
-
-<EnglishExamples
-  title="关联主语与被肯定的主语"
-  items={[
-    {
-      label: '复数项靠近谓语',
-      sentence: 'Either the teacher or the students are coming.',
-    },
-    {
-      label: '单数项靠近谓语',
-      sentence: 'Either the students or the teacher is coming.',
-    },
-    {
-      label: 'neither...nor',
-      sentence: 'Neither Tom nor his friends are here.',
-      translation: 'Tom 和他的朋友都不在。',
-    },
-    {
-      label: 'not only...but also',
-      sentence: 'Not only the students but also the teacher was present.',
-      translation: '不仅学生们在场，老师也在。',
-    },
-    {
-      label: 'not...but...',
-      sentence: 'Not the students but the teacher is responsible.',
-      translation: '负责的是老师，不是学生。',
-      analysis: ['通常按被肯定的主语 the teacher 选择。'],
-    },
-    {
-      label: '附加否定项',
-      sentence: 'The teacher, not the students, is responsible.',
-      analysis: ['仍随 teacher，不机械改随最近的 students。'],
-    },
-  ]}
-/>
-
-这类距离规则不适用于 The quality of the products **is** excellent. 等普通名词短语。若并列项的人称或数冲突而显得生硬，可调整顺序或改写。
-
-## 名词意义与数
-
-### 总量与多个单位
-
-时间、距离、金额、重量等复数表达，先判断是在评价一个总量，还是分别陈述多个单位。
-
-- **一个总量** 常用单数。
-- **多个单位** 可用复数。
-
-<EnglishExamples
-  title="总量与多个单位"
-  items={[
-    {
-      label: '时间总量',
-      sentence: 'Ten years is a long time.',
-      translation: '10 年是很长的一段时间。',
-    },
-    {
-      label: '金额总量',
-      sentence: 'Five dollars is enough.',
-      translation: '5 美元就够了。',
-    },
-    {
-      label: '分别经过的年份',
-      sentence: 'Ten years have passed.',
-      translation: '10 年已经过去了。',
-    },
-    {
-      label: '多个钞票单位',
-      sentence: 'Five one-dollar bills were lying on the table.',
-      translation: '桌上放着 5 张 1 美元钞票。',
-    },
-  ]}
-/>
-
-### 运算与专名
-
-- **算术关系**：常作为一个运算结果陈述，用单数一致。
-- **专名**：指单个实体时通常用单数一致，即使词形为复数。
-  - 作品名，如 Great Expectations。
-  - 国家名，如 the United States。
-
-<EnglishExamples
-  title="运算与专名"
-  items={[
-    {
-      label: '算术关系',
-      sentence: 'Two plus three is five.',
-      translation: '二加三等于五。',
-      analysis: ['常作为一个运算结果陈述。'],
-    },
-    {
-      label: '书名',
-      sentence: 'Great Expectations is a novel by Dickens.',
-      translation: '《远大前程》是狄更斯的一部小说。',
-      analysis: ['单个实体的专名通常按单数处理，即使外形为复数。'],
-    },
-    {
-      label: '国家名',
-      sentence: 'The United States is a large country.',
-      analysis: ['单个实体的专名通常按单数处理，即使外形为复数。'],
-    },
-  ]}
-/>
-
-### 词形与义项
-
-先确认当前义项与所指的数，再选择一致形式，不能仅凭是否以 -s 结尾判断。
-
-- **通常按单数一致**：
-  - 不可数义项，如 furniture、equipment、baggage、jewellery、information。
-    - The equipment **is** new.
-  - 以 -s 结尾但常为单数的义项，如 news、mathematics、physics、economics、measles、mumps、diabetes。
-    - The news **is** good.
-- **通常按复数一致**：
-  - 表示复数群体的 people、police、cattle。
-    - The police **are** investigating.
-    - 1 名警察用 a police officer，不用 one police。
-  - 常用复数的成对物品，如 trousers、jeans、scissors、glasses。
-    - My glasses **are** broken.
-    - shoe 本身可用单数，scissors 表剪刀通常用复数形式；都能接 a pair of，不代表词形规律相同。
-  - the + 形容词表示一类人的结构，如 the rich、the poor、the young。
-    - The rich **are** not always happy.
-- **须由限定词及所指判断单复数**：sheep、deer、series、species、表方法的 means 等单复数同形词。
-
-<EnglishExamples
-  title="单复数同形词的数量所指"
-  items={[
-    {
-      label: 'sheep：单数',
-      sentence: 'A sheep is here.',
-    },
-    {
-      label: 'sheep：复数',
-      sentence: 'Two sheep are here.',
-    },
-    {
-      label: 'means：单数',
-      sentence: 'A means of transport is needed.',
-    },
-    {
-      label: 'means：复数',
-      sentence: 'Several means of transport are available.',
-    },
-  ]}
-/>
-
-同一个词换义项时，还须重新判断：
-
-- **statistics**：区分统计学与统计数据义项。
-
-- **poultry**：指禽类时用复数一致；指禽肉时是不可数名词，通常用单数一致。
-- **people**：表示「民族」时另有 a people / peoples 的可数用法，不能仅按警察、牛群一类规则记忆。
-- **the unknown**：The unknown **is** frightening. 指抽象的未知事物，不适用「the + 形容词表示一类人」的复数规则。
-
-<EnglishExamples
-  title="statistics 的不同义项"
-  items={[
-    {
-      label: '统计学',
-      sentence: 'Statistics is difficult.',
-      analysis: ['指统计学。'],
-    },
-    {
-      label: '统计数据',
-      sentence: 'The statistics are worrying.',
-      analysis: ['指统计数据。'],
-    },
-  ]}
-/>
-
-名词形式详见 [名词](/docs/note/english/grammar/parts-of-speech/nouns)。
-
-### 集合名词与英美差异
-
-family、team、class、group、audience、government 等可突出整体，也可突出成员。
-
-- **整体视角** 常用单数，**成员视角** 可用复数。
-- **地区习惯**：英式英语对单数形式集合名词用复数谓语较常见；美式英语通常更偏好单数。
-- **代词连贯**：后续代词应与所采用的整体或成员视角呼应。
-- **明确成员**：需要时用 members 等词明确主语中心。
-
-<EnglishExamples
-  title="集合名词的整体与成员视角"
-  items={[
-    {
-      label: '整体视角',
-      sentence: 'The team is successful.',
-      analysis: ['突出整个队伍，用单数。'],
-    },
-    {
-      label: '成员视角',
-      sentence: 'The team are arguing among themselves.',
-      analysis: ['突出成员，在英式英语中自然。'],
-    },
-    {
-      label: '单数呼应',
-      sentence: 'The team is proud of its record.',
-      analysis: ['限定动词 is 与代词 its 采用整体视角。'],
-    },
-    {
-      label: '复数呼应',
-      sentence: 'The team are putting on their uniforms.',
-      analysis: ['限定动词 are 与代词 their 采用成员视角。'],
-    },
-    {
-      label: '明确成员',
-      sentence: 'The team members are arguing.',
-      analysis: ['明确以 members 为主语中心，在 2 种变体中都清楚。'],
-    },
-  ]}
-/>
-
-整体或成员意义不是完全不受地区、语体和名词习惯影响的自由选择。people、police、cattle 及不可数 furniture 应与 family/team 类分开。
-
-## 分句结构
-
-### there be
-
-there be 介绍的名词短语通常位于 be 后，there 是形式上的存在标记。
-
-- **单个名词短语**：通常按其数选择。
-- **多个并列项**：常按第一项选择；这种用法存在语体差异，正式写作可把复数项放前，或分句表达。
-- **口语 There's + 复数** 很常见，但正式考试和学术写作通常用 There are + 复数。
-
-<EnglishExamples
-  title="there be 后的名词数量"
-  items={[
-    {
-      label: '单数名词短语',
-      sentence: 'There is a book on the desk.',
-    },
-    {
-      label: '复数名词短语',
-      sentence: 'There are two books on the desk.',
-    },
-    {
-      label: '单数项在前',
-      sentence: 'There is a book and two pens on the desk.',
-      translation: '桌上有一本书和两支笔。',
-    },
-    {
-      label: '复数项在前',
-      sentence: 'There are two pens and a book on the desk.',
-      translation: '桌上有两支笔和一本书。',
-    },
-    {
-      label: '正式写作的复数形式',
-      sentence: 'There are two books.',
-      analysis: ["口语 There's + 复数很常见，但正式考试和学术写作通常用「There are two books.」。"],
-    },
-  ]}
-/>
-
-### 关系从句
-
-先确定关系词在从句中的功能，再确定控制一致的主语。
-
-1. **关系词作主语**，通常由先行词所指决定从句谓语的数；
-2. **关系词作宾语**，按从句自身的主语选择，不能让先行词越过主语控制谓语。
-
-<EnglishExamples
-  title="关系从句与外层的一致"
-  items={[
-    {
-      label: 'who 对应 students',
-      sentence: 'He is one of the students who are good at maths.',
-      analysis: ['按 who 修饰 students 分析，are 对应该学生群体。'],
-    },
-    {
-      label: 'who 对应 one',
-      sentence: 'He is the only one of the students who is qualified for the job.',
-      analysis: ['按「唯一合格者」理解，who 对应 one。'],
-    },
-    {
-      label: 'whom 作宾语',
-      sentence: 'The students whom she knows are here.',
-      analysis: ['关系词 whom 作宾语，knows 随从句主语 she，不随 students。'],
-    },
-    {
-      label: '内外分别判断',
-      sentence: 'One of the students who have passed the exam is absent.',
-      analysis: [
-        '内层：若 who 修饰 students，关系从句用 have。',
-        '外层：主语中心是 one，主句用 is。不能仅看到 one，就把内外 2 处都选单数。',
-      ],
-    },
-  ]}
-/>
-
-### 从句与非谓语主语
-
-- **一个 that 内容从句、不定式或动名词结构** 作主语，通常按一件事用单数。
-- **what 结构** 结合所指分析，不能只凭表语的外形决定一致。
-
-<EnglishExamples
-  title="从句与非谓语主语的一致"
-  items={[
-    {
-      label: 'that 内容从句',
-      sentence: 'That she refused is surprising.',
-    },
-    {
-      label: '不定式',
-      sentence: 'To learn a language takes time.',
-    },
-    {
-      label: '动名词结构',
-      sentence: 'Swimming is good exercise.',
-    },
-    {
-      label: 'what：命题内容',
-      sentence: 'What he said is true.',
-      translation: '他说的是真的。',
-    },
-    {
-      label: 'what：不可数所指',
-      sentence: 'What we need is more time.',
-    },
-    {
-      label: 'what：复数表语，单数一致',
-      sentence: 'What we need is more books.',
-      analysis: ['2 种一致都可见。'],
-    },
-    {
-      label: 'what：复数表语，复数一致',
-      sentence: 'What we need are more books.',
-      analysis: ['复数受所需事物及复数表语的意义影响，2 种一致都可见。'],
-    },
-  ]}
-/>
-
-不能把 what 结构概括为「一律单数」，也不能反过来规定「表语复数，系动词就必须复数」。
+## 简介
+
+**主谓一致**（Subject-Verb Agreement）是指 **谓语动词** 在 **人称** 和 **数** 上与 **主语** 保持一致。
+
+英语主谓一致主要遵循 3 条基本原则：
+
+- **语法一致**（Grammatical Concord）：谓语与主语在语法形式上一致。
+- **意义一致**（Notional Concord）：谓语与主语的实际意义一致。
+- **就近一致**（Proximity Concord）：谓语与最近的并列主语一致。
+
+## 语法一致原则
+
+谓语动词与主语的 **语法形式** 保持一致。
+
+### 单数主语 + 单数谓语
+
+可数名词的单数、不可数名词、表示单一概念的主语接 **单数谓语**。
+
+:::example
+
+- The book **is** on the desk.（这本书在桌子上。）
+- Water **boils** at 100°C.（水在 100°C 时沸腾。）
+
+:::
+
+### 复数主语 + 复数谓语
+
+可数名词的复数接 **复数谓语**。
+
+:::example
+
+- The books **are** on the desk.（这些书在桌子上。）
+- Children **like** candies.（孩子们喜欢糖果。）
+
+:::
+
+### 由 and 连接的并列主语
+
+由 **and** 连接的两个或多个主语通常接 **复数谓语**。
+
+:::example
+
+- Tom and Jerry **are** good friends.（Tom 和 Jerry 是好朋友。）
+
+:::
+
+但下列情况接 **单数谓语**：
+
+- 两个主语表示 **同一人或同一事物**。
+- 两个主语构成 **一个整体概念**。
+- 主语前由 **each, every** 修饰。
+
+:::example
+
+- The singer and dancer **is** my sister.（那位歌手兼舞者是我姐姐。）（同一人）
+- Bread and butter **is** my breakfast.（黄油面包是我的早餐。）（一个整体）
+- Every man and woman **has** the right to vote.（每个人都有投票权。）
+
+:::
+
+### 不定代词作主语
+
+|                                     不定代词                                      |   谓语   |
+| :-------------------------------------------------------------------------------: | :------: |
+| each, every, either, neither, one, no one, anyone, someone, nobody, anything, ... |   单数   |
+|                             both, few, many, several                              |   复数   |
+|                    all, some, most, half, none, plenty of, ...                    | 根据所指 |
+
+:::example
+
+- Each of them **has** a book.（他们每个人都有一本书。）
+- Both of us **are** tired.（我们俩都累了。）
+- All of the water **is** clean.（所有的水都是干净的。）（不可数）
+- All of the students **are** present.（所有学生都到场了。）（可数复数）
+
+:::
+
+### 集合名词作主语
+
+|                       集合名词                        |            谓语            |                                               示例                                                |
+| :---------------------------------------------------: | :------------------------: | :-----------------------------------------------------------------------------------------------: |
+| family, team, class, group, audience, government, ... | 单数（整体）或复数（成员） | The family **is** large.（这个家庭很大。） / The family **are** all teachers.（这家人都是老师。） |
+|            people, police, cattle, poultry            |            复数            |                        The police **are** investigating.（警方正在调查。）                        |
+|        furniture, equipment, baggage, jewelry         |       单数（不可数）       |                             The furniture **is** new.（家具是新的。）                             |
+
+## 意义一致原则
+
+谓语动词与主语的 **实际意义** 一致，不严格依据语法形式。
+
+### 表示时间、距离、金额、重量的复数名词
+
+被视为 **整体概念**，接 **单数谓语**。
+
+:::example
+
+- Ten years **is** a long time.（十年是很长的时间。）
+- Two miles **is** not far.（两英里不远。）
+- Five dollars **is** enough.（五美元就够了。）
+
+:::
+
+### 表示书名、剧名、文章标题的复数名词
+
+被视为 **单一作品**，接 **单数谓语**。
+
+:::example
+
+- _The Times_ **is** a famous newspaper.（《泰晤士报》是一份著名的报纸。）
+- _Great Expectations_ **is** a novel by Dickens.（《远大前程》是狄更斯的一部小说。）
+
+:::
+
+### 算术运算
+
+加、减、乘、除的结果接 **单数谓语**。
+
+:::example
+
+- Two plus three **is** five.（二加三等于五。）
+- Six divided by two **is** three.（六除以二等于三。）
+
+:::
+
+### 形如复数实为单数的名词
+
+|                      名词                       | 谓语 |                        示例                         |
+| :---------------------------------------------: | :--: | :-------------------------------------------------: |
+|                      news                       | 单数 |        The news **is** good.（这消息不错。）        |
+| 学科名词：mathematics, physics, economics, ...  | 单数 | Mathematics **is** my favorite.（数学是我的最爱。） |
+| 国家名：the United States, the Philippines, ... | 单数 |    The United States **is** large.（美国很大。）    |
+|      疾病名：measles, mumps, diabetes, ...      | 单数 |     Measles **is** infectious.（麻疹会传染。）      |
+
+### 形如单数实为复数的名词
+
+|                    名词                     | 谓语 |                           示例                           |
+| :-----------------------------------------: | :--: | :------------------------------------------------------: |
+|       people, police, cattle, poultry       | 复数 |          The police **are** here.（警察来了。）          |
+| the rich, the poor, the young, the old, ... | 复数 | The rich **are** not always happy.（富人未必总是幸福。） |
+
+### 「成对」名词
+
+`a pair of` 修饰时按 `pair` 算，接 **单数谓语**；否则接 **复数谓语**。
+
+|                      名词                      |
+| :--------------------------------------------: |
+| trousers, jeans, glasses, scissors, shoes, ... |
+
+:::example
+
+- My glasses **are** broken.（我的眼镜坏了。）
+- A pair of glasses **is** on the table.（桌上有一副眼镜。）
+
+:::
+
+## 就近一致原则
+
+谓语动词与 **靠近** 的主语保持一致。
+
+适用以下连词连接的并列主语：
+
+- either...or
+- neither...nor
+- not only...but also
+- not...but
+- or
+
+:::example
+
+- Either you or he **is** wrong.（不是你错就是他错。）
+- Neither Tom nor his friends **are** here.（Tom 和他的朋友都不在。）
+- Not only the students but also the teacher **was** present.（不仅学生们在场，老师也在。）
+
+:::
+
+## 特殊结构
+
+### there be 句型
+
+谓语与 **后面的主语** 一致（就近一致）。
+
+:::example
+
+- There **is** a book and two pens on the desk.（桌上有一本书和两支笔。）
+- There **are** two pens and a book on the desk.（桌上有两支笔和一本书。）
+
+:::
+
+### with, along with, as well as, together with, including
+
+主句谓语与 **第一个主语** 一致，**不受** with 短语影响。
+
+:::example
+
+- Tom, **as well as** his friends, **is** going.（Tom 和他的朋友们都要去。）
+- The teacher, **together with** the students, **was** invited.（老师和学生们都受到了邀请。）
+
+:::
+
+### 定语从句中的主谓一致
+
+定语从句的谓语与 **先行词** 保持一致。
+
+:::example
+
+- He is one of the students who **are** good at math.（他是擅长数学的学生之一。）（先行词 students，复数）
+- He is the only one of the students who **is** good at math.（他是学生中唯一擅长数学的。）（先行词 one，单数）
+
+:::
+
+### 主语为 what 引导的从句
+
+通常接 **单数谓语**；从句内容明显为复数时接 **复数谓语**。
+
+:::example
+
+- What he said **is** true.（他说的是真的。）
+- What we need **are** books.（我们需要的是书。）
+
+:::
+
+## 思维导图
+
+```mermaid
+graph TD;
+    A[主谓一致] --> B1[语法一致];
+    A --> B2[意义一致];
+    A --> B3[就近一致];
+    B1 --> C1[单 / 复 / and 并列];
+    B1 --> C2[不定代词];
+    B1 --> C3[集合名词];
+    B2 --> C4[时间/距离/金额单数];
+    B2 --> C5[书名/标题单数];
+    B2 --> C6[复数形式单数意义];
+    B2 --> C7[单数形式复数意义];
+    B3 --> C8[either...or];
+    B3 --> C9[neither...nor];
+    B3 --> C10[not only...but also];
+    B3 --> C11[there be];
+```

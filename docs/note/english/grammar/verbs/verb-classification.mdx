@@ -1,291 +1,80 @@
 ---
 title: 动词分类
-description: 本文从句法功能、补足结构和词义 3 个维度整理英语动词，区分限定形式与非限定形式。
-summary: 分析动词需要依次确定分句与谓语边界、动词链中各形式的功能、当前用法要求的宾语或补语，以及词义描述的动作或状态。主要动词与助动词、及物性、动作与状态属于不同分类维度，不能平铺成互斥词类。限定形式承担时态、一致或情态功能，非限定形式仍能带宾语和状语。五种基本句型按补足结构区分，双宾语表示 2 个宾语，宾补则与宾语形成描述关系。同一个词可以切换及物、不及物或连系用法，判断应以当前结构和词典所列义项为依据。
+description: 本文为英语动词体系总纲，按能否作谓语把动词分为实义、连系、助动词、情态与非谓语。
+summary: 英语的核心是动词，句子基础形式是简单句，可概括为「什么」加「怎么样」，即主语加谓语，每个简单句有且仅有一个谓语动词。据此把动词分三层：可作谓语的实义动词与连系动词，实义动词又分不及物、单及物、双及物、复杂及物四类；可辅助谓语的助动词 be、have、do、will、shall 与情态动词 can、may、must 等，前者构造时态语态否定疑问，后者后接动词原形表态度可能性；不可作谓语的非谓语动词，即不定式、过去分词、现在分词、动名词。整篇是动词体系的总纲，各分支另有专篇展开。
 ---
-
-## 参考资料
-
-- [英语语法精讲合集：动词分类 - 英语兔](https://www.bilibili.com/video/BV1XY411J7aG?p=3)
-- [Verbs - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/verbs)
-- [Verb patterns - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/verb-patterns)
 
 ## 简介
 
-**动词**（Verb）是英语句子组织谓语的核心。分类时分别检查 3 个维度：
+英语的核心是 **动词**。
 
-- **动词短语功能**：提供词汇意义的是主要动词；构造进行、完成、被动或疑问否定等形式的是助动词。情态助动词还表达能力、许可、推断等意义。
-- **补足结构**：检查当前用法是否带宾语，带几个宾语，是否要求宾补、表语或其他补足成分。
-- **词汇意义**：检查此处描述活动、过程、变化，还是认知、拥有、关系等状态。
+英语句子的基础形式是 **简单句**，可以概括为「**什么**」+「**怎么样**」。
 
-这些维度可以交叉：
+「什么」是 **主语**，「怎么样」是 **谓语**。
 
-<EnglishExamples
-  title="同一句中的不同分类维度"
-  items={[
-    {
-      sentence: 'She has known him for years.',
-      label: '功能、补足结构与词义',
-      analysis: ['has 是完成助动词，known 是主要动词。', 'know 带宾语 him，描述认知状态。'],
-    },
-  ]}
-/>
+谓语通常包含一个核心动词，称为 **谓语动词**。
 
-## 谓语结构
+每个简单句 **有且仅有一个** 谓语动词。
 
-### 动词与谓语
+$$
+\underbrace{\text{The cat}}_{\text{主语}}
+\underbrace{\overbrace{\text{eats}}^{\text{谓语动词}}\text{ a fish}}_{\text{谓语}}
+\text{.}
+$$
 
-按主语与谓语的传统分析，**谓语**（Predicate）包含动词短语及其有关成分，不等于某一个动词词形。
+## 可作为谓语动词
 
-<EnglishExamples
-  title="动词与谓语的范围"
-  items={[
-    {
-      sentence: 'The cat eats a fish.',
-      translation: '猫吃一条鱼。',
-      analysis: ['谓语是 eats a fish，主要动词是 eats。'],
-      label: '单个动词的谓语',
-    },
-    {
-      sentence: 'The cat may have eaten a fish.',
-      translation: '猫可能吃过一条鱼。',
-      analysis: ['同一谓语包含 may、have、eaten 3 个动词形式。'],
-      label: '动词链',
-    },
-    {
-      sentence: 'She opened the book and began to read.',
-      translation: '她打开书，开始阅读。',
-      analysis: ['1 个主语可以对应并列谓语。'],
-      label: '并列谓语',
-    },
-  ]}
-/>
+谓语动词有 5 个基本类别：
 
-检查句子时，先划分分句，再分析各自的动词链；遇到并列谓语，分别检查并列项。祈使句和省略结构按各自构造分析，不能用动词单词数直接计算分句数。
+1. 不及物动词
+2. 单及物动词
+3. 双及物动词
+4. 复杂及物动词
+5. 连系动词
 
-### 限定与非限定
+### 实义动词
 
-**限定形式**（Finite Form）承担分句的时态、主谓一致或情态等语法功能；**非限定形式**（Non-finite Form）本身不独立标示分句的时态和人称数变化。
+及物动词和不及物动词合起来就是实义动词
 
-<EnglishExamples
-  title="限定与非限定形式"
-  items={[
-    {
-      sentence: 'She reads every day.',
-      analysis: ['reads 是限定形式。'],
-      label: '单独限定形式',
-    },
-    {
-      sentence: 'She is reading now.',
-      analysis: ['is 是限定形式，reading 是非限定形式。'],
-      label: '进行体',
-    },
-    {
-      sentence: 'She may have left.',
-      analysis: ['may 是限定形式，have 和 left 是非限定形式。'],
-      label: '情态动词链',
-    },
-    {
-      sentence: 'I want to leave.',
-      analysis: ['want 是限定形式，to leave 是非限定形式。'],
-      label: '不定式补语',
-    },
-    {
-      sentence: 'She has been reading.',
-      analysis: [
-        'has 承担时态与一致关系；been 和 reading 共同构造完成进行体，不能把 3 个词形当作 3 个分句。',
-      ],
-      label: '完成进行体',
-    },
-  ]}
-/>
+按动作承受者划分：及物动词、不及物动词
 
-非限定形式并非「没有动词性质」：reading a book 中，reading 仍然带宾语 a book。详见 [非谓语动词](/docs/note/english/grammar/verbs/non-finite-verbs)。
+按状态动作划分：动作动词、状态动词
 
-## 补足结构
+### 连系动词
 
-### 五种基本句型
+详见 [系动词](/docs/note/english/grammar/verbs/linking-verbs)。
 
-传统学习语法用五种基本句型整理动词补足结构。S 表示主语，V 表示动词，O 表示宾语，C 表示补语；IO（Indirect Object）表示间接宾语，DO（Direct Object）表示直接宾语。
+## 可辅助谓语动词
 
-- **不及物：S + V**。不要求宾语或表语。
-- **单及物：S + V + O**。接 1 个宾语，不要求描述该宾语的补语。
-- **双及物：S + V + IO + DO**。带间接与直接宾语。
-- **复杂及物：S + V + O + C**。宾补描述宾语。
-- **连系：S + V + C**。表语描述主语。
+详见 [助动词 & 情态动词](/docs/note/english/grammar/verbs/auxiliary-modal-verbs)。
 
-<EnglishExamples
-  title="五种句型的补足关系"
-  items={[
-    {
-      sentence: 'The baby slept.',
-      label: '不及物',
-      translation: '婴儿睡了。',
-      analysis: ['不要求宾语或表语。'],
-    },
-    {
-      sentence: 'She opened the door.',
-      label: '单及物',
-      translation: '她打开门。',
-      analysis: ['the door 是宾语。'],
-    },
-    {
-      sentence: 'She gave me a book.',
-      label: '双及物',
-      translation: '她给我一本书。',
-      analysis: ['me 接收 a book，2 个名词短语不是同一对象。'],
-    },
-    {
-      sentence: 'They made him captain.',
-      label: '复杂及物',
-      translation: '他们选他当队长。',
-      analysis: ['captain 说明 him 的身份。'],
-    },
-    {
-      sentence: 'They called him a genius.',
-      label: '复杂及物',
-      analysis: ['a genius 同样描述 him，不是另一个接受物。'],
-    },
-    {
-      sentence: 'He became a doctor.',
-      label: '连系',
-      translation: '他成了医生。',
-      analysis: ['a doctor 是说明主语身份的表语。'],
-    },
-    {
-      sentence: 'The soup tastes good.',
-      label: '连系',
-      analysis: ['good 描述汤，不是宾语。'],
-    },
-  ]}
-/>
+### 助动词
 
-五种句型适合作为入口，但不穷尽所有必要成分：
+**助动词**（Auxiliary Verb）本身没有实义，与主动词组合构成 **时态**、**语态**、**否定**、**疑问** 等结构。常见助动词：**be / have / do / will / shall**。
 
-<EnglishExamples
-  title="五种句型之外的必要补足成分"
-  items={[
-    {
-      sentence: 'She put the book on the desk.',
-      label: 'put 的地点补足语',
-      analysis: ['地点成分 on the desk 是 put 这个用法所要求的补足成分，不能随意删去。'],
-    },
-  ]}
-/>
+### 情态动词
 
-### 及物性属于用法
+**情态动词**（Modal Verb）表达说话人对动作的 **态度**、**可能性**、**必要性** 或 **能力**，后接 **动词原形**。常见情态动词：**can / could / may / might / must / shall / should / will / would**。
 
-**及物动词**（Transitive Verb）在特定用法中带宾语；**不及物动词**（Intransitive Verb）在特定用法中不带宾语。不能先把每个单词永久放进互斥词表，再据此判断所有句子。
+## 不可作谓语动词
 
-| 同一动词 |                  不及物用法                  |                 及物用法                 |
-| :------: | :------------------------------------------: | :--------------------------------------: |
-|   open   |       The door **opened**.（门开了。）       |  She **opened the door**.（她开了门。）  |
-|  close   |      The door **closed**.（门关上了。）      |  She **closed the door**.（她关了门。）  |
-|   read   | She **reads** every evening.（她每晚阅读。） | She **read the report**.（她读了报告。） |
-|   grow   | The plants **grow** quickly.（植物长得快。） | They **grow tomatoes**.（他们种番茄。）  |
+### 非谓语动词
 
-look 的介词结构和连系用法另按补足关系区分：
+详见 [非谓语动词](/docs/note/english/grammar/verbs/non-finite-verbs)。
 
-<EnglishExamples
-  title="look 的补足关系"
-  items={[
-    {
-      sentence: 'She looked at me.',
-      label: '介词结构',
-      translation: '她看着我。',
-      analysis: ['me 是介词 at 的宾语，不能因为后面出现名词就把 look 直接判为及物动词。'],
-    },
-    {
-      sentence: 'She looked tired.',
-      label: '连系用法',
-      translation: '她显得很累。',
-      analysis: ['tired 是描述 she 的表语，属于连系用法。'],
-    },
-  ]}
-/>
+不定式、过去分词、现在分词、动名词
 
-查词典时，应连同词义、句型和搭配一起记录。
+## 思维导图
 
-## 动词短语功能
-
-### 主要动词与系动词
-
-**主要动词**（Main Verb）提供动词短语的核心词汇意义。传统语法把许多具有动作或状态意义的词称为 **实义动词**（Lexical Verb），另列系动词方便讲解。
-
-**系动词**（Linking Verb）把主语与描述它的表语连接起来，也属于主要动词功能的一种。be、become、seem 及部分感官动词有连系用法，详见 [系动词](/docs/note/english/grammar/verbs/linking-verbs)。
-
-### 助动词与情态动词
-
-**助动词**（Auxiliary Verb）帮助构造进行体、完成体、被动语态和疑问否定等结构。基本助动词是 be、have、do。
-
-**情态动词**（Modal Verb）在这里采用的现代语法分类中作为助动词的一类，表达能力、许可、必要、推测、意愿等。can、may、must、will 等都属于这一类。因此，「助动词」和「情态动词」不一定是互斥的上位分类。
-
-同一单词也能切换功能：
-
-<EnglishExamples
-  title="同一词形的不同功能"
-  items={[
-    {
-      sentence: 'She has a bike.',
-      translation: '她有一辆自行车。',
-      analysis: ['has 是主要动词。'],
-      label: 'have：主要动词',
-    },
-    {
-      sentence: 'She has bought a bike.',
-      translation: '她买了一辆自行车。',
-      analysis: ['has 是完成助动词。'],
-      label: 'have：完成助动词',
-    },
-    {
-      sentence: 'She is happy.',
-      translation: '她很开心。',
-      analysis: ['is 是系动词。'],
-      label: 'be：系动词',
-    },
-    {
-      sentence: 'She is working.',
-      translation: '她正在工作。',
-      analysis: ['is 是进行助动词。'],
-      label: 'be：进行助动词',
-    },
-  ]}
-/>
-
-详见 [助动词与情态动词](/docs/note/english/grammar/verbs/auxiliary-modal-verbs)。
-
-## 动作与状态
-
-**动作动词**（Dynamic Verb）描述活动、过程或变化；**状态动词**（Stative Verb）描述认知、拥有、关系等状态。这同样要结合词义判断。
-
-<EnglishExamples
-  title="动词意义与体的选择"
-  items={[
-    {
-      sentence: 'I think you are right.',
-      translation: '我认为你是对的。',
-      analysis: ['think 表示稳定看法；中性的标准书面表达采用非进行形式。'],
-      label: 'think：状态',
-    },
-    {
-      sentence: 'I am thinking about the problem.',
-      translation: '我正在思考这个问题。',
-      analysis: ['think about 表示思考活动，可以用进行体。'],
-      label: 'think about：活动',
-    },
-    {
-      sentence: 'She has a car.',
-      translation: '她有一辆车。',
-      analysis: ['have 表示拥有。'],
-      label: 'have：拥有',
-    },
-    {
-      sentence: 'She is having lunch.',
-      translation: '她正在吃午饭。',
-      analysis: ['have lunch 表示活动。'],
-      label: 'have lunch：活动',
-    },
-  ]}
-/>
-
-选择体时，先确定词义：know、belong 等表达稳定认知或所属关系的用法采用非进行形式；think about、have lunch 等活动用法可以采用进行体。若说话人把状态重新呈现为暂时表现或变化，再检查该词是否接受这种读法，详见 [动词时态](/docs/note/english/grammar/verbs/verb-tenses)。
+```mermaid
+graph TD;
+    A1[动词分类];
+    A1 --> B1[可作为谓语动词];
+    A1 --> B2[可辅助谓语动词];
+    A1 --> B3[不可作谓语动词];
+    B1 --> C1[实义动词];
+    B1 --> C2[连系动词];
+    B2 --> C3[助动词];
+    B2 --> C4[情态动词];
+    B3 --> C5[非谓语动词];
+```

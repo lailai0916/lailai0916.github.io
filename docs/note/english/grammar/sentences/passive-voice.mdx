@@ -1,729 +1,274 @@
 ---
 title: 被动
-description: 本文讲解被动语态的助动词结构、时态形式、适用条件与信息安排，并辨析动作和状态。
-summary: 被动语态先按当前动词义项和补足结构判断能否构造，再把合适的宾语改为主语，保留时间、体与情态，并组成被动 be 加过去分词。助动词按情态、完成、进行、被动的次序排列，各自决定下一动词的形式。疑问句区分主语疑问与其他疑问，介词被动保留原介词。双宾语、宾语补语和报道结构另有搭配条件；非谓语也能包含被动。动作被动、状态形容词与主动形式的性质表达须分别分析，主被动转换还需考虑信息焦点。
+description: 本文讲解英语被动语态的构成、各时态与句型的转换、主动转被动步骤及易错点。
+summary: 被动语态把主动句的宾语提前作主语，谓语的 do 改为 be done，只有及物动词才有被动。梳理各时态的被动形式，对照五种基本句型说明单及物、双及物、复杂及物的转换，不及物与连系动词无被动。给出主动转被动的四步：宾变主、谓改 be 加过去分词并保留原时态、状语不动、原主语移到 by 之后。另讲情态动词加 be done、非谓语的被动形式，以及不用被动的情形，如状态动词 have / fit / cost、反身代词作宾语。易错点覆盖主动形式表被动、get-passive、动作与状态被动的区别。
 ---
-
-## 参考资料
-
-- [英语语法精讲合集：被动 - 英语兔](https://www.bilibili.com/video/BV1XY411J7aG?p=24)
-- [Passive: forms - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/passive-forms)
-- [Passive: uses - Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/passive-uses)
 
 ## 简介
 
-**语态**（Voice）决定句子怎样安排事件参与者。主动句通常以施事为主语，被动句则可把受事放在主语位置。参与者的实际关系没有反转。
-
-<EnglishExamples
-  title="主动与被动的参与者"
-  items={[
-    {
-      label: '主动句',
-      sentence: 'Tom repaired the bike.',
-      analysis: ['主语 Tom 也是修理者。', 'the bike 是宾语，表示被修理的对象。'],
-    },
-    {
-      label: '被动句',
-      sentence: 'The bike was repaired by Tom.',
-      analysis: ['主语改为 the bike，修理者仍是 Tom。', 'the bike 虽作主语，仍是被修理的对象。'],
-    },
-  ]}
-/>
-
-**被动语态**（Passive Voice）的核心形式为 **be + 过去分词**。过去分词是动词形式，不能一律理解成过去时间。
-
-主语常承接已知话题，新信息也常出现在句末。因此，被动的用途不能概括为「把想强调的内容放在前面」。
-
-<EnglishExamples
-  title="被动句的信息安排"
-  items={[
-    {
-      label: '承接话题',
-      sentence: 'The bike was repaired yesterday.',
-      translation: '这辆自行车昨天修好了。',
-      analysis: ['承接自行车这个话题。'],
-    },
-    {
-      label: '句末新信息',
-      sentence: 'The bike was repaired by Tom.',
-      translation: '这辆自行车是 Tom 修好的。',
-      analysis: ['句末也可以突出修理者。'],
-    },
-  ]}
-/>
-
-## 适用条件
-
-### 基本句型
-
-**有宾语是常见条件，但不是充分条件**。还要检查动词义项、固定搭配和表达是否自然。
-
-- **不及物动词**：主语 + do。没有可提升的宾语，不作这种转换。
-- **单及物动词**：先确认当前义项允许被动。
-  - 主动：主语 + do + 宾语。
-  - 被动：宾语 + be done。
-- **双及物动词**：先确认当前动词允许提升哪一个宾语。
-  - 主动：主语 + do + 间接宾语 + 直接宾语。
-  - 提升间接宾语：间接宾语 + be done + 直接宾语。
-  - 提升直接宾语：直接宾语 + be done + 介词 + 原间接宾语。介词按搭配选 to 或 for 等。
-- **复杂及物动词**：原宾语变为主语，补语保留。
-  - 主动：主语 + do + 宾语 + 宾语补语。
-  - 被动：宾语 + be done + 补语。
-- **连系动词**：主语 + do + 主语补语。表语不是宾语，不作这种转换。
-
-以上是结构模板，be 的形式还要保留原句的时间、体和情态，并与新主语一致；原施事可按需用 by 引出。
-
-<EnglishExamples
-  title="基本句型与被动适用条件"
-  items={[
-    {
-      label: '不及物用法',
-      sentence: 'The parcel arrived.',
-      translation: '包裹到了。',
-      analysis: ['没有可提升的宾语，不作这种转换。'],
-    },
-    {
-      label: '单宾语',
-      sentence: 'The window was broken.',
-      analysis: ['原句为「Someone broke the window.」。'],
-    },
-    {
-      label: '双宾语：接收者',
-      sentence: 'Tom was given a book.',
-      analysis: [
-        '原句为「She gave Tom a book.」；也可提升 a book，写作「A book was given to Tom.」。',
-      ],
-    },
-    {
-      label: '宾语加补语',
-      sentence: 'He was considered reliable.',
-      analysis: ['原句为「They considered him reliable.」。'],
-    },
-    {
-      label: '系动词',
-      sentence: 'The soup tastes good.',
-      translation: '汤尝起来不错。',
-      analysis: ['表语不是宾语。'],
-    },
-  ]}
-/>
-
-### 介词被动
-
-宾语位于介词后时，只有允许介词被动的搭配才可提升；**原介词必须保留**。
-
-<EnglishExamples
-  title="介词被动保留原介词"
-  items={[
-    {
-      label: 'look after',
-      sentence: 'The child was looked after.',
-      analysis: ['原句为「They looked after the child.」；原介词 after 留在动词后。'],
-    },
-    {
-      label: 'pay for',
-      sentence: 'The trip has not been paid for.',
-      translation: '这次旅行的费用还没有支付。',
-      analysis: ['原句为「Nobody has paid for the trip.」。'],
-    },
-    {
-      label: 'break into',
-      sentence: 'The house was broken into.',
-      translation: '有人闯入了这栋房子。',
-      analysis: ['原句为「Someone broke into the house.」。'],
-    },
-  ]}
-/>
-
-并非所有「动词 + 介词」都允许同样的转换。例如 The book **belongs to** me.（这本书属于我。）通常不能改为 I am belonged to by the book.
-
-### 义项限制
-
-「状态动词都没有被动」不成立。know、love、own 等可以构成被动：She **is loved** by her family.（她受到家人的爱护。）
-
-限制通常落在 **特定义项和搭配** 上。
-
-- **拥有或关系义项**：不能仅因后面有名词就强行转换。
-  - She **has a car**. 表拥有，普通表达不改为 A car is had by her.
-  - He **resembles his father**. 表相像，这个用法不作常规被动改写。
-  - This coat **fits me**. 中 fit 表尺寸适合；fit/suit 的相应适合义不作常规被动改写。
-- **价格、重量或尺寸的量值表达**：数值不是可机械提升的受事。
-  - The book **cost me 50 yuan**.（这本书花了我 50 元。）不把 50 yuan 提升为被动主语。
-  - The box **weighs 10 kg**. 描述重量；不改成 The box is weighed 10 kg.
-- **同一单词的事件义项**：另按及物结构判断，不能受上一项限制连带排除。
-  - They **weighed the box**. → The box **was weighed**.（箱子被称重了。）
-
-contain 的状态义也有被动表达，不能把状态义一律排除。
-
-<EnglishExamples
-  title="contain 状态义也可被动"
-  items={[
-    {
-      label: '主动状态表达',
-      sentence: 'The file contains two tables.',
-    },
-    {
-      label: '被动状态表达',
-      sentence: 'Two tables are contained in the file.',
-    },
-  ]}
-/>
-
-happen、occur、arrive、exist、die 的不及物用法，以及 be、seem、become 的系动词用法，不构成对应被动。
-
-- 「事故昨天发生」写 **The accident happened yesterday.**
-- 不能加 was 写成 The accident was happened yesterday.
-
-measure 也按义项分支：
-
-<EnglishExamples
-  title="measure 的义项与被动"
-  items={[
-    {
-      label: '描述尺寸',
-      sentence: 'The room measures five metres across.',
-      translation: '房间宽 5 米。',
-      analysis: ['不改为对应被动。'],
-    },
-    {
-      label: '描述测量事件',
-      sentence: 'They measured the room.',
-      translation: '他们测量了房间。',
-      analysis: ['可改为「The room was measured.」。'],
-    },
-  ]}
-/>
-
-### 反身宾语
-
-普通反身宾语通常不能原样提升为被动主语，因为反身代词需要在相应的局部结构中得到指称支持。
-
-「hurt 能被动」与「当前反身结构能逐词转换」是 2 个问题。
-
-<EnglishExamples
-  title="反身宾语与逐词被动转换"
-  items={[
-    {
-      label: '原反身结构',
-      sentence: 'He hurt himself.',
-      translation: '他伤到了自己。',
-    },
-    {
-      label: '不当：直接提升 himself',
-      sentence: 'Himself was hurt by him.',
-      analysis: ['himself 需要在相应的局部结构中得到指称支持，不能直接作这种转换。'],
-    },
-    {
-      label: '成立但信息不同',
-      sentence: 'He was hurt.',
-      analysis: ['本身没有保留「由他自己造成」这层意思。'],
-    },
-  ]}
-/>
-
-## 句型转换
-
-### 转换步骤
-
-主动改被动是分析结构的方法，实际写作还要考虑信息安排。
-
-1. 找出可作被动主语的宾语，代词改为主格；
-2. 保留原句时间、体和情态，在实义动词前组成被动 be，实义动词用过去分词；
-3. 让第一个有时态的动词与新主语一致；
-4. 按需用 by 引出原施事，代词用宾格，并调整状语位置。
-
-<EnglishExamples
-  title="保留时间和体的被动转换"
-  items={[
-    {
-      label: '一般过去',
-      sentence: 'These letters were written by him yesterday.',
-      translation: '这些信是他昨天写的。',
-      analysis: [
-        '原句：He wrote these letters yesterday.',
-        '原宾语改为主语，施事代词在 by 后用宾格 him。',
-      ],
-    },
-    {
-      label: '现在进行',
-      sentence: 'The road is being repaired.',
-      translation: '这条路正在维修。',
-      analysis: ['原句：They are repairing the road.', '保留进行体，由单数新主语决定 is。'],
-    },
-  ]}
-/>
-
-状语的内容通常保留，**位置不必原样保留**。by 短语也不是必需成分。施事未知、泛指、不重要或上下文明了时，通常省去。
-
-转换还可能影响数量词的作用域、信息焦点与自然程度，不能假设所有主被动句在每种语境中都完全等义。
-
-### 双宾语
-
-双宾语句常有 2 种被动，但具体动词的接受程度不同。
-
-<EnglishExamples
-  title="双宾语的被动与介词选择"
-  items={[
-    {
-      label: '以接收者为主语',
-      sentence: 'Tom was given a book.',
-      analysis: [
-        '原句：She gave Tom a book.',
-        '提升间接宾语 Tom。',
-        'a book 是保留在被动句中的宾语。',
-      ],
-    },
-    {
-      label: 'give：to',
-      sentence: 'A book was given to Tom.',
-      analysis: ['原句：She gave Tom a book.', '以书为主语时，用 to 保留接收者。'],
-    },
-    {
-      label: 'buy：for',
-      sentence: 'A book was bought for Tom.',
-      translation: '给 Tom 买了一本书。',
-      analysis: ['原句：She bought Tom a book.', '用 for 保留受益者。'],
-    },
-  ]}
-/>
-
-保留受赠者或受益者时，to 与 for 由动词搭配决定，不能一律补 to；也不能推断所有双宾语动词都同样自然地接受 2 种被动。
-
-原句有无介词，取决于所用结构：
-
-<EnglishExamples
-  title="give 的结构与 to"
-  items={[
-    {
-      label: '双宾语主动结构',
-      sentence: 'She gave Tom a book.',
-      analysis: ['不加 to。'],
-    },
-    {
-      label: '直接宾语加介词补足语',
-      sentence: 'She gave a book to Tom.',
-      analysis: ['保留 to。'],
-    },
-    {
-      label: '把书作为被动主语',
-      sentence: 'A book was given to Tom.',
-      analysis: ['基础书面表达保留 to，不能因原双宾语句不含 to 就删除这里的 to。'],
-    },
-  ]}
-/>
-
-### 宾语补语
-
-宾语补语通常保留，原来说明宾语的内容转而说明被动主语。
-
-<EnglishExamples
-  title="被动转换保留补语"
-  items={[
-    {
-      label: '身份补语',
-      sentence: 'She was named captain.',
-      translation: '她被任命为队长。',
-      analysis: ['原句为「They named her captain.」。'],
-    },
-    {
-      label: '状态补语',
-      sentence: 'The door was kept open.',
-      translation: '门一直开着。',
-      analysis: ['原句为「They kept the door open.」。'],
-    },
-  ]}
-/>
-
-make 和部分感官动词的主动结构中，不带 to 的不定式，在对应被动中通常恢复 to。
-
-<EnglishExamples
-  title="使役与感官结构的被动补语"
-  items={[
-    {
-      label: 'make：恢复 to',
-      sentence: 'He was made to leave.',
-      translation: '他被迫离开。',
-      analysis: ['原句：They made him leave.', '相应被动中的不定式通常恢复 to。'],
-    },
-    {
-      label: 'see：恢复 to',
-      sentence: 'He was seen to enter the building.',
-      translation: '有人看见他走进了大楼。',
-      analysis: ['原句：They saw him enter the building.', '相应被动中的不定式通常恢复 to。'],
-    },
-    {
-      label: 'see：保留 -ing',
-      sentence: 'He was seen entering the building.',
-      translation: '有人看见他正在走进大楼。',
-      analysis: ['原句：They saw him entering the building.', '保留 -ing 形式。'],
-    },
-  ]}
-/>
-
-不能把「恢复 to」推广到所有使役结构。They **let him leave**. 通常改用 He **was allowed to leave**.（他获准离开。），而不机械写成 He was let to leave. 相关搭配见 [使役动词](/docs/note/english/grammar/verbs/causative-verbs)。
-
-### 报道结构
-
-say、believe、think、consider 等常用于表达报道或看法。
-
-- **以报道本身为出发点**：It + 被动报道动词 + that 从句。
-- **以被报道的人或事物为出发点**：主语 + 被动报道动词 + 不定式。
-- **不定式事件早于报道所指的时间**：用完成不定式。
-
-<EnglishExamples
-  title="被动报道结构的出发点"
-  items={[
-    {
-      label: '以报道本身为出发点',
-      sentence: 'It is said that she lives abroad.',
-      translation: '据说她住在国外。',
-    },
-    {
-      label: '以被报道的人为出发点',
-      sentence: 'She is said to live abroad.',
-      translation: '据说她住在国外。',
-    },
-    {
-      label: '完成不定式',
-      sentence: 'She is said to have left.',
-      translation: '据说她已经离开。',
-      analysis: ['不定式事件早于报道所指的时间，用完成不定式。'],
-    },
-  ]}
-/>
-
-to have left 表示离开发生在「据说」所指的时间之前，不是主句的现在完成时。
-
-## 结构与时态
-
-### 助动词链
-
-被动与 [时态](/docs/note/english/grammar/verbs/verb-tenses)、情态是可组合的结构，不是彼此排斥的分类。完整顺序为：
-
-**情态动词 → 完成 have → 进行 be → 被动 be → 实义动词**。
-
-各部分按需要出现，每个助动词决定紧随其后的动词形式。
-
-1. **选取所需模块**，保持「情态 → 完成 → 进行 → 被动 → 实义动词」的次序；
-2. **从左向右确定下一动词的形式**：
-   - 情态动词后用原形：must **be** repaired。
-   - 完成 have 后用过去分词：has **been** repaired。
-   - 进行 be 后用 -ing 形式：is **being** repaired。
-   - 被动 be 后用过去分词：is **repaired**。
-
-例如 **will have been repaired** 可依次分析为：will 要求 have 用原形，完成 have 要求被动 be 变为 been，被动 be 要求 repair 变为 repaired。
-
-谓语链中 **第一个有时态的动词** 承担时态和主谓一致。后续动词由结构决定形式。
-
-<EnglishExamples
-  title="一致落实到助动词链首位"
-  items={[
-    {
-      label: '单数现在进行',
-      sentence: 'The road is being repaired.',
-      translation: '这条路正在维修。',
-    },
-    {
-      label: '复数现在进行',
-      sentence: 'The roads are being repaired.',
-      translation: '这些路正在维修。',
-    },
-    {
-      label: '复数现在完成',
-      sentence: 'The roads have been repaired.',
-      translation: '这些路已经修好了。',
-    },
-  ]}
-/>
-
-### 形式总表
-
-下表沿用教学中「4 类时间 × 4 类体」的排列。每格上行为主动形式，下行为对应的被动形式。将来和过去将来分别用 will 和 would 表示；这不意味着英语有 16 种独立的动词词形。do、doing、done 分别代表当前义项允许被动的实义动词的原形、-ing 形式和过去分词。
-
-|   时间   |                 一般                  |                        进行                         |                        完成                         |                             完成进行                             |
-| :------: | :-----------------------------------: | :-------------------------------------------------: | :-------------------------------------------------: | :--------------------------------------------------------------: |
-|   现在   | **do/does**<br />→ **am/is/are done** | am/is/are **doing**<br />→ am/is/are **being done** |   have/has **done**<br />→ have/has **been done**   |   have/has been **doing**<br />→ have/has been **being done**†   |
-|   过去   |   **did**<br />→ **was/were done**    |  was/were **doing**<br />→ was/were **being done**  |        had **done**<br />→ had **been done**        |        had been **doing**<br />→ had been **being done**†        |
-|   将来   |  will **do**<br />→ will **be done**  |  will be **doing**<br />→ will be **being done**†   |  will have **done**<br />→ will have **been done**  |  will have been **doing**<br />→ will have been **being done**†  |
-| 过去将来 | would **do**<br />→ would **be done** | would be **doing**<br />→ would be **being done**†  | would have **done**<br />→ would have **been done** | would have been **doing**<br />→ would have been **being done**† |
-
-† 表示形式可按结构推导，但通常少用，尤其完成进行被动十分笨重。**能构造不等于值得使用**，也不能把这些形式全部判为语法错误。
-
-<EnglishExamples
-  title="被动形式的常用程度"
-  items={[
-    {
-      label: '常用：完成被动',
-      sentence: 'The bridge has been repaired.',
-      translation: '这座桥已经修好了。',
-    },
-    {
-      label: '常用：进行被动',
-      sentence: 'The bridge is being repaired.',
-      translation: '这座桥正在维修。',
-    },
-    {
-      label: '较笨重',
-      sentence: 'The bridge has been being repaired for months.',
-    },
-    {
-      label: '更自然的表达',
-      sentence: 'Workers have been repairing the bridge for months.',
-      translation: '工人们修这座桥已经修了几个月。',
-    },
-  ]}
-/>
-
-其他将来表达也可包含被动：The bridge **is going to be repaired**.（这座桥将要维修。）
-
-### 否定、疑问与情态
-
-先判断句子是否在提问，再判断疑问成分是不是主语。被动结构已有 be 或其他助动词，**不另外加 do**。
-
-- **否定句**：在第一个助动词后加 not。
-- **一般疑问句**：把第一个助动词放在主语前。
-- **主语疑问句**：疑问成分本身作主语，保留它在助动词前的位置。
-- **采用疑问词前置的直接非主语特殊疑问句**：疑问成分前置，再按一般疑问句安排主语与助动词。
-- **情态被动**：按助动词链保留原形、完成或进行结构。
-- **嵌入疑问与回声疑问**：另按其构式处理，不能直接套用前置规则。
-
-<EnglishExamples
-  title="被动的否定、疑问与情态"
-  items={[
-    {
-      label: '否定句',
-      sentence: 'The files have not been deleted.',
-      translation: '文件还没有删除。',
-    },
-    {
-      label: '一般疑问',
-      sentence: 'Have the files been deleted?',
-      translation: '文件删除了吗？',
-    },
-    {
-      label: '主语疑问',
-      sentence: 'Which files have been deleted?',
-      translation: '哪些文件已被删除？',
-      analysis: ['Which files 本身是主语，仍位于 have 前，不因出现疑问词而倒装。'],
-    },
-    {
-      label: '非主语特殊疑问',
-      sentence: 'When were the files deleted?',
-      translation: '文件何时被删除的？',
-    },
-    {
-      label: '义务',
-      sentence: 'The files must be deleted.',
-      translation: '这些文件必须删除。',
-    },
-    {
-      label: '对过去的推断',
-      sentence: 'The files may have been deleted.',
-      translation: '文件可能已经删除了。',
-    },
-    {
-      label: '进行中的可能情况',
-      sentence: 'The files may be being checked.',
-      translation: '文件可能正在检查中。',
-    },
-    {
-      label: '嵌入疑问',
-      sentence: 'I wonder when the files were deleted.',
-      analysis: ['嵌入部分采用主语在助动词前的语序。'],
-    },
-    {
-      label: '回声疑问',
-      sentence: 'The files were deleted when?',
-      analysis: ['可保留陈述语序，在原位询问时间。'],
-    },
-  ]}
-/>
-
-must be done 中的 must 常表示义务；must have been done
-常表示对过去的推断。不能仅按汉语「必须」机械对应。
-
-## 非谓语形式
-
-[非谓语动词](/docs/note/english/grammar/verbs/non-finite-verbs) 也可以包含被动结构。
-
-- **不定式**：to be done；若还需表示先于参照时间，用 to have been done。
-- **动名词或现在分词结构**：being done；先时关系可用 having been done。
-- **过去分词结构**：及物义项可保留被动关系，作修饰语时不另出现 be，如 the report **written yesterday**（昨天写的报告）。
-
-形式与功能应分别判断。后置修饰语 the bridge **being repaired**（正在维修的桥）中的 being repaired 修饰 bridge；完成形式也可用于动名词位置。
-
-<EnglishExamples
-  title="非谓语被动的形式与功能"
-  items={[
-    {
-      label: '不定式',
-      sentence: 'She wants to be invited.',
-      translation: '她想获邀。',
-    },
-    {
-      label: '完成不定式',
-      sentence: 'The file seems to have been deleted.',
-      translation: '文件似乎已经删除了。',
-      analysis: ['完成形式表示先于参照时间。'],
-    },
-    {
-      label: '动名词位置',
-      sentence: 'He dislikes being interrupted.',
-      translation: '他不喜欢被打断。',
-    },
-    {
-      label: '分词状语',
-      sentence: 'Having been warned, he was careful.',
-      translation: '得到提醒后，他很谨慎。',
-    },
-    {
-      label: '完成形式用于动名词位置',
-      sentence: 'She regretted having been deceived.',
-      translation: '她后悔自己受了骗。',
-    },
-  ]}
-/>
-
-不能把「过去分词」直接等同于「被动」。及物动词的过去分词常表达被动关系；不及物动词的过去分词也可表达完成或结果状态。
-
-- a **broken** window（被打破的窗户）：可分析为被动关系。
-- **fallen** leaves（落叶）：叶子自己落下，fall 在这里没有宾语，不是被动。
-
-<EnglishExamples
-  title="完成结构与被动结构"
-  items={[
-    {
-      label: '主动完成',
-      sentence: 'The leaves have fallen.',
-      analysis: ['是主动完成结构。'],
-    },
-    {
-      label: '完成被动',
-      sentence: 'The trees have been cut down.',
-      analysis: ['含被动 be 的过去分词 been；不能仅按实义动词的分词外形分类。'],
-    },
-  ]}
-/>
-
-## 相关结构
-
-### 动作与状态
-
-**be + 过去分词** 可能是动作被动，也可能是分词形容词作表语。形式相同，解释取决于上下文。
-
-<EnglishExamples
-  title="动作与状态的上下文"
-  items={[
-    {
-      label: '关门事件',
-      sentence: 'The door was closed by the guard at nine.',
-      translation: '门在九点被保安关上。',
-      analysis: ['描述关门事件。'],
-    },
-    {
-      label: '关着的状态',
-      sentence: 'When I arrived, the door was still closed.',
-      translation: '我到达时门仍然关着。',
-      analysis: ['描述当时状态。'],
-    },
-  ]}
-/>
-
-by 短语、明确的事件时间、being 进行形式常支持动作解释，但不能靠单个词机械分类。
-
-### get 被动
-
-**get + 过去分词** 常用于口语，突出发生在主语身上的事件或变化。
-
-<EnglishExamples
-  title="get 被动的事件意义"
-  items={[
-    {
-      label: '不利事件',
-      sentence: 'He got injured during the match.',
-      translation: '他在比赛中受伤了。',
-    },
-    {
-      label: '有利事件',
-      sentence: 'She got promoted last month.',
-      translation: '她上个月升职了。',
-    },
-  ]}
-/>
-
-get 被动常见于意外或不利事件，也可表示有利事件。**be 被动也能表示动作**，不是 be 一律表状态、get 一律表动作。
-
-get tired 中的 tired 也可分析为形容词，表示变累；不能见到 get 加过去分词外形就全部归为被动。
-
-### 主动形式的其他表达
-
-下列结构形式不同，不能统称为省掉 be 的被动语态。
-
-- **系动词加表语**：描述性质。
-- **中动用法**：描述容易进行某种活动的性质。
-- **need + doing**：可表达相应的被动需要。
-- **be worth + doing**：所说明的对象是 doing 所涉及的对象。
-- **easy 等形容词加不定式**：主语可对应不定式所理解的宾语。
-- **require / want + doing**：按具体义项与地区习惯判断，不任意推广。
-
-<EnglishExamples
-  title="主动形式的性质与需要表达"
-  items={[
-    {
-      label: '系动词加表语',
-      sentence: 'The cake tastes good.',
-      translation: '这蛋糕尝起来不错。',
-      analysis: ['描述性质，没有「被尝好」的事件。'],
-    },
-    {
-      label: '中动用法',
-      sentence: 'This book sells well.',
-      translation: '这本书很畅销。',
-      analysis: ['描述书容易卖出的性质，不交代某次售卖事件。'],
-    },
-    {
-      label: 'need + doing',
-      sentence: 'The window needs cleaning.',
-      translation: '窗户需要擦了。',
-      analysis: ['在这里相当于 needs to be cleaned。'],
-    },
-    {
-      label: 'be worth + doing',
-      sentence: 'The book is worth reading.',
-      analysis: ['书是阅读所涉及的对象，形式仍用 reading。'],
-    },
-    {
-      label: 'easy + 不定式',
-      sentence: 'The book is easy to read.',
-      analysis: ['the book 对应 read 所理解的宾语。'],
-    },
-    {
-      label: 'require + doing',
-      sentence: 'The machine requires cleaning.',
-      translation: '机器需要清洁。',
-      analysis: ['require 也能接这种 doing 结构。'],
-    },
-    {
-      label: 'want + doing',
-      sentence: 'The floor wants cleaning.',
-      translation: '地板需要清洁。',
-      analysis: [
-        '英式用法中可见；这里 want 表示「需要」，不能推广成所有 want + doing 都有被动解释。',
-      ],
-    },
-    {
-      label: '描述书写性质',
-      sentence: 'The pen writes smoothly.',
-      translation: '这支笔写起来流畅。',
-      analysis: ['描述事物适于某种活动的性质，不等于一次具体事件中的 is being written。'],
-    },
-    {
-      label: '描述阅读性质',
-      sentence: 'The book reads well.',
-      translation: '这本书读起来流畅。',
-      analysis: ['描述事物适于某种活动的性质，不等于一次具体事件中的 is being read。'],
-    },
-  ]}
-/>
-
-The work **is to be done** today.（这项工作今天要完成。）中的 **to be done 本身就是被动不定式**，不是主动形式表被动。
+英语语态分为 **主动语态** 和 **被动语态**，想要强调什么就把什么放在前面。
+
+## 时态
+
+**被动语态** 就是将主动语态句子的宾语提前当主语，并将谓语动词的 **do** 改为 **be done**。
+
+**完成进行时态** 基本不用于被动；此外 **将来进行** 和 **过去将来进行** 的被动形式在现代英语中也很少使用，尽管语法上可以构造，但在实际写作和口语中通常避免使用。
+
+|     时态     |                           一般                            |                                 进行                                  |                                  完成                                   |                                        完成进行                                         |
+| :----------: | :-------------------------------------------------------: | :-------------------------------------------------------------------: | :---------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: |
+|   **现在**   |   一般现在时态<br />**do/does**<br />**am/is/are done**   |  现在进行时态<br />am/is/are **doing**<br />am/is/are **being done**  |     现在完成时态<br />have/has **done**<br />have/has **been done**     |     现在完成进行时态<br />have/has been **doing**<br />have/has been **being done**     |
+|   **过去**   |     一般过去时态<br />**did**<br />**was/were done**      |   过去进行时态<br />was/were **doing**<br />was/were **being done**   |          过去完成时态<br />had **done**<br />had **been done**          |          过去完成进行时态<br />had been **doing**<br />had been **being done**          |
+|   **将来**   |    一般将来时态<br />will **do**<br />will **be done**    |    将来进行时态<br />will be **doing**<br />will be **being done**    |    将来完成时态<br />will have **done**<br />will have **been done**    |    将来完成进行时态<br />will have been **doing**<br />will have been **being done**    |
+| **过去将来** | 一般过去将来时态<br />would **do**<br />would **be done** | 过去将来进行时态<br />would be **doing**<br />would be **being done** | 过去将来完成时态<br />would have **done**<br />would have **been done** | 过去将来完成进行时态<br />would have been **doing**<br />would have been **being done** |
+
+## 基本句型
+
+对于 5 种 **基本句型**，显然被动语态需要宾语，因此只有及物动词才有被动语态。
+
+### 不及物动词
+
+主动语态：主语 + **do**.
+
+没有宾语，因此没有被动语态。
+
+### 单及物动词
+
+主动语态：主语 + **do** + 宾语.
+
+被动语态：宾语 + **be done** (+ by + 主语).
+
+:::example
+
+- She **bought** a dress.（她买了一条裙子。）$\to$ A dress **was bought** by her.
+
+:::
+
+### 双及物动词
+
+主动语态：主语 + **do** + 间接宾语 + 直接宾语.
+
+强调间接宾语的被动语态：间接宾语 + **be done** + 直接宾语 (+ by + 主语).
+
+强调直接宾语的被动语态：直接宾语 + **be done** + to + 间接宾语 (+ by + 主语).
+
+:::example
+
+- I **teach** you English.（我教你英语。）$\to$ You **are taught** English by me. / English **is taught** to you by me.
+
+:::
+
+### 复杂及物动词
+
+主动语态：主语 + **do** + 宾语 + 宾语补语.
+
+被动语态：宾语 + **be done** + 宾语补语 (+ by + 主语).
+
+:::example
+
+- Peter **considers** you smart.（Peter 认为你聪明。）$\to$ You are considered smart by Peter.
+
+:::
+
+### 连系动词
+
+主动语态：主语 + **do** + 主语补语（表语）.
+
+没有宾语，因此没有被动语态。
+
+## 主动 → 被动的转换
+
+将主动语态转换为被动语态的标准步骤：
+
+1. **确定主语**：将主动句的 **宾语** 移至句首作 **被动句的主语**。
+2. **改变谓语**：将动词改为 **be + 过去分词** 形式，**保留原时态**。
+3. **保留状语**：原句的状语位置不变。
+4. **处理施动者**：将主动句的 **主语** 移至 **by** 之后（可省略）。
+
+$$
+\underbrace{\text{Tom}}_{\text{主}}\underbrace{\text{wrote}}_{\text{谓}}\underbrace{\text{a letter}}_{\text{宾}}\underbrace{\text{yesterday}}_{\text{状}}
+\to
+\underbrace{\text{A letter}}_{\text{主}}\underbrace{\text{was written}}_{\text{谓}}\underbrace{\text{by Tom}}_{\text{by + 原主}}\underbrace{\text{yesterday}}_{\text{状}}
+$$
+
+:::example
+
+- They **built** this bridge in 1980.（他们在 1980 年建了这座桥。）$\to$ This bridge **was built** (by them) in 1980.
+- People **speak** English all over the world.（世界各地的人都讲英语。）$\to$ English **is spoken** all over the world.
+
+:::
+
+:::tip
+
+**by + 施动者** 在以下情况通常 **省略**：
+
+- 施动者 **不重要** 或 **泛指**（people, someone）。
+- 施动者 **未知** 或 **难以说出**。
+- 施动者 **不言而喻**。
+
+:::
+
+## 含情态动词的被动
+
+情态动词后的被动语态结构为 **「情态动词 + be + 过去分词」**。
+
+|   时态   |                结构                |                               示例                               |
+| :------: | :--------------------------------: | :--------------------------------------------------------------: |
+| 一般被动 |       情态动词 + **be done**       |          This **can be done** easily.（这很容易做到。）          |
+| 完成被动 |   情态动词 + **have been done**    |   It **must have been broken** by him.（这一定是被他弄坏的。）   |
+| 进行被动 | 情态动词 + **be being done**（罕） | The car **may be being repaired** now.（这车现在也许正在维修。） |
+
+:::example
+
+- The work **must be finished** before five.（这项工作必须在五点前完成。）
+- This problem **should be solved** immediately.（这个问题应该立即解决。）
+- The letter **may have been sent** yesterday.（这封信也许昨天已经寄出了。）
+
+:::
+
+## 非谓语的被动
+
+**非谓语动词**（不定式、动名词、分词）也有 **被动形式**（详见 [非谓语动词](/docs/note/english/grammar/verbs/non-finite-verbs)）。
+
+|    非谓语    |   主动形式   |       被动形式        |                                   示例                                    |
+| :----------: | :----------: | :-------------------: | :-----------------------------------------------------------------------: |
+|  **不定式**  |    to do     |    **to be done**     |                I want **to be helped**.（我想得到帮助。）                 |
+| 不定式完成式 | to have done | **to have been done** |           It seems **to have been done**.（这似乎已经做完了。）           |
+|  **动名词**  |    doing     |    **being done**     |              He likes **being praised**.（他喜欢受到表扬。）              |
+| 动名词完成式 | having done  | **having been done**  |         She regretted **having been cheated**.（她后悔上了当。）          |
+| **现在分词** |    doing     |    **being done**     | The boy **being punished** is my brother.（正在受罚的那个男孩是我弟弟。） |
+| **过去分词** |      —       |       **done**        |      The book **written by him** is famous.（他写的那本书很有名。）       |
+
+:::tip
+
+- **过去分词** 本身就是 **被动 / 完成** 含义，作定语或状语时无需再变形。
+- **doing** 与 **done** 作定语：**doing** 表 **主动 / 进行**，**done** 表 **被动 / 完成**。
+
+:::
+
+:::example
+
+- a **running** boy（奔跑的男孩）_(主动)_ vs. a **broken** window（破碎的窗户）_(被动)_
+- the **rising** sun（升起的太阳）_(主动)_ vs. the **fallen** leaves（落下的叶子）_(被动)_
+
+:::
+
+## 不用被动语态的情况
+
+以下情况 **不能** 或 **不宜** 使用被动语态：
+
+### 不及物动词
+
+不及物动词 **没有宾语**，不能变被动。常见：appear, happen, occur, exist, arrive, belong to, last, die, rise, fall。
+
+:::example
+
+- An accident **happened** yesterday.（昨天发生了一起事故。）✓
+- ~~An accident was happened yesterday.~~ ✗
+
+:::
+
+### 表示状态的及物动词
+
+以下动词虽然及物，但表 **状态** 而非 **动作**，**不用** 被动语态：**have, fit, suit, cost, lack, resemble, contain, equal, weigh, measure**。
+
+:::example
+
+- This dress **fits** her well.（这条裙子很适合她。）✓
+- ~~She is fitted by this dress well.~~ ✗
+- The book **cost** me 50 yuan.（这本书花了我 50 元。）✓
+- ~~50 yuan was cost (by) me.~~ ✗
+
+:::
+
+### 反身代词作宾语
+
+宾语是 **反身代词** 时不能变被动。
+
+:::example
+
+- He hurt **himself**.（他伤了自己。）✓
+- ~~Himself was hurt by him.~~ ✗
+
+:::
+
+### 系动词
+
+**系动词** 后接 **表语**（非宾语），无被动语态：be, become, seem, look, feel, taste, sound, smell, remain。
+
+## 易错点
+
+### 主动形式表被动
+
+部分动词 / 句型用 **主动形式** 表达 **被动含义**：
+
+| 类别                              |                                        示例                                         |
+| :-------------------------------- | :---------------------------------------------------------------------------------: |
+| 系动词 + 形容词                   |                   The cake **tastes** good.（这蛋糕尝起来不错。）                   |
+| need / want / require + doing     |      The window **needs cleaning**.（窗户需要擦了。）_(= needs to be cleaned)_      |
+| 主语 + 不及物动词 + well / easily |                 This book **sells well**.（这本书很畅销。）_(畅销)_                 |
+| be + to do（主动表被动）          | The work **is to be done** today.（这项工作今天要完成。）_(也可用 be to do 表被动)_ |
+
+:::example
+
+- The pen **writes** smoothly. _(笔写起来流畅)_
+- The book **reads** well. _(这本书读起来不错)_
+
+:::
+
+### get-passive
+
+口语中常用 **get + 过去分词** 代替 **be + 过去分词**，强调 **动作 / 突发** 而非 **状态**。
+
+:::example
+
+- He **got hurt** in the accident.（他在事故中受了伤。）_(强调动作)_
+- He **was hurt** in the accident.（他在事故中受了伤。）_(可强调状态)_
+
+:::
+
+### 动作被动 vs 状态被动
+
+- **动作被动**：强调 **动作过程**，常用 **be + done + by 施动者**。
+- **状态被动**：强调 **结果状态**，过去分词此时近似 **表语形容词**。
+
+:::example
+
+- The window **was broken** by him.（窗户是被他打破的。）_(动作被动)_
+- The window **is broken**.（窗户是坏的。）_(状态被动，说明窗户现在是坏的)_
+
+:::
+
+### 主谓一致
+
+被动句的 **be 动词** 与 **新主语**（原宾语）保持 **数** 的一致。
+
+:::example
+
+- The **books** **were** written by him.（这些书是他写的。）_(主语复数，be 复数)_
+- The **book** **was** written by him.（这本书是他写的。）_(主语单数，be 单数)_
+
+:::
+
+## 思维导图
+
+```mermaid
+graph TD;
+    A[被动语态] --> B1[时态形式];
+    A --> B2[基本句型];
+    A --> B3[主动到被动];
+    A --> B4[情态动词被动];
+    A --> B5[非谓语被动];
+    A --> B6[不用被动];
+    A --> B7[易错点];
+    B2 --> C1[单及物 / 双及物 / 复杂及物];
+    B3 --> C2[宾变主 / 谓变 be done / by + 主];
+    B5 --> C3[to be done];
+    B5 --> C4[being done];
+    B5 --> C5[done];
+    B6 --> C6[不及物动词];
+    B6 --> C7[状态动词];
+    B6 --> C8[反身宾语];
+    B7 --> C9[主动表被动];
+    B7 --> C10[get-passive];
+    B7 --> C11[动作 vs 状态];
+```
