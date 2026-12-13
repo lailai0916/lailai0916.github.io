@@ -45,7 +45,7 @@ export function PostHeader({ metadata, frontMatter }: PostHeaderProps) {
       )}
 
       <div className={styles.articleHeaderInfoRow}>
-        <MetaBar items={metaItems} />
+        <MetaBar items={metaItems} inPostHeader />
         <Actions source={metadata.source} editUrl={metadata.editUrl} />
       </div>
 

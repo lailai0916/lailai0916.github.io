@@ -10,11 +10,6 @@
   border-bottom: var(--lk-divider-width) solid var(--lk-divider-color);
 }
 
-.topRow > :not(:global(.theme-doc-breadcrumbs)) {
-  flex: none;
-  margin-left: auto;
-}
-
 .topRow > :global(.theme-doc-breadcrumbs) {
   display: flex;
   align-items: center;
@@ -32,7 +27,7 @@
 @media (max-width: 600px) {
   .topRow {
     flex-wrap: wrap;
-    row-gap: 0.25rem;
+    gap: 0.25rem 0.5rem;
     margin-bottom: var(--doc-top-row-margin-bottom, 0.75rem);
   }
 }

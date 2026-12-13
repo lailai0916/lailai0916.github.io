@@ -10,6 +10,18 @@
   margin-bottom: 0.65rem;
 }
 
+@media (max-width: 600px) {
+  .headerEyebrow {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .headerEyebrow .eyebrowDot {
+    display: none;
+  }
+}
+
 .eyebrowDot {
   width: 3px;
   height: 3px;

@@ -1,7 +1,15 @@
 .actions {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+@media (any-pointer: coarse) {
+  .actions {
+    gap: 0;
+  }
 }
 
 @media print {

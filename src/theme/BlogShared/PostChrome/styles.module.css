@@ -27,13 +27,20 @@
   object-fit: cover;
 }
 
-/* Row above the title: MetaBar on the left, action buttons on the right. */
 .articleHeaderInfoRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
   flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .articleHeaderInfoRow {
+    flex-flow: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
 }
 
 .articleTitle {

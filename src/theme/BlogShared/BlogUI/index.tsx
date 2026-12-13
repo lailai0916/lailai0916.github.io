@@ -13,9 +13,9 @@ export type MetaBarItem = {
   pinned?: boolean;
 };
 
-export function MetaBar({ items }: { items: MetaBarItem[] }) {
+export function MetaBar({ items, inPostHeader }: { items: MetaBarItem[]; inPostHeader?: boolean }) {
   return (
-    <div className={styles.postEyebrow}>
+    <div className={clsx(styles.postEyebrow, inPostHeader && styles.headerEyebrow)}>
       {items.map((item, i) => {
         const body = (
           <>
