@@ -25,6 +25,10 @@ interface MomentItem {
 
 const STATIC_MOMENTS: MomentItem[] = [
   {
+    date: '2026-11-25T10:00:00+08:00',
+    content: 'ω = 2.25',
+  },
+  {
     date: '2026-11-21T05:20:00+08:00',
     content: 'Anthropic 数学家 Levent Alpöge 声称使用 Claude 证明了黎曼猜想，并完成了形式化验证',
     images: [
