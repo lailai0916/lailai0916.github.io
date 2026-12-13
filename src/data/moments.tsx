@@ -25,6 +25,27 @@ interface MomentItem {
 
 const STATIC_MOMENTS: MomentItem[] = [
   {
+    date: '2026-11-21T05:20:00+08:00',
+    content: 'Anthropic 数学家 Levent Alpöge 声称使用 Claude 证明了黎曼猜想，并完成了形式化验证',
+    images: [
+      {
+        src: 'https://cloud.lailai.one/f/xyECn/46A5E913-EC3F-41C0-B7D0-E4AA6838CC1A.png',
+        width: 1226,
+        height: 364,
+      },
+    ],
+  },
+  {
+    date: '2026-11-13T23:48:00+08:00',
+    images: [
+      {
+        src: 'https://cloud.lailai.one/f/pPkcW/23_43_13.jpg',
+        width: 4032,
+        height: 2268,
+      },
+    ],
+  },
+  {
     date: '2026-10-19T01:00:00+08:00',
     content: '2nd Anniversary!',
     images: [
