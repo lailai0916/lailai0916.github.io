@@ -37,6 +37,7 @@ Date-time behavior follows the value's meaning, not one blanket timezone convers
 - Blog cards, archives, Calendar, Overview, and Moments derive their grouping keys from the same visitor timezone.
 - Overview's monthly bar chart extends through the visitor's current month even when there are no posts in it. Fill missing months with zero posts. Seed the current month from build time for SSR and initial hydration, then use the visitor's current date after hydration.
 - The homepage clock is the site owner's current local time and remains fixed to `Asia/Shanghai`.
+- Note exam countdowns target explicit exam start times with a `+08:00` offset and stop at zero.
 - The birthday countdown is a global event anchored to `09-16T00:00:00+08:00`; every visitor enters the celebration at the same instant.
 - After the birthday ends, the countdown targets the following year's birthday.
 

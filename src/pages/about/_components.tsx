@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useRef, type CSSProperties } from 'react';
+import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import clsx from 'clsx';
 
 import BrowserOnly from '@docusaurus/BrowserOnly';
@@ -7,10 +7,11 @@ import Translate, { translate } from '@docusaurus/Translate';
 import Giscus from '@giscus/react';
 import Icon from '@lailai0916/ui/Icon';
 import Card from '@lailai0916/ui/Card';
-import { useColorMode, usePluralForm } from '@docusaurus/theme-common';
+import { useColorMode } from '@docusaurus/theme-common';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Heading from '@theme/Heading';
 
+import CountdownText, { useCountdownClock } from '@site/src/components/Countdown';
 import { DEVICE_LIST } from '@site/src/data/devices';
 import { COMMUNITY_LIST } from '@site/src/data/community';
 import { useImageStatus } from '@lailai0916/ui';
@@ -49,98 +50,19 @@ const FINAL = translate({
   message: 'Happy Birthday!',
 });
 
-type CountdownUnitKey = 'days' | 'hours' | 'minutes' | 'seconds';
-
-const TIME_UNITS: Array<{ key: CountdownUnitKey; label: string }> = [
-  {
-    key: 'days',
-    label: translate({ id: 'pages.about.countdown.unit.days', message: 'day|days' }),
-  },
-  {
-    key: 'hours',
-    label: translate({ id: 'pages.about.countdown.unit.hours', message: 'hour|hours' }),
-  },
-  {
-    key: 'minutes',
-    label: translate({ id: 'pages.about.countdown.unit.minutes', message: 'minute|minutes' }),
-  },
-  {
-    key: 'seconds',
-    label: translate({ id: 'pages.about.countdown.unit.seconds', message: 'second|seconds' }),
-  },
-];
-
-interface CountdownState {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  isBirthday: boolean;
-}
-
-const INITIAL_STATE: CountdownState = {
-  days: 0,
-  hours: 0,
-  minutes: 0,
-  seconds: 0,
-  isBirthday: false,
-};
-
 function birthdayMs(year: number): number {
   return parseInstant(`${year}-${BIRTHDAY_DATE.join('-')}T00:00:00+08:00`).getTime();
 }
 
-function calculateState(now: number): CountdownState {
+function birthdayRemaining(now: number): number {
   // Shifting by the offset lets the UTC getters read Beijing wall-clock parts.
   const beijing = new Date(now + BEIJING_OFFSET_MS);
   const year = beijing.getUTCFullYear();
   if (beijing.getUTCMonth() + 1 === BIRTHDAY_MONTH && beijing.getUTCDate() === BIRTHDAY_DAY) {
-    return { ...INITIAL_STATE, isBirthday: true };
+    return 0;
   }
   const targetYear = now < birthdayMs(year) ? year : year + 1;
-  const target = birthdayMs(targetYear);
-  const distance = target - now;
-  return {
-    days: Math.floor(distance / 86_400_000),
-    hours: Math.floor(distance / 3_600_000) % 24,
-    minutes: Math.floor(distance / 60_000) % 60,
-    seconds: Math.floor(distance / 1000) % 60,
-    isBirthday: false,
-  };
-}
-
-// One digit slot: on change the old numeral rolls out below while the new one
-// drops in from above, so only the slots that actually change ever move.
-function RollingDigit({ digit }: { digit: string }) {
-  const prevRef = useRef(digit);
-  const prev = prevRef.current;
-  useEffect(() => {
-    prevRef.current = digit;
-  });
-  return (
-    <span className={styles.countdownDigit} aria-hidden="true">
-      {prev !== digit && (
-        <span key={`out-${prev}`} className={styles.countdownDigitOut}>
-          {prev}
-        </span>
-      )}
-      <span key={`in-${digit}`} className={styles.countdownDigitIn}>
-        {digit}
-      </span>
-    </span>
-  );
-}
-
-// Keyed from the right so the ones/tens slots stay put when the day count
-// gains or loses a digit.
-function RollingNumber({ value }: { value: string }) {
-  return (
-    <>
-      {[...value].map((digit, i) => (
-        <RollingDigit key={value.length - i} digit={digit} />
-      ))}
-    </>
-  );
+  return birthdayMs(targetYear) - now;
 }
 
 // The birthday greeting: FINAL rendered one candy glyph at a time — fill and tilt cycle
@@ -171,35 +93,25 @@ function Greeting({ exiting, onExited }: { exiting: boolean; onExited: () => voi
 }
 
 export function Countdown() {
-  const { selectMessage } = usePluralForm();
-  const [state, setState] = useState<CountdownState>(INITIAL_STATE);
+  const now = useCountdownClock();
+  const remaining = now === null ? null : birthdayRemaining(now);
+  const isBirthday = remaining === 0;
   const [greetingPresent, setGreetingPresent] = useState(false);
   const celebrated = useRef(false);
-  const birthdayVisible = state.isBirthday || greetingPresent;
+  const birthdayVisible = isBirthday || greetingPresent;
 
   useEffect(() => {
-    let timer: number;
-    const tick = () => {
-      const now = Date.now();
-      setState(calculateState(now));
-      timer = window.setTimeout(tick, 1000 - (now % 1000));
-    };
-    tick();
-    return () => window.clearTimeout(timer);
-  }, []);
+    if (isBirthday) setGreetingPresent(true);
+  }, [isBirthday]);
 
   useEffect(() => {
-    if (state.isBirthday) setGreetingPresent(true);
-  }, [state.isBirthday]);
-
-  useEffect(() => {
-    if (!state.isBirthday || celebrated.current) return;
+    if (!isBirthday || celebrated.current) return;
     celebrated.current = true;
     fireConfetti();
-  }, [state.isBirthday]);
+  }, [isBirthday]);
 
   function finishBirthdayExit() {
-    if (!state.isBirthday) setGreetingPresent(false);
+    if (!isBirthday) setGreetingPresent(false);
   }
 
   return (
@@ -207,36 +119,14 @@ export function Countdown() {
       <div className={styles.countdownBody}>
         <div
           className={clsx(styles.countdownText, birthdayVisible && styles.countdownHidden)}
-          role="timer"
           aria-hidden={birthdayVisible || undefined}
         >
-          <Translate
-            id="pages.about.countdown.description"
-            values={{
-              birthday: (
-                <strong>
-                  <Translate id="pages.about.countdown.birthday">{'my birthday'}</Translate>
-                </strong>
-              ),
-            }}
-          >
-            {'Until {birthday}'}
-          </Translate>{' '}
-          {TIME_UNITS.map(({ key, label }, index) => (
-            <Fragment key={key}>
-              <span className={styles.countdownUnit}>
-                <span className={styles.countdownNumber}>
-                  <RollingNumber value={String(state[key]).padStart(key === 'days' ? 3 : 2, '0')} />
-                  <span className={styles.countdownSrOnly}>{state[key]}</span>
-                </span>{' '}
-                {selectMessage(state[key], label)}
-              </span>
-              {index < TIME_UNITS.length - 1 && ' '}
-            </Fragment>
-          ))}
-          <Translate id="pages.about.countdown.sentenceEnd">{'.'}</Translate>
+          <CountdownText
+            event={<Translate id="pages.about.countdown.birthday">{'my birthday'}</Translate>}
+            remaining={remaining ?? 0}
+          />
         </div>
-        {birthdayVisible && <Greeting exiting={!state.isBirthday} onExited={finishBirthdayExit} />}
+        {birthdayVisible && <Greeting exiting={!isBirthday} onExited={finishBirthdayExit} />}
       </div>
     </div>
   );

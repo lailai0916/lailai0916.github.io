@@ -9,16 +9,17 @@ description: 本文为笔记板块的总览，收录浙江高中语文数学英�
 
 ## 倒计时
 
-export const today = new Date().toISOString().split('T')[0];
-export const daysUntil = (target) => Math.ceil((new Date(target) - new Date()) / 86400000);
+import { ExamCountdowns } from '@site/src/components/Countdown/ExamCountdowns';
 
-今天是 **{today}**，距离：
-
-- **2027 年首考** 还有 **{daysUntil('2027-01-06')}** 天
-- **2027 年高考** 还有 **{daysUntil('2027-06-07')}** 天
-- **2027 年学考** 还有 **~{daysUntil('2027-07-04')}** 天
-- **2028 年首考** 还有 **~{daysUntil('2028-01-06')}** 天
-- **2028 年高考** 还有 **~{daysUntil('2028-06-07')}** 天
+<ExamCountdowns
+  exams={[
+    { name: '2027 年首考', startsAt: '2027-01-06T08:00:00+08:00' },
+    { name: '2027 年高考', startsAt: '2027-06-07T09:00:00+08:00' },
+    { name: '2027 年学考', startsAt: '2027-07-03T14:00:00+08:00', approximate: true },
+    { name: '2028 年首考', startsAt: '2028-01-06T08:00:00+08:00', approximate: true },
+    { name: '2028 年高考', startsAt: '2028-06-07T09:00:00+08:00' },
+  ]}
+/>
 
 ## 教材
 

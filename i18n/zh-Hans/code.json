@@ -1715,6 +1715,24 @@
   "components.browserWindow.openLink": {
     "message": "在新标签页打开链接"
   },
+  "components.countdown.unit.days": {
+    "message": "天"
+  },
+  "components.countdown.unit.hours": {
+    "message": "时"
+  },
+  "components.countdown.unit.minutes": {
+    "message": "分"
+  },
+  "components.countdown.unit.seconds": {
+    "message": "秒"
+  },
+  "components.countdown.description": {
+    "message": "距离 {event} 还有"
+  },
+  "components.countdown.sentenceEnd": {
+    "message": "。"
+  },
   "components.desmos.frameTitle": {
     "message": "Desmos 图形计算器"
   },
@@ -1787,26 +1805,8 @@
   "pages.about.countdown.final": {
     "message": "生日快乐！"
   },
-  "pages.about.countdown.unit.days": {
-    "message": "天"
-  },
-  "pages.about.countdown.unit.hours": {
-    "message": "时"
-  },
-  "pages.about.countdown.unit.minutes": {
-    "message": "分"
-  },
-  "pages.about.countdown.unit.seconds": {
-    "message": "秒"
-  },
-  "pages.about.countdown.description": {
-    "message": "距离 {birthday} 还有"
-  },
   "pages.about.countdown.birthday": {
     "message": "我的生日"
-  },
-  "pages.about.countdown.sentenceEnd": {
-    "message": "。"
   },
   "pages.changelog.empty": {
     "message": "暂无更新日志"

@@ -179,6 +179,8 @@ Components registered in `src/theme/MDXComponents/index.tsx` are globally availa
 
 The `a` mapping renders Markdown text links through `MarkdownLink`, which preserves Docusaurus's original MDX anchor behavior. External HTTP links show the destination favicon, internal routes show the site logo, and fragment, footnote, and image-only links have no added icon. Favicon URLs share `src/utils/favicon.ts` with Resources and Insights. All three render `WebsiteIcon`: show the globe immediately, fade in a loaded image, and retain the globe on failure. Insights keeps eager loading and a pointer for Direct; Resources and Markdown use lazy loading. `data-link-icon` keeps these decorative images out of image zoom.
 
+**Countdown** in `src/components/Countdown` shares rolling digits and a whole-second clock between About and the Note index. About follows the site locale. Note keeps the entire exam countdown in Simplified Chinese in both locales. The Note index imports `ExamCountdowns` explicitly and supplies exam names, start times, and optional flags for tentative dates. All rows use one clock.
+
 **Birthday countdown:** `Countdown` is a named export in `src/pages/about/_components.tsx`, with styles in the page's `styles.module.css`. Both About page locales import it after the nickname paragraph explaining `0916` and `0x394`. Its inline text layout uses rolling digits and naturally wraps on narrow screens. Retain the birthday greeting and confetti. Keep the greeting mounted through its exit animation before revealing the countdown again.
 The hidden countdown text continues reserving its natural space during the greeting; do not add a birthday-only minimum height that moves the following content.
 
