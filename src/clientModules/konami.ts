@@ -1,5 +1,3 @@
-// Konami code easter egg: the classic ↑↑↓↓←→←→ B A fires the site's one
-// confetti burst (which already opts out under prefers-reduced-motion).
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import { fireConfetti } from '../utils/confetti';
 import { trackEvent } from '../utils/analytics';
@@ -30,7 +28,7 @@ if (ExecutionEnvironment.canUseDOM) {
 
     if (progress === SEQUENCE.length) {
       progress = 0;
-      fireConfetti();
+      fireConfetti('show');
       trackEvent('feature_use', { surface: 'content', feature: 'konami', action: 'activate' });
     }
   });
