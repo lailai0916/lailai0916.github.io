@@ -1,5 +1,4 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
-import { fireConfetti } from '../utils/confetti';
 import { trackEvent } from '../utils/analytics';
 
 if (ExecutionEnvironment.canUseDOM) {
@@ -26,9 +25,16 @@ if (ExecutionEnvironment.canUseDOM) {
       progress = key === SEQUENCE[0] ? 1 : 0;
     }
 
+    // Start loading after the first four keys so the show can start on the last key.
+    if (progress === 4) {
+      void import('../utils/confetti').catch(() => {});
+    }
+
     if (progress === SEQUENCE.length) {
       progress = 0;
-      fireConfetti('show');
+      void import('../utils/confetti')
+        .then(({ fireConfetti }) => fireConfetti('show'))
+        .catch((error) => console.error('Could not start the confetti show', error));
       trackEvent('feature_use', { surface: 'content', feature: 'konami', action: 'activate' });
     }
   });
