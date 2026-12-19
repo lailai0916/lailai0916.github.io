@@ -1,5 +1,6 @@
 import Color from 'color';
 import confetti from 'canvas-confetti';
+import { createConfettiSound } from './confettiSound';
 
 // Precentered paths skip the library's pixel scan. Its runtime expects a six-number
 // matrix here, despite the DOMMatrix declaration in @types/canvas-confetti.
@@ -11,7 +12,7 @@ function paper(path: string, fallback: confetti.Shape): confetti.Shape {
   });
 }
 
-type ConfettiMode = 'normal' | 'show';
+type ConfettiMode = 'normal' | 'birthday' | 'show';
 type Cannon = ReturnType<typeof confetti.create>;
 type Schedule = (callback: () => void, delay: number) => void;
 
@@ -26,6 +27,16 @@ function createPlayer() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const timers = new Set<number>();
   let cannon: Cannon | undefined;
+  let sound: ReturnType<typeof createConfettiSound>;
+
+  let shortSound: ReturnType<typeof createConfettiSound>;
+  let releaseTimer: number | undefined;
+
+  function releaseShortSound() {
+    window.clearTimeout(releaseTimer);
+    shortSound?.stop();
+    shortSound = undefined;
+  }
 
   const schedule: Schedule = (callback, delay) => {
     const id = window.setTimeout(() => {
@@ -38,6 +49,9 @@ function createPlayer() {
   function stop() {
     timers.forEach((id) => window.clearTimeout(id));
     timers.clear();
+    releaseShortSound();
+    sound?.stop();
+    sound = undefined;
     cannon?.reset();
     cannon = undefined;
   }
@@ -52,8 +66,23 @@ function createPlayer() {
     if (reduced.matches || document.hidden) return;
     // All triggers share one canvas without interrupting earlier bursts.
     cannon ??= confetti.create(undefined, { resize: true, disableForReducedMotion: true });
-    const launch = mode === 'show' ? launchShow : launchNormal;
-    launch(cannon, schedule, scene());
+    if (mode !== 'show') {
+      launchNormal(cannon, schedule, scene());
+      shortSound ??= createConfettiSound();
+      shortSound?.burst(mode === 'birthday');
+      window.clearTimeout(releaseTimer);
+      releaseTimer = window.setTimeout(releaseShortSound, 2800);
+      return;
+    }
+    sound?.stop();
+    sound = createConfettiSound();
+    launchShow(cannon, schedule, scene(), sound);
+    const current = sound;
+    if (current)
+      schedule(() => {
+        current.stop();
+        if (sound === current) sound = undefined;
+      }, 19000);
   };
 }
 
@@ -153,7 +182,8 @@ function launchNormal(
 function launchShow(
   cannon: Cannon,
   schedule: Schedule,
-  { strip, ribbon, dark, accent, width, height, compact }: Scene
+  { strip, ribbon, dark, accent, width, height, compact }: Scene,
+  sound: ReturnType<typeof createConfettiSound>
 ) {
   // Keep neighboring hues together in moving jets, then mix the full spectrum at the finale.
   const warm = ['#ff244d', '#ff5326', '#ff8514'];
@@ -200,185 +230,191 @@ function launchShow(
     }
   }
 
-  // Open from the corners, then sweep two narrow jets through each other.
-  sequence(0, 540, 4, (i) => {
-    for (const side of [1, -1]) {
-      const x = side === 1 ? 0.015 : 0.985;
-      fire(x, 0.88, side * (0.26 + i * 0.09), 0.65, 112, colors, { spread: compact ? 26 : 44 });
-      schedule(
-        () =>
-          fire(
-            x,
-            0.88,
-            side * 0.36,
-            0.57,
-            24,
-            [accent, ...bands[(i + (side === 1 ? 0 : 2)) % bands.length]],
-            {
-              shapes: [ribbon],
-              spread: 24,
-              gravity: 0.72,
-              ticks: 168,
-            }
-          ),
-        175
-      );
-    }
-  });
-  sequence(2100, 170, 14, (i) => {
-    const wave = Math.sin((i * Math.PI) / 13);
-    for (const side of [1, -1]) {
-      fire(
-        side === 1 ? 0.04 : 0.96,
-        0.9,
-        side * (0.32 + 0.41 * wave),
-        0.74 - 0.39 * wave,
-        48,
-        side === 1 ? cool : warm,
-        { spread: 12, ticks: 100 }
-      );
-    }
-  });
+  const unit = Math.min(width * 0.42, height * 0.34);
+  const gold = [gilded[1], gilded[2], gilded[0]];
+  const signature = [accent, accent, ...gilded];
 
-  // Chase a wave along the bottom edge and reverse it on the return pass.
-  sequence(4620, 100, 28, (i) => {
-    const u = (i % 14) / 13;
-    const x = 0.06 + 0.88 * (i < 14 ? u : 1 - u);
-    fire(
-      x,
-      1,
-      (0.5 - x) * 0.25,
-      0.5 + 0.33 * Math.sin(Math.PI * u),
-      58,
-      bands[Math.floor((i / 14) * bands.length) % bands.length],
-      {
-        spread: compact ? 12 : 20,
-        ticks: 115,
-      }
+  // Trace a decelerating ascent with short-lived paper so the burst meets its tip.
+  function lift(at: number, x: number, y: number, palette: string[], size: number, note: number) {
+    sequence(at, 42, 14, (i) => {
+      if (i === 0) sound?.air(490, 2000, 0.77, 0.16 * size, x - 0.5, (x - 0.5) * 1.6, 0.43);
+      const u = i / 14;
+      fire(x + (0.5 - x) * 0.48 * (1 - u), y + (1 - y) * (1 - u) ** 1.65, 0, 0.1, 8, gold, {
+        spread: 28,
+        startVelocity: 5,
+        decay: 0.82,
+        gravity: 0.46,
+        shapes: ['square'],
+        scalar: 0.68,
+        ticks: 23,
+      });
+    });
+    schedule(() => bloom(x, y, palette, size, note), at + 588);
+  }
+
+  function bloom(x: number, y: number, palette: string[], size: number, note: number) {
+    sound?.bloom(x, size, note);
+    const speed = unit * size * 0.078;
+    // Narrow spokes break into a softer inner cloud as the outer paper falls away.
+    for (let j = 0; j < 16; j++) {
+      fire(x, y, 0, 0, 12, palette, {
+        angle: j * 22.5,
+        spread: 6,
+        startVelocity: speed,
+        decay: 0.919,
+        gravity: 0.58,
+        shapes: [strip, 'square'],
+        ticks: 84,
+      });
+    }
+    schedule(
+      () =>
+        fire(x, y, 0, 0, 68, gold, {
+          spread: 360,
+          startVelocity: speed * 0.52,
+          decay: 0.9,
+          shapes: [ribbon, strip],
+          gravity: 0.84,
+          ticks: 98,
+        }),
+      115
     );
-  });
+  }
 
-  // The first curtain falls in gold, the second opens into mirrored rainbow bands.
-  sequence(7480, 110, 20, (i) => {
-    const distance = 0.02 + (0.46 * (i % 10)) / 9;
-    for (const side of [1, -1]) {
+  // A central motif, answered first on the left and then on the right.
+  lift(0, 0.5, 0.32, signature, 1, 0);
+  lift(1130, 0.25, 0.42, cool, 0.73, 2);
+  lift(1640, 0.75, 0.36, violet, 0.82, 4);
+
+  // Cool and warm waves chase each other across the foot of the page.
+  for (const [pass, start] of [3120, 4780].entries()) {
+    const palette = pass === 0 ? [green, cool, violet] : [violet, warm, gilded];
+    sequence(start, 86, 16, (i) => {
+      if (i === 0)
+        sound?.air(540, 1800, 1.58, 0.12, pass === 0 ? -0.8 : 0.8, pass === 0 ? 0.8 : -0.8, 0.77);
+      if (i % 5 === 0)
+        sound?.chime(
+          pass === 0 ? 2 + i / 5 : 6 - i / 5,
+          (pass === 0 ? 1 : -1) * (i / 15 - 0.5),
+          0.043
+        );
+      const u = i / 15;
+      const x = 0.05 + 0.9 * (pass === 0 ? u : 1 - u);
       fire(
-        0.5 + side * distance,
-        0,
-        side * 0.045,
-        -0.23,
-        32,
-        i < 10 ? gilded : bands[Math.floor((i - 10) / 2)],
+        x,
+        1,
+        pass === 0 ? 0.095 : -0.095,
+        0.38 + 0.42 * Math.sin(Math.PI * u),
+        68,
+        palette[Math.floor((i * 3) / 16)],
+        {
+          spread: compact ? 10 : 16,
+          ticks: 88,
+          gravity: 1.18,
+        }
+      );
+    });
+  }
+
+  // Fold both waves towards one point, then let the gold linger on its own.
+  sequence(6330, 100, 9, (i) => {
+    if (i === 0) {
+      sound?.air(520, 1650, 1.44, 0.095, -0.85, 0, 0.91);
+      sound?.air(640, 1750, 1.44, 0.095, 0.85, 0, 0.91);
+    }
+    const u = i / 8;
+    for (const side of [-1, 1]) {
+      fire(
+        0.5 + side * 0.48,
+        0.92,
+        -side * (0.14 + 0.34 * u),
+        0.38 + 0.26 * u,
+        54,
+        side < 0 ? cool : warm,
+        {
+          spread: 12,
+          ticks: 74,
+          gravity: 0.84,
+        }
+      );
+    }
+  });
+  schedule(() => bloom(0.5, 0.34, gilded, 1.24, 1), 7560);
+  sequence(8050, 78, 12, (i) => {
+    if (i === 0) sound?.air(5400, 1600, 1.8, 0.058, 0, 0, 0.36);
+    if (i % 3 === 0) sound?.chime(8 - i / 3, i % 2 ? 0.45 : -0.45, 0.035);
+    for (const side of [-1, 1]) {
+      fire(
+        0.5 + (side * (i + 0.5)) / 26,
+        0.13 + 0.17 * (i / 12) ** 2,
+        side * 0.04,
+        -0.04,
+        14,
+        gold,
         {
           shapes: [ribbon, strip],
-          spread: 58,
-          gravity: 1.36,
-          drift: side * 0.3,
-          ticks: 162,
+          spread: 44,
+          gravity: 1.05,
+          scalar: compact ? 0.84 : 1.08,
+          ticks: 115,
         }
       );
     }
   });
 
-  // Stagger compact bursts across the upper half before the final broadside.
-  sequence(9880, 300, 9, (i) => {
-    const x = 0.5 + (i % 2 === 0 ? -1 : 1) * (4 - Math.floor(i / 2)) * 0.095;
-    fire(x, 0.32 + 0.11 * Math.sin(i * 1.9), 0, 0.26, 106, bands[(i * 2) % bands.length], {
-      spread: 360,
-      startVelocity: Math.min(32, width * 0.035),
-      decay: 0.91,
-      gravity: 1.18,
-      ticks: 115,
-    });
-  });
-  sequence(12600, 350, 8, (i) => {
-    for (let j = 0; j < 5; j++) {
-      const x = 0.06 + j * 0.22;
-      fire(
-        x,
-        1,
-        (0.5 - x) * (i % 2 ? 0.95 : 0.28),
-        0.65 + 0.14 * Math.cos(i + j),
-        56,
-        i >= 6 ? colors : bands[(j + i) % bands.length],
-        { spread: compact ? 20 : 31, ticks: i >= 6 ? 184 : 124, gravity: i >= 6 ? 0.76 : 1 }
-      );
-    }
-  });
-
-  // Each pass leaves a narrow overhead trail followed by a descending row of bursts.
-  for (const [pass, start] of [460, 3700, 7640, 11000].entries()) {
-    const direction = pass % 2 ? -1 : 1;
-    const palette = [violet, green, cool, warm][pass];
-    sequence(start, 85, 18, (i) => {
-      const x = 0.5 + direction * (i / 17 - 0.5) * 0.96;
-      const y = 0.08 + i * 0.012;
-      fire(x, y, -direction * 0.125, -0.045, 16, bands[Math.floor((i * bands.length) / 18)], {
-        shapes: ['square'],
-        spread: 22,
-        scalar: compact ? 0.56 : 0.72,
-        ticks: 68,
-      });
-      if (i % 4 !== 1) return;
-      fire(x, y, 0, -0.35, 14, palette, { spread: 8, ticks: 50, shapes: [ribbon] });
-      schedule(
-        () =>
-          fire(x, y + 0.38, 0, 0.23, 62, palette, {
-            spread: 360,
-            startVelocity: Math.min(27, width * 0.032),
-            decay: 0.9,
-            ticks: 84,
-          }),
-        290
-      );
-    });
-  }
-
-  // Alternate low, wide fans with opposing side sweeps while the overhead passes cross.
-  sequence(1300, 390, 30, (i) => {
-    const x = 0.5 + 0.4 * Math.sin(i * 0.61);
-    fire(x, 1, (0.5 - x) * 0.42, 0.32, 44, i % 3 ? colors : green, {
-      shapes: ['square', strip],
-      spread: 62,
-      gravity: 1.22,
-      ticks: 78,
-    });
-  });
-  sequence(4750, 205, 39, (i) => {
-    const wave = Math.sin(i * 0.38);
+  // Reprise the opening in pairs, compressing the gaps before the final chord.
+  for (const [i, at] of [10200, 11100, 11720].entries()) {
     for (const side of [-1, 1]) {
-      const y = 0.48 + side * wave * 0.32;
-      fire(side === 1 ? 0 : 1, y, side * 0.69, y - 0.39, 22, side === 1 ? violet : green, {
-        spread: 10,
-        shapes: ['square', strip],
-        gravity: 0.62,
-        ticks: 86,
+      lift(
+        at,
+        0.5 + side * (0.34 - i * 0.105),
+        0.48 - i * 0.11,
+        [green, cool, violet][i],
+        0.64 + i * 0.09,
+        (side < 0 ? 0 : 2) + i
+      );
+    }
+  }
+  sequence(12800, 390, 5, (beat) => {
+    sound?.air(560, 1400, 0.58, 0.13, 0, 0, 0.09);
+    sound?.chime([0, 2, 3, 4, 6][beat], 0, 0.07);
+    for (let lane = 0; lane < 5; lane++) {
+      const x = 0.1 + lane * 0.2;
+      fire(x, 1, (0.5 - x) * (beat % 2 ? 0.65 : 0.1), 0.4 + beat * 0.095, 68, bands[lane], {
+        spread: compact ? 14 : 23,
+        ticks: 100,
+        gravity: 1.1,
       });
     }
   });
-
-  // Tighten four rotating streams around the center, then reverse into a full-spectrum finish.
-  sequence(12700, 175, 15, (i) => {
-    for (let j = 0; j < 4; j++) {
-      const a = i * 0.14 + (j * Math.PI) / 2;
-      const radius = 0.5 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)));
-      const dx = radius * Math.cos(a);
-      const dy = radius * Math.sin(a);
-      fire(0.5 + dx, 0.5 + dy, -dx, dy + 0.07, 32, [warm, green, cool, violet][j], {
+  sequence(14540, 90, 8, (i) => {
+    if (i === 0) sound?.air(500, 2140, 1.27, 0.18, 0, 0, 0.76);
+    for (const side of [-1, 1]) {
+      fire(0.5 + side * 0.49, 0.86 - i * 0.07, -side * 0.48, 0.54 - i * 0.07, 52, colors, {
         spread: 14,
-        gravity: 0.55,
         ticks: 78,
-        shapes: ['square', strip],
+        gravity: 0.52,
       });
     }
   });
-  sequence(15500, 190, 3, (i) => {
-    fire(0.5, 0.5, 0, 0.4, 160, [[...cool, ...green], [...warm, ...violet], colors][i], {
-      spread: 360,
-      startVelocity: Math.min(width, height) * (0.055 - i * 0.012),
-      gravity: 0.85,
-      ticks: 145,
-      scalar: compact ? 1 : 1.35,
-    });
-  });
+  schedule(() => bloom(0.5, 0.35, colors, 1.38, 0), 15550);
+  schedule(() => {
+    sound?.air(2000, 360, 1.65, 0.12, 0);
+    sound?.chime(2, -0.4);
+    sound?.chime(5, 0.4);
+    schedule(() => sound?.chime(8, 0, 0.045), 165);
+    for (const side of [-1, 1]) {
+      fire(0.5 + side * 0.48, 0.92, -side * 0.35, 0.71, 210, colors, {
+        spread: compact ? 30 : 50,
+        gravity: 0.9,
+        ticks: 146,
+      });
+      fire(0.5 + side * 0.48, 0.92, -side * 0.34, 0.63, 64, signature, {
+        shapes: [ribbon],
+        spread: 34,
+        gravity: 0.72,
+        ticks: 181,
+      });
+    }
+  }, 15860);
 }

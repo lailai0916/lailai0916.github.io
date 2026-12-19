@@ -107,7 +107,7 @@ export function Countdown() {
   useEffect(() => {
     if (!isBirthday || celebrated.current) return;
     celebrated.current = true;
-    fireConfetti();
+    fireConfetti('birthday');
   }, [isBirthday]);
 
   function finishBirthdayExit() {
