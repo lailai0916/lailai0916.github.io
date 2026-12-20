@@ -26,7 +26,7 @@ Source for [lailai's personal website](https://lailai.one) — Docusaurus 3 (Typ
 CI builds `en` and `zh-Hans` in parallel on separate runners. Each build sets `BUILD_LOCALE`
 and passes `--locale`; explicit locale base URLs keep Chinese routes under `/zh-Hans/`.
 Rspack caches are restored after `npm ci` and keyed by locale, Node version, lockfile,
-configuration, React DOM install patch, and commit, with reuse across commits. Only successful builds are cached.
+configuration, and commit, with reuse across commits. Only successful builds are cached.
 The publish job combines both artifacts, preserving hidden static files, then runs
 `.github/scripts/validate-build.py` before syncing the server and deploying GitHub Pages.
 After syncing, it compares the bilingual public homepages, application-component and contest
@@ -35,9 +35,10 @@ The validator also checks that archive year filters match on tag/author detail r
 Overview has a nonzero post count in both locales. Blog aggregate links must resolve to built pages.
 It validates heading text, attributes, self-links, and both full and collapsible table-of-contents
 targets on every sitemap page.
-The root `postinstall` script backports React 18.3.1's upstream UTF-8 streaming flush fix
-(`react/react#26228`); keep its version and context guards when updating React so server-rendered
-Chinese text and heading anchors cannot acquire stray NUL bytes.
+The root `postinstall` script verifies React DOM 19.3.1's native UTF-8 streaming fix in development
+and production using `.github/scripts/check-react-ssr.mjs`. Keep React and React DOM pinned together.
+Review the streaming boundary test before accepting a new version. It checks Chinese text and
+heading anchors for stray NUL bytes without modifying installed dependencies.
 Keep `npm run check:ci` in the build jobs; normal local `npm run build` still builds both locales.
 After each locale build, `.github/scripts/check-performance.py` checks `.github/performance-budgets.json`
 against the HTML entry assets and Docusaurus's generated client/route manifests. Fonts stay
@@ -121,7 +122,7 @@ Custom-page notes: `insights` is live Umami traffic. `blog/overview` and `blog/m
 - **Umami recorder:** `src/clientModules/umamiRecorder.ts` loads the official recorder only when the production tracker is present, reusing its website ID. Skip iframe contexts so the analytics heatmap preview does not record itself. Sampling, input masking, and replay duration are configured on the Umami server; keep both Privacy page locales aligned with those settings.
 - **Umami events:** `src/utils/analytics.ts` is the typed event gateway; `src/clientModules/analytics.ts` owns delegated link activation, and `useSearchAnalytics` owns settled searches. The server-only `src/plugins/analytics` injects the `analyticsPolicy.ts` head bootstrap before the production tracker so the first request also removes unsupported query parameters and search-page query titles, without copying the bootstrap into the client configuration. See `.agents/rules/components.md` for the event schema and counting rules. The recorder is a separate collection path; do not claim this tracker policy sanitizes replay data.
 - **Browser storage:** both locales explicitly share the root site's original Docusaurus namespace. The config's head script migrates the old Chinese theme and accent slots before the framework restores the theme; keep it ahead of the framework's theme bootstrap and remove migrated slots so resets cannot restore old choices.
-- **Markdown pipeline:** docs, blog, and pages share one plugin set — `remark-math` + `rehype-katex`, `remark-plugin-npm2yarn`, Mermaid, live-codeblock; admonitions add a custom `example` keyword.
+- **Markdown pipeline:** docs, blog, and pages share one plugin set — `remark-math` + `rehype-katex`, `remark-plugin-npm2yarn`, Mermaid, live-codeblock; admonitions add a custom `example` keyword. With no extra Prism languages configured, `prismOnDemand` skips the classic theme’s global language registration so code blocks bring in Prism with their route. The `LiveCodeBlock` wrapper loads the editor and JSX compiler only for live examples.
 - **Image zoom:** `src/components/ImageZoom`, mounted by `Root`, registers `.markdown img:not([data-link-icon]), img[data-zoomable]` as content is mounted and removes disconnected images. Linked images retain their link action. The native modal preview supports keyboard opening, Escape, a close control, reduced motion, and focus restoration. Custom pages opt in with `data-zoomable`; Moments images carry their original dimensions to reserve layout space.
 - **Travel globe** (`src/pages/travel/_components/Map`): `createGlobeSurface` paints one 4096×2048 transparent country atlas from local GeoJSON. A front-side-only `MeshBasicMaterial` keeps colors independent of lighting; visited countries use the primary color at 30% opacity in both themes, with thin primary-color borders drawn last. Unvisited land has a faint neutral fill and border. A view-dependent rim outlines the clear ocean without an opaque sphere or graticule. Theme changes repaint the texture and rim without rebuilding geometry. Dispose the material, texture, and canvas backing store on unmount. GeoJSON must follow RFC 7946 right-hand winding, or `geoPath` fills each polygon's complement. The canvas `backgroundColor` stays `rgba(0,0,0,0)` (react-globe.gl rejects `transparent`). `onGlobeReady` can fire before the React ref is attached: record readiness in the callback, then configure the instance in an effect after commit. Required map generation uses a cancellable timer, never an idle callback. Automatic rotation pauses offscreen and in hidden tabs, and respects reduced motion.
   - **Hangzhou marker:** `LocationMarker` draws a cached PNG pin onto a separate Canvas2D overlay at the display's pixel density, while leaving the globe's WebGL pixel ratio unchanged. It hooks the scene's `onAfterRender` and restores that callback on cleanup; do not add another animation loop or per-frame DOM updates. Avatar loading is independent of map readiness, and the back-side fade respects reduced motion.

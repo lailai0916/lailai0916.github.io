@@ -5,7 +5,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "postinstall": "node .github/scripts/patch-react-dom.mjs",
+    "postinstall": "node .github/scripts/check-react-ssr.mjs",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "start:zh-Hans": "docusaurus start --locale zh-Hans",
@@ -43,19 +43,19 @@
     "color": "^5.0.0",
     "d3-geo": "^3.1.2",
     "i18n-iso-countries": "^7.14.0",
-    "katex": "^0.16.47",
-    "lucide-static": "1.52.0",
+    "katex": "^0.19.1",
+    "lucide-static": "1.94.0",
     "prism-react-renderer": "^2.4.0",
     "raw-loader": "^4.0.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-github-calendar": "^5.0.12",
     "react-globe.gl": "^2.38.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "rough-notation": "^0.5.1",
     "suncalc": "^2.1.4",
-    "three": "^0.183.2"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.10.2",
@@ -64,13 +64,13 @@
     "@eslint/js": "^10.0.1",
     "@types/canvas-confetti": "^1.9.0",
     "@types/d3-geo": "^3.1.1",
-    "@types/react": "^19.1.8",
-    "@types/react-dom": "^19.1.6",
-    "@types/three": "^0.183.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "eslint": "^10.7.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
-    "prettier": "^3.6.2",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"
   },
@@ -88,5 +88,13 @@
   },
   "engines": {
     "node": ">=20.0"
+  },
+  "overrides": {
+    "rehype-katex": {
+      "katex": "$katex"
+    },
+    "micromark-extension-math": {
+      "katex": "$katex"
+    }
   }
 }

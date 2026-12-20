@@ -95,7 +95,7 @@ export function aggregateSeries(
   }
 
   const out: ChartSeriesPoint[] = [];
-  for (let start = bucketStart(new Date(startAt), unit); start.getTime() < endAt; ) {
+  for (let start = bucketStart(new Date(startAt), unit); start.getTime() < endAt;) {
     const end = nextBucket(start, unit);
     const coveredStart = Math.max(start.getTime(), startAt);
     const coveredEnd = Math.min(end.getTime(), endAt);

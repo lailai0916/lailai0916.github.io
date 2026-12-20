@@ -2,13 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { annotate } from 'rough-notation';
 
 type AnnotationType =
-  | 'underline'
-  | 'box'
-  | 'circle'
-  | 'highlight'
-  | 'strike-through'
-  | 'crossed-off'
-  | 'bracket';
+  'underline' | 'box' | 'circle' | 'highlight' | 'strike-through' | 'crossed-off' | 'bracket';
 
 // `rough-notation` doesn't re-export its instance type, so derive it.
 type Annotation = ReturnType<typeof annotate>;

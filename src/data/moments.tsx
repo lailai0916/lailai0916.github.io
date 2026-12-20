@@ -259,12 +259,10 @@ const STATIC_MOMENTS: MomentItem[] = [
 ];
 
 function getBlogMoments(locale?: string): MomentItem[] {
-  return getAllBlogItems(locale).map(
-    ({ date, title, permalink }): MomentItem => ({
-      date,
-      post: { title, permalink },
-    })
-  );
+  return getAllBlogItems(locale).map(({ date, title, permalink }): MomentItem => ({
+    date,
+    post: { title, permalink },
+  }));
 }
 
 export function getMomentList(locale?: string): MomentItem[] {

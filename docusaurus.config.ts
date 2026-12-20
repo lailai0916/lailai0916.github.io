@@ -1,5 +1,5 @@
 import { themes as prismThemes } from 'prism-react-renderer';
-import type { Config } from '@docusaurus/types';
+import type { Config, LoadContext, Plugin } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 import { execSync } from 'child_process';
@@ -22,6 +22,20 @@ function safeGit(cmd: string, fallback = ''): string {
   } catch {
     return fallback;
   }
+}
+
+// The classic theme loads Prism on every page just to register extra grammars.
+// With none configured, CodeBlock can load Prism with its own route.
+function prismOnDemand({ siteConfig }: LoadContext): Plugin {
+  const { prism } = siteConfig.themeConfig as Preset.ThemeConfig;
+  return {
+    name: 'prism-on-demand',
+    configureWebpack() {
+      if (prism?.additionalLanguages?.length) return;
+      const bootstrap = require.resolve('@docusaurus/theme-classic/lib/prism-include-languages');
+      return { resolve: { alias: { [bootstrap.replace(/\.js$/, '')]: false } } };
+    },
+  };
 }
 
 const BUILD_TIME = toShanghaiDateTimeString(new Date());
@@ -308,6 +322,7 @@ const config: Config = {
   themes: ['@docusaurus/theme-mermaid', '@docusaurus/theme-live-codeblock'],
 
   plugins: [
+    prismOnDemand,
     require.resolve('./src/plugins/analytics/index.ts'),
     require.resolve('./src/plugins/privacyLastUpdate/index.ts'),
     require.resolve('./src/plugins/externalFonts/index.ts'),
