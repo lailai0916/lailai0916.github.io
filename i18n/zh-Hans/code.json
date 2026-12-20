@@ -2230,6 +2230,12 @@
   "components.playground.lorenz.play": {
     "message": "继续"
   },
+  "components.playground.neuralNetwork.error": {
+    "message": "神经网络加载失败。"
+  },
+  "components.playground.neuralNetwork.retry": {
+    "message": "重试"
+  },
   "components.playground.neuralNetwork.reset": {
     "message": "重置"
   },
