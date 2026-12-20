@@ -60,7 +60,7 @@ npm run i18n              # Regenerate translation JSON for zh-Hans
 npm run format            # Prettier write across the repo
 npm run lint              # ESLint over src/ (flat config, eslint.config.mjs)
 npm run typecheck         # tsc, no emit
-npm run check:analytics    # Analytics privacy, attribution, and failure-behavior checks
+npm run check:analytics    # Analytics privacy, attribution, session recovery and batched blog pageviews
 npm run check             # i18n + format + lint + typecheck + analytics — run before every commit
 npm run check:ci          # check + fail if generation or formatting changed the worktree
 ```

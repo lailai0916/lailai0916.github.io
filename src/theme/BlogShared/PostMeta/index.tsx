@@ -5,7 +5,6 @@ import { useVisitorTimeZone } from '@site/src/hooks/useVisitorTimeZone';
 import { formatLocalDate } from '@site/src/utils/dateTime';
 import { formatCompact } from '@lailai0916/ui';
 import { type MetaBarItem } from '../BlogUI';
-import { useAnalytics } from '@site/src/hooks/useAnalytics';
 
 // Hoisted so the literal `translate({ id: 'blog.post.pinned' })` only appears
 // in one place across the codebase (i18n rule).
@@ -19,7 +18,7 @@ const originalMetaLabel = translate({
 });
 
 interface PostMetaInput {
-  permalink: string;
+  pageviews?: number;
   date: string;
   readingTime?: number;
   pinned?: boolean;
@@ -32,13 +31,12 @@ interface PostMetaInput {
  * optional pinned chip).
  */
 export function usePostMetaItems({
-  permalink,
+  pageviews,
   date,
   readingTime,
   pinned,
   lid,
 }: PostMetaInput): MetaBarItem[] {
-  const { analytics, status } = useAnalytics(permalink);
   const {
     i18n: { currentLocale },
   } = useDocusaurusContext();
@@ -78,8 +76,7 @@ export function usePostMetaItems({
       }
     );
   }
-  if (status === 'success') {
-    const pageviews = analytics.pageviews ?? 0;
+  if (pageviews !== undefined) {
     items.push({
       icon: 'lucide:eye',
       label: selectMessage(
@@ -89,7 +86,7 @@ export function usePostMetaItems({
             id: 'blog.postcard.viewCount',
             message: '{viewCount} view|{viewCount} views',
           },
-          { viewCount: analytics.pageviews ?? '–' }
+          { viewCount: pageviews }
         )
       ),
     });

@@ -5,6 +5,7 @@ import Paginator from '@lailai0916/ui/Paginator';
 import Actions from '@site/src/components/Article/Actions';
 import MetaFooter from '@site/src/components/Article/MetaFooter';
 import { MetaBar } from '../BlogUI';
+import { useAnalytics } from '@site/src/hooks/useAnalytics';
 import { usePostMetaItems } from '../PostMeta';
 import Author from '../PostAuthor';
 import styles from './styles.module.css';
@@ -21,8 +22,9 @@ interface PostHeaderProps {
 export function PostHeader({ metadata, frontMatter }: PostHeaderProps) {
   const image = frontMatter.image as string | undefined;
 
+  const { analytics, status } = useAnalytics(metadata.permalink);
   const metaItems = usePostMetaItems({
-    permalink: metadata.permalink,
+    pageviews: status === 'success' ? analytics.pageviews : undefined,
     date: metadata.date,
     readingTime: metadata.readingTime,
     pinned: frontMatter.pinned === true,

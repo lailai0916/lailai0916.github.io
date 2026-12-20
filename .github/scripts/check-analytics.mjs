@@ -14,13 +14,20 @@ const document = {
   querySelector: () => (trackerPresent ? script : null),
 };
 
-function loadSource(path) {
+function loadSource(path, globals = {}) {
   const exports = {};
   const source = readFileSync(new URL(path, import.meta.url), 'utf8');
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   });
-  runInNewContext(outputText, { exports, window: host, document, URL, URLSearchParams });
+  runInNewContext(outputText, {
+    exports,
+    window: host,
+    document,
+    URL,
+    URLSearchParams,
+    ...globals,
+  });
   return exports;
 }
 
@@ -108,4 +115,58 @@ host.umami = {
   },
 };
 assert.doesNotThrow(() => trackEvent('feed_click', { surface: 'footer', format: 'rss' }));
-console.log('Analytics policy, source attribution, and nonblocking event checks passed.');
+
+// A stalled response body must not leave every future reader waiting on the same session.
+let expire;
+const timeout = loadSource('../../src/utils/withTimeout.ts', {
+  AbortController,
+  setTimeout(callback) {
+    expire = callback;
+    return callback;
+  },
+  clearTimeout() {
+    expire = undefined;
+  },
+});
+let sessions = 0;
+let batches = 0;
+const umami = loadSource('../../src/utils/umami.ts', {
+  require: () => timeout,
+  async fetch(url, { signal }) {
+    const { pathname, searchParams } = new URL(url);
+    if (pathname.startsWith('/api/share/')) {
+      sessions++;
+      if (sessions === 1) {
+        return {
+          ok: true,
+          json() {
+            assert.ok(expire, 'Session deadline ended before the body was read');
+            expire();
+            signal.throwIfAborted();
+          },
+        };
+      }
+      return Response.json({ token: 'test', websiteId: 'test' });
+    }
+    assert.equal(pathname, '/api/websites/test/metrics/expanded');
+    assert.equal(searchParams.get('path'), '/blog/a,/blog/b,/blog/c');
+    batches++;
+    return Response.json([
+      { name: '/blog/b', pageviews: '21', visitors: 3 },
+      { name: '/blog/a', pageviews: 7, visitors: 2 },
+    ]);
+  },
+});
+const { loadPostViews } = loadSource('../../src/utils/blogPageviews.ts', { require: () => umami });
+const signal = new AbortController().signal;
+const paths = ['/blog/a', '/blog/b', '/blog/c'];
+await assert.rejects(loadPostViews(paths, signal), /timed out/);
+const views = await loadPostViews(paths, signal);
+assert.deepEqual(
+  paths.map((path) => views.get(path)),
+  [7, 21, 0]
+);
+assert.equal((await loadPostViews(['/blog/b'], signal)).get('/blog/b'), 21);
+assert.equal(sessions, 2);
+assert.equal(batches, 1);
+console.log('Analytics policy, attribution, session recovery and blog pageview checks passed.');

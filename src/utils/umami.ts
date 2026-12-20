@@ -68,18 +68,19 @@ function invalidateSession(session: ShareSession): void {
 }
 
 async function fetchShareSession(): Promise<ShareSession> {
-  const requestController = new AbortController();
-  const res = await withTimeout(
-    (signal) =>
-      fetch(`${UMAMI_BASE}/api/share/${encodeURIComponent(UMAMI_SHARE_SLUG)}`, { signal }),
-    requestController.signal,
+  // Callers can cancel independently. Bound the shared request through the last body byte.
+  const data = await withTimeout(
+    async (signal) => {
+      const res = await fetch(`${UMAMI_BASE}/api/share/${encodeURIComponent(UMAMI_SHARE_SLUG)}`, {
+        signal,
+      });
+      if (!res.ok) throw new Error(`Umami share session request failed: ${res.status}`);
+      return (await res.json()) as Partial<ShareSession>;
+    },
+    undefined,
     SESSION_REQUEST_TIMEOUT_MS
   );
-  if (!res.ok) {
-    throw new Error(`Umami share session request failed: ${res.status}`);
-  }
-  const data = (await res.json()) as Partial<ShareSession>;
-  if (!data.token || !data.websiteId) {
+  if (!data?.token || !data.websiteId) {
     throw new Error('Umami share session response missing token or websiteId');
   }
   const session: ShareSession = {

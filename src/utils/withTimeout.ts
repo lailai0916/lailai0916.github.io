@@ -7,17 +7,17 @@ export class RequestTimeoutError extends Error {
 
 export async function withTimeout<T>(
   task: (signal: AbortSignal) => Promise<T>,
-  signal: AbortSignal,
+  signal: AbortSignal | undefined,
   timeoutMs: number
 ): Promise<T> {
   const taskController = new AbortController();
   let timedOut = false;
   const abortFromCaller = () => taskController.abort();
 
-  if (signal.aborted) {
+  if (signal?.aborted) {
     taskController.abort();
   } else {
-    signal.addEventListener('abort', abortFromCaller, { once: true });
+    signal?.addEventListener('abort', abortFromCaller, { once: true });
   }
 
   const timeoutId = setTimeout(() => {
@@ -32,6 +32,6 @@ export async function withTimeout<T>(
     throw error;
   } finally {
     clearTimeout(timeoutId);
-    signal.removeEventListener('abort', abortFromCaller);
+    signal?.removeEventListener('abort', abortFromCaller);
   }
 }

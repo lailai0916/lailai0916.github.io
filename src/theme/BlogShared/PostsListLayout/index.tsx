@@ -7,6 +7,8 @@ import type { Props as BlogListPageProps } from '@theme/BlogListPage';
 import BlogScaffold from '../Scaffold';
 import Card from '@lailai0916/ui/Card';
 import { MetaBar, TagChipList } from '../BlogUI';
+import { useFetch } from '@site/src/hooks/useFetch';
+import { loadPostViews } from '@site/src/utils/blogPageviews';
 import { usePostMetaItems } from '../PostMeta';
 
 import { translate } from '@docusaurus/Translate';
@@ -26,9 +28,10 @@ type PostListItem = BlogListPageProps['items'][number];
 
 interface PostCardProps {
   item: PostListItem;
+  pageviews?: number;
 }
 
-function PostCard({ item }: PostCardProps) {
+function PostCard({ item, pageviews }: PostCardProps) {
   const { content: MDXPageContent } = item;
   const { metadata, frontMatter } = MDXPageContent;
   const image = frontMatter.image as string | undefined;
@@ -38,7 +41,7 @@ function PostCard({ item }: PostCardProps) {
   const tagItems = metadata.tags.map((t) => ({ to: t.permalink, label: t.label }));
 
   const metaItems = usePostMetaItems({
-    permalink: metadata.permalink,
+    pageviews,
     date: metadata.date,
     readingTime: metadata.readingTime,
     pinned,
@@ -212,11 +215,22 @@ export default function PostsListLayout({
 
   const visibleItems = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  const paths = visibleItems.map((item) => item.content.metadata.permalink);
+  const { data: views } = useFetch(
+    (signal) => loadPostViews(paths, signal),
+    [JSON.stringify(paths)],
+    new Map<string, number>()
+  );
+
   return (
     <BlogScaffold title={title} description={description}>
       {topSlot}
       {visibleItems.map((item) => (
-        <PostCard key={item.content.metadata.permalink} item={item} />
+        <PostCard
+          key={item.content.metadata.permalink}
+          item={item}
+          pageviews={views.get(item.content.metadata.permalink)}
+        />
       ))}
       <Paginator page={page} totalPages={totalPages} pageUrl={pageUrl} />
     </BlogScaffold>
