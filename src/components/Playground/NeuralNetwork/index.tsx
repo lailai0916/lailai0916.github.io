@@ -70,7 +70,7 @@ function Playground({ model, instant }: { model: Model; instant: boolean }) {
   const { reducedMotion } = useAnimationActivity(containerRef);
 
   const [selectedNeuron, setSelectedNeuron] = useState<SelectedNeuron>(null);
-  const { points, inputValues, isNormalized, phase, edit, reset, run } = useDrawing(
+  const { inputValues, isNormalized, phase, edit, reset, run } = useDrawing(
     model.threeImage,
     reducedMotion === true
   );
@@ -121,7 +121,6 @@ function Playground({ model, instant }: { model: Model; instant: boolean }) {
               width={compact ? 130 : CANVAS_SIZE}
               height={compact ? 130 : CANVAS_SIZE}
               bordered={compact}
-              points={points}
               inputValues={inputValues}
               setPoints={edit}
               normalizing={phase === 'normalizing'}

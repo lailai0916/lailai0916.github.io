@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import {
   applyNormalizationTransformation,
   collectNormalizationData,
@@ -24,7 +24,7 @@ export function useDrawing(sample: Point[], reducedMotion: boolean) {
   }
   useEffect(() => cancel, []);
 
-  function edit(next: Point[], normalized = false) {
+  function edit(next: SetStateAction<Point[]>, normalized = false) {
     cancel();
     setPoints(next);
     setNormalized(normalized);
@@ -56,5 +56,5 @@ export function useDrawing(sample: Point[], reducedMotion: boolean) {
     tick();
   }
 
-  return { points, inputValues, isNormalized, phase, edit, run, reset: () => edit(sample, true) };
+  return { inputValues, isNormalized, phase, edit, run, reset: () => edit(sample, true) };
 }

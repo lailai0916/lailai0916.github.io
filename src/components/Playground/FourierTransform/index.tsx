@@ -12,6 +12,8 @@ import Card from '@lailai0916/ui/Card';
 import { useAnimationActivity } from '@site/src/hooks/useAnimationActivity';
 import { trackEvent } from '@site/src/utils/analytics';
 import { dft, type Point, type FourierCoefficient } from './fourier';
+import { createFrameLoop } from '../frameLoop';
+import { usePointerDrag } from '../usePointerDrag';
 import styles from './styles.module.css';
 
 const RESET_LABEL = translate({
@@ -74,7 +76,7 @@ function centerPoints(points: Point[]): Point[] {
   return points.map((p) => ({ x: p.x - cx, y: p.y - cy }));
 }
 
-function resamplePoints(points: Point[]): Point[] {
+function resamplePoints(points: Point[], scale: number): Point[] {
   const distances = [0];
   for (let i = 1; i < points.length; i++) {
     distances.push(
@@ -83,7 +85,7 @@ function resamplePoints(points: Point[]): Point[] {
   }
 
   const total = distances[distances.length - 1];
-  const count = Math.max(MIN_SAMPLE_COUNT, Math.ceil(total / SAMPLE_SPACING) + 1);
+  const count = Math.max(MIN_SAMPLE_COUNT, Math.ceil((total * scale) / SAMPLE_SPACING) + 1);
   if (total === 0) return Array.from({ length: count }, () => ({ ...points[0] }));
 
   const sampled: Point[] = [];
@@ -118,13 +120,9 @@ export default function FourierTransform() {
 
   const stateRef = useRef({
     currentState: STATE.PLAYING as (typeof STATE)[keyof typeof STATE],
-    activePointerId: null as number | null,
-    // Drawing in BASE_SIZE coordinates; render rescales to canvasSize each rebuild.
-    baseDrawing: [] as Point[],
     drawing: [] as Point[],
     fourierX: [] as FourierCoefficient[],
     ghostPath: null as Path2D | null,
-    path: [] as Point[],
     phaseElapsed: 0,
     phaseDuration: DEFAULT_SAMPLE_COUNT / POINTS_PER_SECOND,
     phase: 'draw' as 'draw' | 'erase',
@@ -141,9 +139,6 @@ export default function FourierTransform() {
 
   const cancelDrawing = useCallback(() => {
     const state = stateRef.current;
-    const pointerId = state.activePointerId;
-    if (pointerId === null) return;
-    state.activePointerId = null;
     const previous = previousDrawingRef.current;
     previousDrawingRef.current = null;
     if (previous) {
@@ -152,64 +147,13 @@ export default function FourierTransform() {
       setIsPaused(previous.wasPaused);
       setIsDrawing(previous.currentState === STATE.DRAWING);
     }
-    const canvas = canvasRef.current;
-    if (canvas?.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
     redrawRef.current?.();
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && stateRef.current.activePointerId !== null) {
-        event.preventDefault();
-        cancelDrawing();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('blur', cancelDrawing);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('blur', cancelDrawing);
-    };
-  }, [cancelDrawing]);
-
-  useEffect(() => {
-    if (!isActive) cancelDrawing();
-  }, [cancelDrawing, isActive]);
-
-  // Theme colors live in a ref so theme changes don't restart the animation effect.
-  const themeRef = useRef({
-    primary: '',
-    colors: THEME_COLORS.light as (typeof THEME_COLORS)[keyof typeof THEME_COLORS],
-  });
-
-  const initDefault = () => {
-    // Cherng's mathematical heart has a rich spectrum of distinct epicycles.
-    const scale = BASE_SIZE * 0.022;
-    const pts: Point[] = [];
-    for (let i = 0; i < DEFAULT_SAMPLE_COUNT; i++) {
-      const t = (i / DEFAULT_SAMPLE_COUNT) * TWO_PI;
-      pts.push({
-        x: 16 * Math.sin(t) ** 3 * scale,
-        y:
-          -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale,
-      });
-    }
+  const play = useCallback((points: Point[]) => {
     previousDrawingRef.current = null;
-    stateRef.current.baseDrawing = centerPoints(pts);
-    rebuildFromBase();
-    setIsPaused(null);
-    setIsDrawing(false);
-    redrawRef.current?.();
-  };
-
-  const rebuildFromBase = () => {
     const state = stateRef.current;
-    state.activePointerId = null;
-    const ratio = canvasSize / BASE_SIZE;
-    state.drawing = state.baseDrawing.map((p) => ({
-      x: p.x * ratio,
-      y: p.y * ratio,
-    }));
+    state.drawing = points;
     state.fourierX = dft(state.drawing);
     const ghostPath = new Path2D();
     if (state.drawing.length > 1) {
@@ -225,36 +169,40 @@ export default function FourierTransform() {
       MAX_PHASE_DURATION_SECONDS
     );
     state.currentState = STATE.PLAYING;
-    state.path = [];
     state.phaseElapsed = 0;
     state.phase = 'draw';
-  };
-
-  const captureDrawing = (drawn: Point[]) => {
-    const state = stateRef.current;
-    const ratio = BASE_SIZE / canvasSize;
-    // Preserve the position the user drew at — don't recenter on centroid.
-    state.baseDrawing = resamplePoints(drawn).map((p) => ({
-      x: p.x * ratio,
-      y: p.y * ratio,
-    }));
-    previousDrawingRef.current = null;
-    rebuildFromBase();
     setIsPaused(null);
     setIsDrawing(false);
     redrawRef.current?.();
-  };
+  }, []);
+
+  const initDefault = useCallback(() => {
+    // Cherng's mathematical heart has a rich spectrum of distinct epicycles.
+    const scale = BASE_SIZE * 0.022;
+    const pts: Point[] = [];
+    for (let i = 0; i < DEFAULT_SAMPLE_COUNT; i++) {
+      const t = (i / DEFAULT_SAMPLE_COUNT) * TWO_PI;
+      pts.push({
+        x: 16 * Math.sin(t) ** 3 * scale,
+        y:
+          -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale,
+      });
+    }
+    play(centerPoints(pts));
+  }, [play]);
+
+  useEffect(() => {
+    initDefault();
+  }, [initDefault]);
 
   const handleClear = () => {
     const state = stateRef.current;
     previousDrawingRef.current = null;
     state.currentState = STATE.DRAWING;
-    state.activePointerId = null;
-    state.baseDrawing = [];
+
     state.drawing = [];
     state.fourierX = [];
     state.ghostPath = null;
-    state.path = [];
     state.phaseElapsed = 0;
     state.phase = 'draw';
     setIsPaused(null);
@@ -280,29 +228,6 @@ export default function FourierTransform() {
     return () => window.removeEventListener('resize', updateSize);
   }, []);
 
-  // An empty drawing after Clear is deliberate; only the initial mount seeds the heart.
-  useEffect(() => {
-    const state = stateRef.current;
-    if (state.currentState === STATE.DRAWING) {
-      state.activePointerId = null;
-      state.drawing = [];
-      previousDrawingRef.current = null;
-    } else if (state.baseDrawing.length === 0) {
-      initDefault();
-    } else {
-      rebuildFromBase();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canvasSize]);
-
-  // Update theme colors via ref so animation loop keeps running across theme toggles.
-  useEffect(() => {
-    themeRef.current = {
-      primary: getPrimaryColor(),
-      colors: isDark ? THEME_COLORS.dark : THEME_COLORS.light,
-    };
-  }, [isDark]);
-
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -311,20 +236,13 @@ export default function FourierTransform() {
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Make sure theme is populated before the first frame.
-    if (themeRef.current.primary === '') {
-      themeRef.current = {
-        primary: getPrimaryColor(),
-        colors: isDark ? THEME_COLORS.dark : THEME_COLORS.light,
-      };
-    }
-
+    if (!isActive || !canvasSize) return;
+    const primary = getPrimaryColor();
+    const colors = isDark ? THEME_COLORS.dark : THEME_COLORS.light;
     const state = stateRef.current;
-    let animationId = 0;
-    let lastFrameTime = performance.now();
-
+    // Keep strokes and coefficients in the same space across viewport changes.
+    const scale = canvasSize / BASE_SIZE;
     const drawEpicycles = (time: number) => {
-      const { primary, colors } = themeRef.current;
       let x = 0;
       let y = 0;
       const circles = new Path2D();
@@ -339,7 +257,7 @@ export default function FourierTransform() {
         x += amp * Math.cos(angle);
         y += amp * Math.sin(angle);
 
-        if (amp > 2 || i < 15) {
+        if (amp * scale > 2 || i < 15) {
           circles.moveTo(prevx + amp, prevy);
           circles.arc(prevx, prevy, amp, 0, TWO_PI);
         }
@@ -362,50 +280,36 @@ export default function FourierTransform() {
         y = targetY;
       }
 
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1 / scale;
       ctx.strokeStyle = colors.circleStroke;
       ctx.stroke(circles);
       ctx.strokeStyle = colors.lineStroke;
       ctx.stroke(lines);
       ctx.fillStyle = primary;
       ctx.beginPath();
-      ctx.arc(x, y, 3, 0, TWO_PI);
+      ctx.arc(x, y, 3 / scale, 0, TWO_PI);
       ctx.fill();
     };
 
-    const drawPath = (points: Point[], alpha = 1) => {
-      if (points.length < 2) return;
-      ctx.strokeStyle = themeRef.current.primary;
+    const drawPath = (points: Point[], start: number, end: number, alpha = 1) => {
+      if (end - start < 2) return;
+      ctx.strokeStyle = primary;
       ctx.globalAlpha = alpha;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2 / scale;
       ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
-      for (let i = 1; i < points.length; i++) {
-        ctx.lineTo(points[i].x, points[i].y);
-      }
+      ctx.moveTo(points[start].x, points[start].y);
+      for (let i = start + 1; i < end; i++) ctx.lineTo(points[i].x, points[i].y);
       ctx.stroke();
       ctx.globalAlpha = 1;
     };
 
-    const render = (timestamp: number, schedule = true) => {
-      const { primary, colors } = themeRef.current;
-
-      const elapsed = schedule && isActive ? Math.max((timestamp - lastFrameTime) / 1000, 0) : 0;
-      lastFrameTime = timestamp;
-      if (state.currentState === STATE.PLAYING && !isPaused) {
+    const loop = createFrameLoop((elapsed) => {
+      const playing = state.currentState === STATE.PLAYING && !isPaused;
+      if (playing) {
         const totalElapsed = state.phaseElapsed + elapsed;
         const phasesPassed = Math.floor(totalElapsed / state.phaseDuration);
         state.phaseElapsed = totalElapsed % state.phaseDuration;
-        if (phasesPassed > 0) {
-          if (state.phase === 'draw' && phasesPassed === 1) {
-            state.path = state.drawing;
-          }
-          if (phasesPassed % 2 === 1) {
-            state.phase = state.phase === 'draw' ? 'erase' : 'draw';
-          }
-          // A skipped draw phase has no visible path to erase.
-          if (phasesPassed > 1 || state.phase === 'draw') state.path = [];
-        }
+        if (phasesPassed % 2 === 1) state.phase = state.phase === 'draw' ? 'erase' : 'draw';
       }
 
       ctx.fillStyle = colors.background;
@@ -419,42 +323,31 @@ export default function FourierTransform() {
       ctx.arc(0, 0, 2, 0, TWO_PI);
       ctx.fill();
 
+      ctx.scale(scale, scale);
       if (state.currentState === STATE.DRAWING) {
-        drawPath(state.drawing, 0.8);
+        drawPath(state.drawing, 0, state.drawing.length, 0.8);
       } else if (state.currentState === STATE.PLAYING && state.fourierX.length > 0) {
         if (state.ghostPath) {
           ctx.strokeStyle = primary;
           ctx.globalAlpha = 0.2;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1 / scale;
           ctx.stroke(state.ghostPath);
           ctx.globalAlpha = 1;
         }
 
         const progress = state.phaseElapsed / state.phaseDuration;
         drawEpicycles(TWO_PI * progress);
-        if (state.phase === 'draw') {
-          if (!isPaused) {
-            // The full inverse DFT reproduces each resampled point at its sample time.
-            const visibleCount = Math.ceil(progress * state.drawing.length);
-            while (state.path.length < visibleCount) {
-              state.path.push(state.drawing[state.path.length]);
-            }
-          }
-          drawPath(state.path);
-        } else {
-          drawPath(state.path.slice(Math.floor(progress * state.path.length)));
-        }
+        const count = state.drawing.length;
+        if (state.phase === 'draw') drawPath(state.drawing, 0, Math.ceil(progress * count));
+        else drawPath(state.drawing, Math.floor(progress * count), count);
       }
-
       ctx.restore();
-      if (schedule && isActive && !isPaused) animationId = requestAnimationFrame(render);
-    };
-
-    redrawRef.current = () => render(performance.now(), false);
-    render(performance.now());
-
+      return playing;
+    });
+    redrawRef.current = loop.request;
+    loop.request();
     return () => {
-      cancelAnimationFrame(animationId);
+      loop.cancel();
       redrawRef.current = null;
     };
   }, [canvasSize, dpr, isDark, isPaused, isActive]);
@@ -463,35 +356,31 @@ export default function FourierTransform() {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
     return {
-      x: clientX - rect.left - rect.width / 2,
-      y: clientY - rect.top - rect.height / 2,
+      x: ((clientX - rect.left) / rect.width - 0.5) * BASE_SIZE,
+      y: ((clientY - rect.top) / rect.height - 0.5) * BASE_SIZE,
     };
   };
 
   const handleStart = (e: ReactPointerEvent) => {
-    if (!e.isPrimary || e.button !== 0) return;
     const point = getCanvasCoords(e.clientX, e.clientY);
-    if (!point || stateRef.current.activePointerId !== null) return;
-
-    e.currentTarget.setPointerCapture(e.pointerId);
-
+    if (!point) return;
     const state = stateRef.current;
     previousDrawingRef.current = {
       currentState: state.currentState,
       drawing: state.drawing,
       wasPaused: isPaused,
     };
-    state.activePointerId = e.pointerId;
     state.currentState = STATE.DRAWING;
     state.drawing = [point];
-    setIsPaused(false);
+    redrawRef.current?.();
     setIsDrawing(true);
   };
 
   const handleMove = (e: ReactPointerEvent) => {
     const state = stateRef.current;
-    if (state.currentState !== STATE.DRAWING || state.activePointerId !== e.pointerId) return;
+    if (state.currentState !== STATE.DRAWING) return;
 
     // Use coalesced events for finer-grained samples on high-frequency input
     // devices (Apple Pencil, drawing tablet). Falls back to the dispatched
@@ -506,25 +395,40 @@ export default function FourierTransform() {
       const point = getCanvasCoords(sample.clientX, sample.clientY);
       if (!point) continue;
       const lastPoint = state.drawing[state.drawing.length - 1];
-      if (!lastPoint || Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y) >= 1) {
+      if (
+        !lastPoint ||
+        Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y) >= BASE_SIZE / canvasSize
+      ) {
         state.drawing.push(point);
       }
     }
+    redrawRef.current?.();
   };
 
-  const handleEnd = (e: ReactPointerEvent) => {
-    const state = stateRef.current;
-    if (state.currentState !== STATE.DRAWING || state.activePointerId !== e.pointerId) return;
-    if (state.drawing.length >= 10) {
-      state.activePointerId = null;
-      captureDrawing(state.drawing);
-      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-        e.currentTarget.releasePointerCapture(e.pointerId);
+  const { handlers, abort } = usePointerDrag<HTMLCanvasElement>(
+    {
+      start: handleStart,
+      move: handleMove,
+      end: () => {
+        const { drawing } = stateRef.current;
+        if (drawing.length >= 10) play(resamplePoints(drawing, canvasSize / BASE_SIZE));
+        else cancelDrawing();
+      },
+      cancel: cancelDrawing,
+    },
+    isActive
+  );
+  useEffect(() => {
+    if (!isDrawing) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && previousDrawingRef.current) {
+        event.preventDefault();
+        abort();
       }
-    } else {
-      cancelDrawing();
-    }
-  };
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [abort, isDrawing]);
 
   return (
     <div ref={containerRef} className={styles.container}>
@@ -535,11 +439,7 @@ export default function FourierTransform() {
           height={canvasSize * dpr}
           style={{ width: canvasSize, height: canvasSize }}
           className={styles.canvas}
-          onPointerDown={handleStart}
-          onPointerMove={handleMove}
-          onPointerUp={handleEnd}
-          onPointerCancel={cancelDrawing}
-          onLostPointerCapture={cancelDrawing}
+          {...handlers}
         />
       </Card>
       <div className={styles.controls}>
@@ -551,6 +451,7 @@ export default function FourierTransform() {
               feature: 'fourier_transform',
               action: 'reset',
             });
+            abort();
             initDefault();
           }}
           aria-label={RESET_LABEL}
@@ -565,6 +466,7 @@ export default function FourierTransform() {
               feature: 'fourier_transform',
               action: 'clear',
             });
+            abort();
             handleClear();
           }}
           aria-label={CLEAR_LABEL}

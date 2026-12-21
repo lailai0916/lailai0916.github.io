@@ -1,10 +1,5 @@
-import {
-  useCallback,
-  useEffect,
-  useState,
-  type MouseEvent as ReactMouseEvent,
-  type TouchEvent as ReactTouchEvent,
-} from 'react';
+import type { PointerEvent, SetStateAction } from 'react';
+import { usePointerDrag } from '../usePointerDrag';
 import type { Point } from './model';
 
 interface ImageGridProps {
@@ -13,9 +8,8 @@ interface ImageGridProps {
   width: number;
   height: number;
   bordered: boolean;
-  points: Point[];
   inputValues: number[];
-  setPoints: (points: Point[]) => void;
+  setPoints: (points: SetStateAction<Point[]>) => void;
   normalizing: boolean;
   editing: boolean;
   startEditing: () => void;
@@ -28,7 +22,6 @@ export default function ImageGrid({
   width,
   height,
   bordered,
-  points,
   inputValues,
   setPoints,
   normalizing,
@@ -36,85 +29,36 @@ export default function ImageGrid({
   startEditing,
   highlightedTile,
 }: ImageGridProps) {
-  const [dragging, setDragging] = useState(false);
-
-  const fillAtPoint = useCallback(
-    (px: number, py: number, drag: boolean) => {
-      const interpolated: Point[] = [];
-      if (drag && points.length > 0) {
-        const last = points[points.length - 1];
+  function draw(event: PointerEvent<SVGRectElement>, dragging: boolean) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    // Preserve the original mouse sampling grid while retaining pen and touch precision.
+    const mouse = event.pointerType === 'mouse';
+    const clientX = mouse ? Math.floor(event.clientX) : event.clientX;
+    const clientY = mouse ? Math.floor(event.clientY) : event.clientY;
+    const x = ((clientX - rect.left) / rect.width) * 28;
+    const y = ((clientY - rect.top) / rect.height) * 28;
+    if (x < 0 || y < 0 || x > 28 || y > 28) return;
+    setPoints((points) => {
+      const next = [...points];
+      const last = points[points.length - 1];
+      if (dragging && last) {
         for (let d = 1; d <= 2; d++) {
-          interpolated.push({
-            x: last.x + (px - last.x) * (d / 3),
-            y: last.y + (py - last.y) * (d / 3),
-          });
+          next.push({ x: last.x + (x - last.x) * (d / 3), y: last.y + (y - last.y) * (d / 3) });
         }
       }
-      setPoints([...points, ...interpolated, { x: px, y: py }]);
+      next.push({ x, y });
+      return next;
+    });
+  }
+
+  const { handlers } = usePointerDrag<SVGRectElement>(
+    {
+      start: (event) => draw(event, false),
+      move: (event) => draw(event, true),
     },
-    [points, setPoints]
+    editing
   );
-
-  const fillAtClientPixel = useCallback(
-    (screenX: number, screenY: number, target: EventTarget, drag: boolean) => {
-      const rect = (target as Element).getBoundingClientRect();
-      fillAtPoint(
-        ((screenX - rect.left) / (rect.right - rect.left)) * 28,
-        ((screenY - rect.top) / (rect.bottom - rect.top)) * 28,
-        drag
-      );
-    },
-    [fillAtPoint]
-  );
-
-  const fillAtEvent = useCallback(
-    (event: ReactMouseEvent | ReactTouchEvent, drag = false) => {
-      if ('touches' in event) {
-        Array.from(event.touches).forEach((touch) =>
-          fillAtClientPixel(touch.clientX, touch.clientY, event.target, drag)
-        );
-      } else {
-        fillAtClientPixel(event.clientX, event.clientY, event.target, drag);
-      }
-    },
-    [fillAtClientPixel]
-  );
-
-  const onMouseUp = useCallback(() => setDragging(false), []);
-
-  const onMouseDown = useCallback(
-    (event: ReactMouseEvent | ReactTouchEvent) => {
-      if (editing) {
-        setDragging(true);
-        fillAtEvent(event);
-        event.preventDefault();
-      }
-    },
-    [editing, fillAtEvent]
-  );
-
-  const onMouseMove = useCallback(
-    (event: ReactMouseEvent | ReactTouchEvent) => {
-      if (dragging && editing) {
-        fillAtEvent(event, true);
-        event.preventDefault();
-      }
-    },
-    [dragging, editing, fillAtEvent]
-  );
-
-  const onClick = useCallback(() => {
-    if (!editing) startEditing();
-  }, [editing, startEditing]);
-
-  useEffect(() => {
-    document.addEventListener('mouseup', onMouseUp);
-    document.addEventListener('touchend', onMouseUp);
-    return () => {
-      document.removeEventListener('mouseup', onMouseUp);
-      document.removeEventListener('touchend', onMouseUp);
-    };
-  }, [onMouseUp]);
 
   return (
     <g
@@ -171,11 +115,8 @@ export default function ImageGrid({
         rx="2"
         fill="var(--nn-transparent)"
         style={{ cursor: editing ? 'crosshair' : 'pointer' }}
-        onClick={onClick}
-        onMouseDown={onMouseDown}
-        onTouchStart={onMouseDown}
-        onMouseMove={onMouseMove}
-        onTouchMove={onMouseMove}
+        onClick={editing ? undefined : startEditing}
+        {...handlers}
       />
     </g>
   );
