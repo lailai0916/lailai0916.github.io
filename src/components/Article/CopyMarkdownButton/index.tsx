@@ -3,7 +3,13 @@ import { useCallback, useEffect, useRef } from 'react';
 import { translate } from '@docusaurus/Translate';
 import { trackEvent } from '@site/src/utils/analytics';
 
-declare const require: any;
+interface SourceContext {
+  (key: string): Promise<{ default: string }>;
+  keys(): string[];
+}
+declare const require: {
+  context(path: string, recursive: boolean, pattern: RegExp, mode: 'lazy'): SourceContext;
+};
 
 // Each blog/docs .mdx is registered as a lazy chunk via raw-loader, kept out of
 // the initial bundle (no extra static files emitted). We prefetch the current
@@ -15,14 +21,25 @@ declare const require: any;
 const blogMdxCtx = require.context('!!raw-loader!@site/blog', true, /\.mdx?$/, 'lazy');
 const docsMdxCtx = require.context('!!raw-loader!@site/docs', true, /\.mdx?$/, 'lazy');
 
-// metadata.source examples:
-//   @site/blog/record/zk.mdx   @site/blog/welcome.mdx
-//   @site/docs/project/index.mdx
-// Strip the @site/<root>/ prefix to match the require.context base.
-function resolveSource(source: string): { ctx: any; key: string } | null {
-  const m = source.match(/^@site\/(blog|docs)\/(.+\.mdx?)$/);
-  if (!m) return null;
-  return { ctx: m[1] === 'blog' ? blogMdxCtx : docsMdxCtx, key: './' + m[2] };
+const translatedMdxCtx = require.context(
+  '!!raw-loader!@site/i18n',
+  true,
+  /^\.\/[^/]+\/docusaurus-plugin-content-(?:blog|docs)\/.+\.mdx?$/,
+  'lazy'
+);
+
+const translatedSources = new Set(translatedMdxCtx.keys());
+
+function resolveSource(source: string): { ctx: SourceContext; key: string } | null {
+  const match = source.match(/^@site\/(blog|docs|i18n)\/(.+\.mdx?)$/);
+  if (!match) return null;
+  const [, root, path] = match;
+  const key = './' + path;
+  if (root === 'i18n') {
+    if (!translatedSources.has(key)) return null;
+    return { ctx: translatedMdxCtx, key };
+  }
+  return { ctx: root === 'blog' ? blogMdxCtx : docsMdxCtx, key };
 }
 
 const COPY_LABEL = translate({

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import clsx from 'clsx';
 import Icon from '@lailai0916/ui/Icon';
 import Link from '@docusaurus/Link';
@@ -14,7 +14,8 @@ const CONTENTS_LABEL = translate({
   message: 'Contents',
 });
 function useScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const [percent, setPercent] = useState(0);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -23,7 +24,10 @@ function useScrollProgress() {
       const scrollTop = window.scrollY;
       const scrollHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      setProgress(scrollHeight > 0 ? scrollTop / scrollHeight : 0);
+      const progress = scrollHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollHeight)) : 0;
+      // Keep the bar smooth without re-rendering the heading list on every scroll.
+      if (fillRef.current) fillRef.current.style.transform = `scaleX(${progress})`;
+      setPercent(Math.round(progress * 100));
     };
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateProgress);
@@ -43,11 +47,16 @@ function useScrollProgress() {
     };
   }, []);
 
-  return Math.min(1, Math.max(0, progress));
+  return { percent, fillRef };
 }
 
-function ReadingProgress({ progress }: { progress: number }) {
-  const percent = Math.round(progress * 100);
+function ReadingProgress({
+  percent,
+  fillRef,
+}: {
+  percent: number;
+  fillRef: RefObject<HTMLDivElement | null>;
+}) {
   return (
     <div
       className={styles.tocProgress}
@@ -63,7 +72,7 @@ function ReadingProgress({ progress }: { progress: number }) {
         { percent: String(percent) }
       )}
     >
-      <div className={styles.tocProgressFill} style={{ transform: `scaleX(${progress})` }} />
+      <div className={styles.tocProgressFill} ref={fillRef} />
     </div>
   );
 }
@@ -77,7 +86,7 @@ export default function TableOfContents({
   withCard?: boolean;
   collapsible?: boolean;
 }) {
-  const progress = useScrollProgress();
+  const { percent, fillRef } = useScrollProgress();
   const disclosureRef = useRef<HTMLDetailsElement>(null);
   const disclosureActionRef = useRef<boolean | null>(null);
   const linkClassName = collapsible ? 'article-toc-link-collapsible' : 'article-toc-link-full';
@@ -97,13 +106,12 @@ export default function TableOfContents({
   const header = (
     <>
       <span className={styles.tocHeaderTitle}>{CONTENTS_LABEL}</span>
-      <span className={styles.tocHeaderPercent}>{Math.round(progress * 100)}%</span>
+      <span className={styles.tocHeaderPercent}>{percent}%</span>
     </>
   );
-  const body = (
-    <>
-      <ReadingProgress progress={progress} />
-      {toc.length > 0 && (
+  const links = useMemo(
+    () =>
+      toc.length > 0 && (
         <ul className={styles.tocList}>
           {toc.map((item) => {
             const level = Math.min(Math.max(item.level, 2), 6);
@@ -128,7 +136,13 @@ export default function TableOfContents({
             );
           })}
         </ul>
-      )}
+      ),
+    [toc, linkClassName, collapsible]
+  );
+  const body = (
+    <>
+      <ReadingProgress percent={percent} fillRef={fillRef} />
+      {links}
     </>
   );
   const content = (

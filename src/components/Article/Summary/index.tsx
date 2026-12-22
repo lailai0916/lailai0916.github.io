@@ -5,6 +5,7 @@ import Icon from '@lailai0916/ui/Icon';
 import Card from '@lailai0916/ui/Card';
 import { useMeasuredHeight } from '@lailai0916/ui';
 import { trackEvent } from '@site/src/utils/analytics';
+import { usePrefersReducedMotion } from '@site/src/hooks/usePrefersReducedMotion';
 import styles from './styles.module.css';
 
 const LABEL = translate({
@@ -17,31 +18,19 @@ const LABEL = translate({
 const STEP = 1;
 const TICK_MS = 20;
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-  return reduced;
-}
-
 // The AI overview shown right after a doc's title. Clicking streams the
 // pre-generated `summary` front matter out character by character; once revealed
 // the chevron collapses / re-opens it without re-typing. It makes no request —
 // the text is static, the streaming is purely presentational.
 export default function Summary({ content }: { content: string }) {
-  const [phase, setPhase] = useState<'idle' | 'typing' | 'done'>('idle');
   const [open, setOpen] = useState(false);
   const [count, setCount] = useState(0);
   const reduced = usePrefersReducedMotion();
   const [contentRef, contentHeight] = useMeasuredHeight<HTMLDivElement>(content);
 
+  const typing = open && count < content.length;
   useEffect(() => {
-    if (phase !== 'typing') return undefined;
+    if (!typing) return;
     if (reduced) {
       setCount(content.length);
       return undefined;
@@ -50,24 +39,16 @@ export default function Summary({ content }: { content: string }) {
       setCount((prev) => Math.min(prev + STEP, content.length));
     }, TICK_MS);
     return () => clearInterval(id);
-  }, [phase, content, reduced]);
-
-  useEffect(() => {
-    if (phase === 'typing' && count >= content.length) setPhase('done');
-  }, [phase, count, content.length]);
+  }, [typing, content.length, reduced]);
 
   const toggle = () => {
     trackEvent('feature_use', {
       surface: 'article',
       feature: 'article_summary',
-      action: phase === 'idle' || !open ? 'open' : 'close',
+      action: open ? 'close' : 'open',
     });
-    if (phase === 'idle') {
-      setPhase('typing');
-      setOpen(true);
-    } else {
-      setOpen((prev) => !prev);
-    }
+    if (open || reduced) setCount(content.length);
+    setOpen(!open);
   };
 
   return (

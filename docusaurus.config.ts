@@ -123,6 +123,7 @@ const config: Config = {
 
           // showLastUpdateAuthor: true,
           showLastUpdateTime: true,
+          editLocalizedFiles: true,
           editUrl: 'https://github.com/lailai0916/lailai0916.github.io/tree/main/',
 
           remarkPlugins: [
@@ -153,6 +154,7 @@ const config: Config = {
 
           // showLastUpdateAuthor: true,
           showLastUpdateTime: true,
+          editLocalizedFiles: true,
           editUrl: 'https://github.com/lailai0916/lailai0916.github.io/tree/main/',
 
           onInlineTags: 'warn',
