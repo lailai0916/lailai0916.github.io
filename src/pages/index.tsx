@@ -399,7 +399,7 @@ export default function Home(): ReactNode {
           <div id={mascotGreetingId} className={styles.mascotGreeting}>
             {translate({
               id: 'pages.home.mascot.greeting',
-              message: 'Hi there, welcome!',
+              message: 'Hello!',
             })}
           </div>
         </div>
