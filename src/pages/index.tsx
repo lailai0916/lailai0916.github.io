@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -168,6 +168,16 @@ export default function Home(): ReactNode {
   const mascotButtonRef = useMascotMotion(mascotVisible);
   const mascotTriggerRef = useRef<HTMLElement | null>(null);
   const mascotGreetingId = useId();
+
+  // All home links are visible together. Keep hover and touch preloading for the chosen route.
+  useLayoutEffect(() => {
+    const original = window.docusaurus;
+    const home = Object.freeze({ ...original, prefetch: () => false as const });
+    window.docusaurus = home;
+    return () => {
+      if (window.docusaurus === home) window.docusaurus = original;
+    };
+  }, []);
 
   function toggleMascot() {
     mascotTriggerRef.current = document.activeElement as HTMLElement | null;

@@ -72,14 +72,14 @@ export default memo(function NetworkDiagram({
       <OutputDigitLabels />
       <WinningOutputNeuronBox neurons={neurons} animating={animating} instant={instant} />
 
-      {pos && selectedNeuron && (
+      {input && pos && selectedNeuron && (
         <WeightGrid
           x={pos.x + 14}
           y={-30 + (pos.y - CANVAS_CENTER) * 0.85 + CANVAS_CENTER}
           width={65}
           height={65}
           weights={model.weights[0][selectedNeuron.neuronId]}
-          inputNeurons={neurons[0]}
+          inputNeurons={input}
         />
       )}
     </>

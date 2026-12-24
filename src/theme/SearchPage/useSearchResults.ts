@@ -14,6 +14,7 @@ type SearchResultState = {
   items: SearchResult[];
   query: string | null;
   totalResults: number | null;
+  skipped: number;
   lastPage: number;
   hasMore: boolean;
   loading: boolean;
@@ -24,6 +25,7 @@ const initialSearchResultState: SearchResultState = {
   items: [],
   query: null,
   totalResults: null,
+  skipped: 0,
   lastPage: -1,
   hasMore: false,
   loading: false,
@@ -36,6 +38,7 @@ export function useSearchResults(
 ) {
   const {
     i18n: { currentLocale },
+    siteConfig: { url: siteUrl },
   } = useDocusaurusContext();
   const {
     algolia: { appId, apiKey, indexName, contextualSearch },
@@ -68,11 +71,14 @@ export function useSearchResults(
     helper.on('result', ({ results: { query, hits, page, nbHits, nbPages } }) => {
       if (!active || page !== pendingPage) return;
       pendingPage = null;
-      const items = hits.map((hit) => toSearchResult(hit, processUrl));
+      const items = hits
+        .map((hit) => toSearchResult(hit, siteUrl, processUrl))
+        .filter((item) => item !== null);
       setSearchResultState((previous) => ({
         items: page === 0 ? items : previous.items.concat(items),
         query,
         totalResults: nbHits,
+        skipped: (page === 0 ? 0 : previous.skipped) + hits.length - items.length,
         lastPage: page,
         hasMore: nbPages > page + 1,
         loading: false,
@@ -104,6 +110,7 @@ export function useSearchResults(
     indexName,
     contextualSearch,
     currentLocale,
+    siteUrl,
     searchQuery,
     searchVersions,
     processUrl,

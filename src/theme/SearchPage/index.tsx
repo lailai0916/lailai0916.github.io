@@ -69,6 +69,7 @@ function SearchPageContent(): ReactNode {
     versions.searchVersions
   );
   const showVersions = contextualSearch && versions.versionedPlugins.length > 0;
+  const availableResults = (searchResultState.totalResults ?? 0) - searchResultState.skipped;
   const searchAnalytics = useSearchAnalytics({
     surface: 'search_page',
     query: searchQuery,
@@ -124,8 +125,7 @@ function SearchPageContent(): ReactNode {
 
         <div className="row">
           <div className={clsx('col', 'col--8', styles.searchResultsColumn)}>
-            {!!searchResultState.totalResults &&
-              documentsFoundPlural(searchResultState.totalResults)}
+            {availableResults > 0 && documentsFoundPlural(availableResults)}
           </div>
 
           <div className={clsx('col', 'col--4', styles.searchLogoColumn)}>
@@ -189,16 +189,19 @@ function SearchPageContent(): ReactNode {
           </main>
         ) : (
           [
-            searchQuery && !searchResultState.loading && !searchResultState.error && (
-              <p key="no-results">
-                <Translate
-                  id="theme.SearchPage.noResultsText"
-                  description="The paragraph for empty search result"
-                >
-                  No results were found
-                </Translate>
-              </p>
-            ),
+            searchQuery &&
+              !searchResultState.hasMore &&
+              !searchResultState.loading &&
+              !searchResultState.error && (
+                <p key="no-results">
+                  <Translate
+                    id="theme.SearchPage.noResultsText"
+                    description="The paragraph for empty search result"
+                  >
+                    No results were found
+                  </Translate>
+                </p>
+              ),
             !!searchResultState.loading && <div key="spinner" className={styles.loadingSpinner} />,
           ]
         )}

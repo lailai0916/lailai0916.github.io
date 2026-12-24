@@ -65,7 +65,7 @@ export function getInputNeuronValues(points: Point[]): number[] {
 }
 
 type NormData = { scale: number; centerX: number; centerY: number };
-export function collectNormalizationData(values: number[]): NormData {
+export function collectNormalizationData(values: number[], points: Point[]): NormData {
   let left = Infinity,
     right = -Infinity,
     top = Infinity,
@@ -88,10 +88,31 @@ export function collectNormalizationData(values: number[]): NormData {
     }
   });
 
+  const scale = 20 / Math.max(1, right - left, bottom - top);
+  if (!total || !points.length) return { scale: 1, centerX: 14, centerY: 14 };
+  centerX /= total;
+  centerY /= total;
+
+  // Brush clipping can move a tiny stroke's pixel centroid far enough to lose every point.
+  const visible = points.some(({ x, y }) => {
+    const dx = (x - centerX) * scale;
+    const dy = (y - centerY) * scale;
+    return dx >= -14 && dx <= 13 && dy >= -14 && dy <= 13;
+  });
+  if (visible) return { scale, centerX, centerY };
+
+  left = top = Infinity;
+  right = bottom = -Infinity;
+  for (const { x, y } of points) {
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
   return {
     scale: 20 / Math.max(1, right - left, bottom - top),
-    centerX: total ? centerX / total : 14,
-    centerY: total ? centerY / total : 14,
+    centerX: (left + right) / 2,
+    centerY: (top + bottom) / 2,
   };
 }
 

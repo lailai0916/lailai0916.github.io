@@ -79,6 +79,11 @@ function Playground({ model, instant }: { model: Model; instant: boolean }) {
   const compact = animating || instant;
   const editing = !animating || instant;
 
+  function clearDrawing() {
+    setSelectedNeuron(null);
+    edit([]);
+  }
+
   return (
     <div ref={containerRef} className={styles.container}>
       <Card padding="0" className={styles.cardSurface}>
@@ -96,7 +101,7 @@ function Playground({ model, instant }: { model: Model; instant: boolean }) {
               selectedNeuron={selectedNeuron}
               setSelectedNeuron={setSelectedNeuron}
               animating={animating}
-              instant={instant || reducedMotion === true}
+              instant={instant || (animating && reducedMotion === true)}
             />
             {!instant && (
               <rect
@@ -115,7 +120,7 @@ function Playground({ model, instant }: { model: Model; instant: boolean }) {
 
             <ImageGrid
               editing={editing}
-              startEditing={() => edit([])}
+              startEditing={clearDrawing}
               x={compact ? 10 : 0}
               y={compact ? 10 : 0}
               width={compact ? 130 : CANVAS_SIZE}
@@ -148,7 +153,7 @@ function Playground({ model, instant }: { model: Model; instant: boolean }) {
           disabled={isEmpty}
           onClick={() => {
             trackAction('clear');
-            edit([]);
+            clearDrawing();
           }}
         >
           {CLEAR_LABEL}

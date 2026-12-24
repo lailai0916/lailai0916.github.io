@@ -44,7 +44,7 @@ export function useDrawing(sample: Point[], reducedMotion: boolean) {
     if (isNormalized) return finish();
     setPhase('normalizing');
     setNormalized(true);
-    const data = collectNormalizationData(inputValues);
+    const data = collectNormalizationData(inputValues, points);
     const start = performance.now();
     function tick() {
       const t = motion.current ? 1 : Math.min(1, (performance.now() - start) / 1000);
