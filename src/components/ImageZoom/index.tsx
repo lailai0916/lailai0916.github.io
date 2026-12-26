@@ -184,7 +184,9 @@ export default function ImageZoom() {
       backdrop.setAttribute('aria-hidden', 'true');
       const image = document.createElement('img');
       image.className = styles.preview;
-      image.src = source.currentSrc || source.src;
+      // A cached SVG's currentSrc can carry the other theme's fragment.
+      const responsive = source.srcset || source.parentElement instanceof HTMLPictureElement;
+      image.src = (responsive && source.currentSrc) || source.src;
       image.alt = source.alt || PREVIEW_LABEL;
       image.draggable = false;
       Object.assign(image.style, {
