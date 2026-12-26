@@ -4,7 +4,7 @@ import type { Props as BlogPostPageProps } from '@theme/BlogPostPage';
 import Paginator from '@lailai0916/ui/Paginator';
 import Actions from '@site/src/components/Article/Actions';
 import MetaFooter from '@site/src/components/Article/MetaFooter';
-import { MetaBar } from '../BlogUI';
+import { MetaBar, PostCover } from '../BlogUI';
 import { useAnalytics } from '@site/src/hooks/useAnalytics';
 import { usePostMetaItems } from '../PostMeta';
 import Author from '../PostAuthor';
@@ -42,7 +42,7 @@ export function PostHeader({ metadata, frontMatter }: PostHeaderProps) {
     <header className={styles.articleHeader}>
       {image && (
         <div className={styles.articleCoverWrap} aria-hidden="true">
-          <img src={image} alt="" className={styles.articleCover} loading="eager" />
+          <PostCover src={image} className={styles.articleCover} loading="eager" />
         </div>
       )}
 

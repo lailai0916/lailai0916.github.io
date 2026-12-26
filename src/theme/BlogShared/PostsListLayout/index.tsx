@@ -6,7 +6,7 @@ import type { BlogPaginatedMetadata } from '@docusaurus/plugin-content-blog';
 import type { Props as BlogListPageProps } from '@theme/BlogListPage';
 import BlogScaffold from '../Scaffold';
 import Card from '@lailai0916/ui/Card';
-import { MetaBar, TagChipList } from '../BlogUI';
+import { MetaBar, PostCover, TagChipList } from '../BlogUI';
 import { useFetch } from '@site/src/hooks/useFetch';
 import { loadPostViews } from '@site/src/utils/blogPageviews';
 import { usePostMetaItems } from '../PostMeta';
@@ -92,7 +92,7 @@ function PostCard({ item, pageviews }: PostCardProps) {
             tabIndex={-1}
             aria-hidden="true"
           >
-            <img src={image} alt="" className={styles.postCover} loading="lazy" />
+            <PostCover src={image} className={styles.postCover} loading="lazy" />
           </Link>
         )}
 

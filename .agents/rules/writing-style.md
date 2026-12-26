@@ -136,6 +136,7 @@ KaTeX strict warnings only in a cold build, so do not treat a cached build as su
 - All images are hosted at `https://cloud.lailai.one/f/<hash>/<name>.<ext>` — never local under `static/`, never relative. Use bare `![](url)` with empty alt.
 - **Non-functional images live on the Cloud — site-wide, React pages included (`src/pages/*`, not just docs/blog).** Any purely-static / decorative image (illustration, photo, screenshot, concept art, static icon) must be hosted on `cloud.lailai.one`, never a third-party image host. **Exempt (functional):** dynamically-generated cards that reflect live data — skillicons.dev icons, GitHub stat cards (github-stats / profile-summary-cards), shields badges — plus code-block example images, friend avatars, and CC / license icons; these stay on their source. Test: if the image _could_ be a fixed static file, it belongs on the Cloud; if it's a live-data card, leave it.
 - Light/dark pairs glue two image links with no whitespace, using `#gh-light-mode-only` and `#gh-dark-mode-only` anchors (see `blog/personal/business-card.mdx`).
+- For a blog cover SVG that implements both theme anchors, end the frontmatter `image` URL with `#gh-light-mode-only`. The blog list and article header derive the dark variant from the same URL. Keep ordinary covers unmarked.
 - No `<figure>` / captions — the preceding `##` heading is the de facto caption.
 - Never set width/height on `<img>` — sizing is implicit.
 

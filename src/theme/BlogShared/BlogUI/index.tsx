@@ -5,6 +5,24 @@ import Icon from '@lailai0916/ui/Icon';
 import Badge from '@lailai0916/ui/Badge';
 import styles from './styles.module.css';
 
+interface PostCoverProps {
+  src: string;
+  className: string;
+  loading: 'lazy' | 'eager';
+}
+
+export function PostCover({ src, ...props }: PostCoverProps) {
+  const light = '#gh-light-mode-only';
+  return (
+    <>
+      <img src={src} alt="" {...props} />
+      {src.endsWith(light) && (
+        <img src={src.slice(0, -light.length) + '#gh-dark-mode-only'} alt="" {...props} />
+      )}
+    </>
+  );
+}
+
 export type MetaBarItem = {
   icon: string;
   label: ReactNode;
