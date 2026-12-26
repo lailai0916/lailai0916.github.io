@@ -243,35 +243,6 @@ export const FRIEND_LIST: FriendItem[] = [
     rss: 'https://blog.yaria.top/feed.xml',
   },
   {
-    id: 'rabithua',
-    title: translate({
-      id: 'data.friends.rabithua.title',
-      message: 'Rabithua',
-    }),
-    description: translate({
-      id: 'data.friends.rabithua.description',
-      message:
-        'Front-end development, UI and interaction design, photography, and independent creative experiments.',
-    }),
-    href: 'https://zzfw.cc',
-    avatar: 'https://public.zzfw.cc/rabithua/rabithua.svg',
-    rss: 'https://api.rote.ink/v2/api/rss/rabithua',
-  },
-  {
-    id: 'arthals',
-    title: translate({
-      id: 'data.friends.arthals.title',
-      message: "Arthals' ink",
-    }),
-    description: translate({
-      id: 'data.friends.arthals.description',
-      message: '所见高山远木，阔云流风；所幸岁月盈余，了无拘束',
-    }),
-    href: 'https://arthals.ink/',
-    avatar: 'https://cdn.arthals.ink/Arthals.png',
-    rss: 'https://arthals.ink/rss.xml',
-  },
-  {
     id: 'ethan',
     title: translate({
       id: 'data.friends.ethan.title',
